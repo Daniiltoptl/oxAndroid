@@ -1,3 +1,18 @@
+## oxDesktop for Android
+
+Unofficial Android client of the [oxDesktop](https://github.com/nanodevmc/oxDesktop) family, built on
+the open-source [Telegram for Android](https://github.com/DrKLO/Telegram) code (GNU GPL v2, see `LICENSE`).
+It is not affiliated with or endorsed by Telegram.
+
+- Package: `org.oxdesktop.android` (debug builds: `org.oxdesktop.android.beta`).
+- Builds run in GitHub Actions only (`.github/workflows/build-debug.yml`); the debug APK is published as a workflow artifact.
+- Telegram API credentials are read from the `OX_APP_ID` / `OX_APP_HASH` repository secrets (or Gradle properties / env vars of the same name). Never commit them.
+- Roadmap (in Russian): [PLAN.md](PLAN.md).
+
+The original Telegram README follows.
+
+---
+
 ## Telegram messenger for Android
 
 [Telegram](https://telegram.org) is a messaging app with a focus on speed and security. It’s superfast, simple and free.

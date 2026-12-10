@@ -1,0 +1,102 @@
+# oxDesktop for Android: debug APK build.
+#
+# Telegram API credentials come only from repository secrets (Settings -> Secrets and
+# variables -> Actions):
+#   OX_APP_ID   - api_id from https://my.telegram.org
+#   OX_APP_HASH - api_hash from https://my.telegram.org
+# Without them the APK still builds (placeholder values) but cannot log in.
+name: Build debug APK
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      abis:
+        description: 'ABIs to build (comma-separated)'
+        required: false
+        default: 'arm64-v8a'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      OX_ABIS: ${{ github.event.inputs.abis || 'arm64-v8a' }}
+      NDK_VERSION: 27.2.12479018
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo docker image prune --all --force || true
+          df -h /
+
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0" "ndk;${NDK_VERSION}" "cmake;3.22.1" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Check API credentials
+        env:
+          OX_APP_ID: ${{ secrets.OX_APP_ID }}
+          OX_APP_HASH: ${{ secrets.OX_APP_HASH }}
+        run: |
+          if [ -z "$OX_APP_ID" ] || [ -z "$OX_APP_HASH" ]; then
+            echo "::warning::OX_APP_ID / OX_APP_HASH secrets are not set: building with placeholders, the APK will not be able to log in."
+          else
+            echo "API credentials found in secrets."
+          fi
+
+      - name: Build debug APK (${{ env.OX_ABIS }})
+        env:
+          OX_APP_ID: ${{ secrets.OX_APP_ID }}
+          OX_APP_HASH: ${{ secrets.OX_APP_HASH }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_App:assembleAfatDebug \
+            -POX_ABIS="$OX_ABIS" \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" \
+            --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p out
+          APK=$(find TMessagesProj_App/build/outputs/apk -name '*.apk' | head -n 1)
+          test -n "$APK"
+          cp "$APK" "out/oxDesktop-${OX_ABIS//,/-}-debug-${GITHUB_SHA::7}.apk"
+          ls -la out
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: oxDesktop-debug-apk
+          path: out/*.apk
+          if-no-files-found: error
+          retention-days: 14

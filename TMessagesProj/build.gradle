@@ -126,6 +126,23 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 }
 
+// oxDesktop: Telegram API credentials. Taken from the OX_APP_ID / OX_APP_HASH environment
+// variables (GitHub Actions secrets) or Gradle properties. Never commit real values.
+// Without them the build uses placeholders: it compiles, but cannot log in.
+def oxCredential(String name, String fallback, String pattern) {
+    def value = System.getenv(name) ?: (project.findProperty(name) ?: '')
+    value = value.toString().trim()
+    if (value.isEmpty()) {
+        return fallback
+    }
+    if (!(value ==~ pattern)) {
+        throw new GradleException("${name} has an invalid format")
+    }
+    return value
+}
+def oxAppId = oxCredential('OX_APP_ID', '0', /[0-9]{1,12}/)
+def oxAppHash = oxCredential('OX_APP_HASH', '', /[0-9a-fA-F]{32}/)
+
 android {
     compileSdk 36
     buildToolsVersion '36.0.0'
@@ -157,6 +174,16 @@ android {
 
     defaultConfig {
         minSdk 23
+
+        buildConfigField "int", "OX_APP_ID", oxAppId
+        buildConfigField "String", "OX_APP_HASH", "\"" + oxAppHash + "\""
+
+        // oxDesktop: OX_ABIS=arm64-v8a (comma-separated) limits the native (CMake) build, e.g. in CI.
+        if (project.findProperty('OX_ABIS')) {
+            ndk {
+                abiFilters.addAll(project.findProperty('OX_ABIS').toString().split(',').collect { it.trim() })
+            }
+        }
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
