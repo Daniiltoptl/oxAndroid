@@ -1,0 +1,75 @@
+/*
+ * This file is part of oxDesktop for Android, based on Telegram for Android.
+ * It is licensed under GNU GPL v. 2 or later.
+ */
+
+package org.oxdesktop;
+
+import org.telegram.messenger.ChatObject;
+import org.telegram.messenger.UserObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+
+/**
+ * Profile extras from the desktop (info_profile_actions.cpp): the "ID · DC" row.
+ * show_id_dc: 0 hidden, 1 Telegram API ids (as is), 2 Bot API ids (-id for groups,
+ * -100id for channels and supergroups).
+ */
+public final class OxProfile {
+
+    public static final String KEY_SHOW_ID_DC = "show_id_dc";
+    public static final int ID_HIDDEN = 0;
+    public static final int ID_TELEGRAM = 1;
+    public static final int ID_BOT = 2;
+
+    private OxProfile() {
+    }
+
+    public static int idMode() {
+        return OxConfig.getInt(KEY_SHOW_ID_DC);
+    }
+
+    public static boolean showIdRow() {
+        return idMode() != ID_HIDDEN;
+    }
+
+    public static String idText(TLRPC.User user, TLRPC.Chat chat) {
+        if (user != null) {
+            return String.valueOf(user.id);
+        }
+        if (chat == null) {
+            return "";
+        }
+        if (idMode() != ID_BOT) {
+            return String.valueOf(chat.id);
+        }
+        return (ChatObject.isChannel(chat) ? "-100" : "-") + chat.id;
+    }
+
+    /** DC of the peer: the profile photo location, or the current DC for yourself. 0 if unknown. */
+    public static int dcId(int account, TLRPC.User user, TLRPC.Chat chat) {
+        if (user != null) {
+            if (user.photo != null && user.photo.dc_id != 0) {
+                return user.photo.dc_id;
+            }
+            if (UserObject.isUserSelf(user)) {
+                return ConnectionsManager.getInstance(account).getCurrentDatacenterId();
+            }
+            return 0;
+        }
+        if (chat != null && chat.photo != null) {
+            return chat.photo.dc_id;
+        }
+        return 0;
+    }
+
+    /** "ID · DC 2" style caption under the id. */
+    public static String caption(int account, TLRPC.User user, TLRPC.Chat chat) {
+        final int dc = dcId(account, user, chat);
+        return dc != 0 ? "ID · DC " + dc : "ID";
+    }
+
+    public static void cycleIdMode() {
+        OxConfig.setInt(KEY_SHOW_ID_DC, (idMode() + 1) % 3);
+    }
+}

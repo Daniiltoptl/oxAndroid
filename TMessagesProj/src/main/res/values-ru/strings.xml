@@ -284,4 +284,9 @@
     <string name="OxGeneralHeader">Основные</string>
     <string name="OxNumberRounding">Отключить округление чисел</string>
     <string name="OxTimeSeconds">Время с секундами</string>
+    <string name="OxShowIdDc">Показывать ID и DC</string>
+    <string name="OxIdHidden">Скрыто</string>
+    <string name="OxIdTelegram">Telegram API</string>
+    <string name="OxIdBot">Bot API</string>
+    <string name="OxShowIdAbout">Telegram API показывает ID как есть, Bot API добавляет минус для групп и -100 для супергрупп и каналов.</string>
 </resources>

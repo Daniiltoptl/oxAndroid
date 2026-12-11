@@ -107,7 +107,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Время с секундами (`time_with_seconds`) | ✅ | форматтеры `LocaleController` |
 | Фильтр Zalgo (`filter_zalgo`) | ⬜ | очистка комбинирующих символов при отрисовке |
 | Ускорение загрузки/выгрузки (`download_boost`, `upload_boost`) | ⬜ | размер частей и число потоков в `FileLoadOperation`/`FileUploadOperation` |
-| Относительный «был в сети», скрыть телефон, ID и DC (`relative_last_seen`, `hide_phone`, `show_id_dc`) | ⬜ | профиль и `LocaleController.formatUserStatus` |
+| Относительный «был в сети», скрыть телефон, ID и DC (`relative_last_seen`, `hide_phone`, `show_id_dc`) | 🟡 | ID и DC в профиле готовы (строка, копирование, режимы Telegram API / Bot API); дальше «был в сети» и скрытие телефона |
 | Архив (`hide_archive`) | ⬜ | скрыть строку архива в списке чатов |
 | Режим стримера (`streamer_*`, 25 ключей) | ⬜ | скрытие имён/аватаров/текста по типам чатов, маскирование номера/username/ID |
 

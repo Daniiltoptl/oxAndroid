@@ -12196,4 +12196,9 @@
     <string name="OxGeneralHeader">General</string>
     <string name="OxNumberRounding">Disable Number Rounding</string>
     <string name="OxTimeSeconds">Format Time with Seconds</string>
+    <string name="OxShowIdDc">Show ID and DC</string>
+    <string name="OxIdHidden">Hidden</string>
+    <string name="OxIdTelegram">Telegram API</string>
+    <string name="OxIdBot">Bot API</string>
+    <string name="OxShowIdAbout">Telegram API shows IDs as they are, while the Bot API adds a minus sign for groups and -100 for supergroups and channels.</string>
 </resources>

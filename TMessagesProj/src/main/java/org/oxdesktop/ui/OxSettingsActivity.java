@@ -12,6 +12,7 @@ import android.view.View;
 import org.oxdesktop.OxBadges;
 import org.oxdesktop.OxConfig;
 import org.oxdesktop.OxGhost;
+import org.oxdesktop.OxProfile;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
@@ -38,6 +39,7 @@ public class OxSettingsActivity extends UniversalFragment {
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
+    private static final int ID_SHOW_ID_DC = 32;
 
     private static final int ID_SOURCE = 10;
     private static final int ID_DESKTOP = 11;
@@ -52,7 +54,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(getString(R.string.OxGeneralHeader)));
         items.add(UItem.asCheck(ID_NUMBER_ROUNDING, getString(R.string.OxNumberRounding)).setChecked(OxConfig.getBool("disable_number_rounding")));
         items.add(UItem.asCheck(ID_TIME_SECONDS, getString(R.string.OxTimeSeconds)).setChecked(OxConfig.getBool("time_with_seconds")));
-        items.add(UItem.asShadow(null));
+        items.add(UItem.asButton(ID_SHOW_ID_DC, getString(R.string.OxShowIdDc), idModeName()));
+        items.add(UItem.asShadow(getString(R.string.OxShowIdAbout)));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
@@ -85,6 +88,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_TIME_SECONDS:
                 OxConfig.toggle("time_with_seconds");
+                listView.adapter.update(true);
+                break;
+            case ID_SHOW_ID_DC:
+                OxProfile.cycleIdMode();
                 listView.adapter.update(true);
                 break;
             case ID_GHOST:
@@ -121,6 +128,14 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_DESKTOP:
                 Browser.openUrl(getContext(), DESKTOP_URL);
                 break;
+        }
+    }
+
+    private static String idModeName() {
+        switch (OxProfile.idMode()) {
+            case OxProfile.ID_HIDDEN: return getString(R.string.OxIdHidden);
+            case OxProfile.ID_BOT: return getString(R.string.OxIdBot);
+            default: return getString(R.string.OxIdTelegram);
         }
     }
 
