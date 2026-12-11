@@ -66,7 +66,14 @@ public final class OxProfile {
     /** "ID · DC 2" style caption under the id. */
     public static String caption(int account, TLRPC.User user, TLRPC.Chat chat) {
         final int dc = dcId(account, user, chat);
-        return dc != 0 ? "ID · DC " + dc : "ID";
+        String caption = dc != 0 ? "ID · DC " + dc : "ID";
+        if (user != null && !user.bot) {
+            final String reg = OxRegDate.format(user.id); // desktop: approximate registration date
+            if (reg != null) {
+                caption += " · " + reg;
+            }
+        }
+        return caption;
     }
 
     public static final String KEY_HIDE_PHONE = "hide_phone";
