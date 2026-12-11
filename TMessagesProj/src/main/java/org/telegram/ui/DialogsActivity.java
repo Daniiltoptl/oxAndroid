@@ -12677,7 +12677,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
         boolean onlySelfStories = !isArchive() && getStoriesController().hasOnlySelfStories();
         boolean newVisibility;
-        if (communityId != 0) {
+        final boolean oxHideStories = org.oxdesktop.OxConfig.getBool("hide_stories"); // oxDesktop hide_stories
+        if (communityId != 0 || oxHideStories) {
             newVisibility = false;
         } else if (isArchive()) {
             newVisibility = !getStoriesController().getHiddenList().isEmpty();
@@ -12686,8 +12687,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             onlySelfStories = getStoriesController().hasOnlySelfStories();
         }
 
-        if (org.oxdesktop.OxConfig.getBool("hide_stories")) {
-            newVisibility = false; // oxDesktop hide_stories
+        if (oxHideStories) {
             onlySelfStories = false;
         }
         hasOnlySlefStories = onlySelfStories;
