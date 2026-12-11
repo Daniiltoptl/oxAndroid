@@ -363,4 +363,6 @@
     <string name="OxPollsInPmInfo">Разрешает создание опросов в личных диалогах и Избранном (режим BETA).</string>
     <string name="OxSendHd">Всегда отправлять в HD</string>
     <string name="OxHideAllChats">Скрыть вкладку «Все чаты»</string>
+    <string name="OxSeekStep">Шаг перемотки</string>
+    <string name="OxSeconds">%1$d с</string>
 </resources>

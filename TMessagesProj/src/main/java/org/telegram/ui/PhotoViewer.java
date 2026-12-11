@@ -21093,10 +21093,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         boolean forward = x >= width / 3 * 2;
         long current = getCurrentVideoPosition();
         long total = getVideoDuration();
-        return current != C.TIME_UNSET && total > 15 * 1000 && (!forward || total - current > 10000);
+        return current != C.TIME_UNSET && total > 15 * 1000 && (!forward || total - current > oxSeekStepMs());
     }
 
     long totalRewinding;
+
+    /** oxDesktop video_seek_step: double tap seek, in ms (5, 10, 15 or 30 s). */
+    private static long oxSeekStepMs() {
+        final int seconds = org.oxdesktop.OxConfig.getInt("video_seek_step");
+        return (seconds > 0 ? seconds : 10) * 1000L;
+    }
 
     @Override
     public boolean onDoubleTap(MotionEvent e) {
@@ -21108,17 +21114,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             boolean forward = x >= width / 3 * 2;
             if (canDoubleTapSeekVideo(e)) {
                 long old = current;
+                final long oxStep = oxSeekStepMs();
                 if (x >= width / 3 * 2) {
-                    current += 10000;
+                    current += oxStep;
                 } else if (x < width / 3) {
-                    current -= 10000;
+                    current -= oxStep;
                 }
                 if (old != current) {
                     boolean apply = true;
                     if (current > total) {
                         current = total;
                     } else if (current < 0) {
-                        if (current < -9000) {
+                        if (current < -(oxStep - 1000)) {
                             apply = false;
                         }
                         current = 0;
@@ -21126,7 +21133,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     if (apply) {
                         videoForwardDrawable.setOneShootAnimation(true);
                         videoForwardDrawable.setLeftSide(x < width / 3);
-                        videoForwardDrawable.addTime(10000);
+                        videoForwardDrawable.addTime(oxStep);
                         seekVideoOrWebTo(current);
                         containerView.invalidate();
                         videoPlayerSeekbar.setProgress(current / (float) total, true);

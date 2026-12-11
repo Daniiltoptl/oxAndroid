@@ -12275,4 +12275,6 @@
     <string name="OxPollsInPmInfo">Allows creating polls in private chats and Saved Messages (BETA).</string>
     <string name="OxSendHd">Always Send in HD</string>
     <string name="OxHideAllChats">Hide \"All Chats\" Tab</string>
+    <string name="OxSeekStep">Seek Step</string>
+    <string name="OxSeconds">%1$d s</string>
 </resources>

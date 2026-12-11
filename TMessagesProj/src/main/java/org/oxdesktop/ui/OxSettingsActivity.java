@@ -65,6 +65,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_POLLS_PM = 59;
     private static final int ID_SEND_HD = 63;
     private static final int ID_HIDE_ALL_CHATS = 64;
+    private static final int ID_SEEK_STEP = 65;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -120,6 +121,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
         items.add(UItem.asShadow(null));
 
+        items.add(UItem.asButton(ID_SEEK_STEP, getString(R.string.OxSeekStep), org.telegram.messenger.LocaleController.formatString(R.string.OxSeconds, OxConfig.getInt("video_seek_step"))));
         items.add(UItem.asCheck(ID_SEND_HD, getString(R.string.OxSendHd)).setChecked(OxConfig.getBool("always_send_hd")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
@@ -277,6 +279,20 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_TAP_OUT: {
                 final String key = item.id == ID_TAP_IN ? "double_click_incoming" : "double_click_outgoing";
                 OxConfig.setInt(key, (OxConfig.getInt(key) + 1) % 6);
+                listView.adapter.update(true);
+                break;
+            }
+            case ID_SEEK_STEP: {
+                final int[] steps = {5, 10, 15, 30};
+                final int current = OxConfig.getInt("video_seek_step");
+                int next = steps[0];
+                for (int i = 0; i < steps.length; i++) {
+                    if (steps[i] == current) {
+                        next = steps[(i + 1) % steps.length];
+                        break;
+                    }
+                }
+                OxConfig.setInt("video_seek_step", next);
                 listView.adapter.update(true);
                 break;
             }
