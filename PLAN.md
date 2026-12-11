@@ -116,7 +116,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 |---|---|---|
 | Скругление аватаров (`avatar_corners`, `single_corner_radius`) | ⬜ | `AvatarDrawable`/`ImageReceiver.setRoundRadius` |
 | Скрыть статус/истории, мини-аватары отправителя (`hide_status`, `hide_stories`, `sender_mini_avatars`) | 🟡 | PR #1: скрыть истории над списком чатов; статус и мини-аватары — дальше |
-| Папки: стиль заголовков, счётчик, «Все чаты» (`folder_*`, `hide_all_chats`) | ⬜ | `FilterTabsView` |
+| Папки: стиль заголовков, счётчик, «Все чаты» (`folder_*`, `hide_all_chats`) | 🟡 | PR #1: скрыть вкладку «Все чаты» (открывается первая папка); стиль заголовков и счётчик — дальше, `FilterTabsView` |
 | MD3 (`material_design`, `md3_switches`, `md3_sliders`, `ox_md3_chats`, `ox_md3_glow`) | ⬜ | этап 5; на Android размытие под шапкой есть в базе (blur) |
 | Свои темы чатов (`custom_chat_themes`) | ✅ | есть в базе |
 | Свой шрифт (`custom_font_*`), AMOLED (`amoled_pure_black`) | ⬜ | шрифт через `AndroidUtilities.getTypeface`; AMOLED — тема |

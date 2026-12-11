@@ -60,6 +60,7 @@ public final class OxConfig {
         DEFAULTS.put("remove_message_tail", false);
         DEFAULTS.put("polls_in_pm", true);
         DEFAULTS.put("always_send_hd", true);
+        DEFAULTS.put("hide_all_chats", false);
         DEFAULTS.put("double_click_outgoing", 0);
         DEFAULTS.put("disable_telegram_ai", false);
         DEFAULTS.put("telegram_ai_editor", true);
