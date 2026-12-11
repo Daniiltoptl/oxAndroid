@@ -89,9 +89,95 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
   скругления, типографика; через систему тем Telegram (`Theme.java`, `.attheme`), а не форк UI.
 - Готовые oxDesktop-темы, совместимые по ключам с десктопными `*.tdesktop-theme` где возможно.
 
-## Этап 6 — остальные функции десктопа
-По списку `extera/*`: ghost-режим, last seen/regdate, OCR, переводчик, lyrics, полноэкранный плеер,
-cross-send, ws-proxy и т.д. — по одному PR на функцию, с проверкой в CI.
+## Этап 6 — все функции десктопа (паритет)
+Цель: в Android-версии должны быть все функции oxDesktop. Источник: `settings/sections/settings_extera.cpp`
+(разделы и переключатели), `extera/extera_config.cpp` (ключи и умолчания), `extera/*`, `changelog.txt`.
+Ключи настроек на Android те же, что на десктопе (`OxConfig`, файл `oxconfig`), умолчания тоже.
+
+Статусы: ✅ есть · 🟡 частично · ⬜ сделать · ➖ неприменимо (причина).
+«Есть в базе» = уже умеет Telegram для Android, нужен только переключатель/проверка.
+
+### Основное (General)
+| Десктоп (ключ) | Android | Примечание |
+|---|---|---|
+| oxWsProxy (`ws_proxy`, `ws_proxy_auto`, `ws_proxy_auto_timeout_ms`) | ⬜ | WebSocket-прокси к DC. На Android: локальный MTProto-прокси в процессе (порт десктопного Rust `ox_ws_proxy` через JNI или Java-реализация) + авто-включение при недоступности DC |
+| Перевод: кнопка, перевод чатов, сервис, язык (`translate_*`) | 🟡 | Перевод сообщений и чатов есть в базе (Premium/серверный); добавить выбор сервиса (Google/Yandex/…) и «следовать языку приложения» |
+| OCR (`ocr_enabled`, `ocr_show_button`) | ⬜ | ML Kit Text Recognition (уже есть зависимости play-services-mlkit) |
+| Без округления чисел (`disable_number_rounding`) | ✅ | `LocaleController.formatShortNumber` |
+| Время с секундами (`time_with_seconds`) | ✅ | форматтеры `LocaleController` |
+| Фильтр Zalgo (`filter_zalgo`) | ⬜ | очистка комбинирующих символов при отрисовке |
+| Ускорение загрузки/выгрузки (`download_boost`, `upload_boost`) | ⬜ | размер частей и число потоков в `FileLoadOperation`/`FileUploadOperation` |
+| Относительный «был в сети», скрыть телефон, ID и DC (`relative_last_seen`, `hide_phone`, `show_id_dc`) | ⬜ | профиль и `LocaleController.formatUserStatus` |
+| Архив (`hide_archive`) | ⬜ | скрыть строку архива в списке чатов |
+| Режим стримера (`streamer_*`, 25 ключей) | ⬜ | скрытие имён/аватаров/текста по типам чатов, маскирование номера/username/ID |
+
+### Оформление (Appearance)
+| Десктоп | Android | Примечание |
+|---|---|---|
+| Скругление аватаров (`avatar_corners`, `single_corner_radius`) | ⬜ | `AvatarDrawable`/`ImageReceiver.setRoundRadius` |
+| Скрыть статус/истории, мини-аватары отправителя (`hide_status`, `hide_stories`, `sender_mini_avatars`) | ⬜ | |
+| Папки: стиль заголовков, счётчик, «Все чаты» (`folder_*`, `hide_all_chats`) | ⬜ | `FilterTabsView` |
+| MD3 (`material_design`, `md3_switches`, `md3_sliders`, `ox_md3_chats`, `ox_md3_glow`) | ⬜ | этап 5; на Android размытие под шапкой есть в базе (blur) |
+| Свои темы чатов (`custom_chat_themes`) | ✅ | есть в базе |
+| Свой шрифт (`custom_font_*`), AMOLED (`amoled_pure_black`) | ⬜ | шрифт через `AndroidUtilities.getTypeface`; AMOLED — тема |
+| Иконка приложения (`app_icon`, `app_icon_square`), пакеты иконок | ⬜ | `LauncherIconController` + свои варианты |
+| Monet (`monet_colors`) | ⬜ | dynamic color на Android 12+ |
+
+### Чаты (Chats)
+| Десктоп | Android | Примечание |
+|---|---|---|
+| Размер и время стикеров (`sticker_size`, `sticker_time`) | ⬜ | `ChatMessageCell` |
+| GIF-бот, безлимит недавних стикеров, локальный премиум-эмодзи, скрыть реакции (`gif_bot`, `unlimited_recent_stickers`, `local_premium_emoji`, `hide_reactions_*`) | ⬜ | |
+| Двойное нажатие по сообщению (`double_click_incoming/outgoing`) | 🟡 | в базе есть «быстрая реакция»; добавить выбор действия (ответ/копировать/редактировать/…) |
+| Нижняя кнопка канала, широкие посты (`bottom_button`, `wide_posts*`, `feed_wide_posts`) | ⬜ | |
+| Отключить Telegram AI, приветственный стикер (`disable_telegram_ai`, `telegram_ai_*`, `disable_greeting_sticker`) | ⬜ | |
+| Запятая после упоминания, очередь ответов, цитата при ответе (`comma_after_mention`, `queue_reply`, `quote_reply`, `quote_deleted_*`) | ⬜ | |
+| Тост копирования, счётчик символов, сервисные сообщения, участники, цвет имени, формулы, markdown, «отправить как» (`hide_copy_toast`, `chars_counter`, `select_service`, `full_members`, `name_accent`, `inline_math`, `disable_markdown`, `hide_send_as`) | ⬜ | `inline_math`: в базе есть LaTeX (jlatexmath) |
+| Хвост сообщения, значок «изм.», индикатор онлайн, счётчик пересылок, кнопка «поделиться» (`remove_message_tail`, `edited_icon`, `online_indicator`, `forward_count`, `hide_share_button`) | ⬜ | `ChatMessageCell`/`Theme` |
+| Статичные реакции, теневые черновики, быстрый переключатель, режим пересылки, результаты опросов до голоса (`static_reactions_*`, `shadow_drafts_enabled`, `hud_quick_switcher`, `default_forward_mode`, `poll_results_before_voting`) | ⬜ | |
+| Меню сообщения (`menu_*`, `show_report_button`, `menu_quick_items`) | ⬜ | пункты «копировать фото», «сохранить», «повторить», «детали», «очистить ссылку», быстрый ряд |
+| Всегда HD, дедупликация медиа (`always_send_hd`, `media_deduplication`) | ⬜ | |
+| Плеер: шаг перемотки, оригинальное качество, пауза при сворачивании, gapless, луп, сохранение тона (`video_seek_step`, `prefer_original_quality`, `pause_on_minimize_*`, `gapless_playback`, `audio_looper_enabled`, `pitch_preserved_speed`) | ⬜ | ExoPlayer/media3 в базе |
+| Поверх окон для мини-плеера/окна (`mini_player_always_on_top`, `window_always_on_top`, `mini_player_compact`) | ➖ | понятия «окна поверх» на телефоне нет; PiP уже есть в базе |
+| Опросы в личке (`polls_in_pm`) | ⬜ | |
+
+### Приватность: Ghost-режим и антиудаление
+| Десктоп | Android | Примечание |
+|---|---|---|
+| Ghost (`ghost_mode`, `ghost_hide_online`, `ghost_hide_read_*`, `ghost_hide_typing`) | 🟡 | PR #1: не шлёт онлайн, прочтение и «печатает»; дальше — просмотры историй и прослушивание голосовых |
+| Локальный «был в сети» (`lastseen_local`), дата регистрации (`extera_regdate`) | ⬜ | |
+| Антиудаление (`anti_delete`, `deleted_mark_text/color`, `deleted_opacity`) | ⬜ | хранить удалённые сообщения в БД, помечать «Удалено» |
+
+### Плагины
+| Десктоп | Android | Примечание |
+|---|---|---|
+| Движок Python-плагинов (`plugins_*`) | ⬜ | этап 4, Chaquopy как в exteraGram; изоляция плагинов ОС (AppContainer/bwrap) ➖ на Android, вместо неё — отдельный процесс (`android:process`) как вариант |
+| Установка/доверие/review/безопасный режим/экспорт | ⬜ | порт `extera_plugin_*` |
+| Пакеты `.elyx`, иконки `.icons` | ⬜ | |
+
+### Прочее
+| Десктоп | Android | Примечание |
+|---|---|---|
+| Бейджи (`extera_badges`) | 🟡 | PR #1: профиль; дальше список чатов/сообщения/окно бейджа |
+| ИИ-чат (`ai_chat_*`) | ⬜ | ключ API пользователь вводит сам в приложении, в CI ключей нет |
+| Лента каналов (`feed_*`) | ⬜ | `extera_feed` |
+| Тексты песен, полноэкранный плеер, локальный аудиоплеер (`extera_lyrics`, `extera_full_player`, `local_audio_player`) | ⬜ | |
+| «Снимок» сообщений (`extera_shot`) | ⬜ | рендер выделенных сообщений в PNG |
+| Кружки, PDF, cross-send, IP-инфо, навигация, меню (`extera_round_video`, `extera_pdf_viewer`, `extera_cross_send`, `extera_ip_info`, `extera_navigation`, `extera_menu`) | ⬜ / 🟡 | PDF и кружки частично есть в базе |
+| Аккаунт бота (`extera_bot_account`) | ⬜ | вход по токену бота (`auth.importBotAuthorization`) |
+| Обновления (`auto_update`, `extera_update`) | ⬜ | проверка релизов GitHub своего репозитория, скачивание APK, установка через системный установщик |
+| Сбои (`extera_crash_handler`) | ⬜ | `Thread.setDefaultUncaughtExceptionHandler` + запись `last_crash.txt`, окно после перезапуска |
+| Changelog / «Что нового», приветствие, мастер (`extera_changelog`, `extera_welcome`, `welcome_shown`, `wizard_shown`, `changelog_seen`) | ⬜ | |
+| Локализация oxDesktop (`oxdesktop_{en,ru,uk,be,es}.strings`) | 🟡 | EN/RU в `strings.xml`; добавить uk/be/es, конвертер `.strings` → `strings.xml` в CI |
+| Звук уведомлений (`notify_sound`), задержка уведомлений (`disable_notification_delay`) | ⬜ | |
+| Экспорт/импорт/сброс настроек | ⬜ | JSON, совместимый с десктопом (`Config::exportJson`) |
+| Поддержка/донаты (`sponsor_subscribed`, ссылки) | ⬜ | только ссылки, без платежей в приложении |
+| Smart bug report (`smart_bug_report_helper`) | ⬜ | |
+| AppImage/инсталляторы, Schannel, Windows-иконки, «поверх окон» | ➖ | только для ПК |
+
+Порядок работ (по пользе и объёму): Ghost-режим → настройки «Основное» (ID/DC, секунды, округление,
+телефон) → антиудаление → меню сообщения и чаты → бейджи везде → обновления и сбои → плагины →
+MD3 → oxWsProxy → ИИ-чат, лента, плеер, «Снимок».
 
 ## Процесс
 - Ветка на задачу → PR в `Daniiltoptl/oxAndroid` → зелёный CI → APK из артефакта на проверку.
