@@ -372,4 +372,7 @@
     <string name="OxHideReactionsGroups">Группы</string>
     <string name="OxHideReactionsChannels">Каналы</string>
     <string name="OxHideReactionsInfo">Реакции будут полностью скрыты из интерфейса.</string>
+    <string name="OxFolderCounter">Счётчик уведомлений</string>
+    <string name="OxCounterAll">Все чаты</string>
+    <string name="OxCounterUnmuted">Чаты с уведомлениями</string>
 </resources>

@@ -12284,4 +12284,7 @@
     <string name="OxHideReactionsGroups">Groups</string>
     <string name="OxHideReactionsChannels">Channels</string>
     <string name="OxHideReactionsInfo">Reactions will be completely hidden from the interface.</string>
+    <string name="OxFolderCounter">Notification Counter</string>
+    <string name="OxCounterAll">All Chats</string>
+    <string name="OxCounterUnmuted">Unmuted Chats</string>
 </resources>

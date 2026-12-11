@@ -61,6 +61,7 @@ public final class OxConfig {
         DEFAULTS.put("polls_in_pm", true);
         DEFAULTS.put("always_send_hd", true);
         DEFAULTS.put("hide_all_chats", false);
+        DEFAULTS.put("folder_counter", 0);
         DEFAULTS.put("video_seek_step", 5);
         DEFAULTS.put("amoled_pure_black", false);
         DEFAULTS.put("hide_reactions_private", false);
