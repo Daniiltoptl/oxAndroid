@@ -6587,6 +6587,7 @@ public class ChatActivity extends BaseFragment implements
                             canvas.translate(dp(24) * getSideMenuAlpha(), 0f);
                         }
                         imageReceiver.draw(canvas);
+                        oxDrawOnlineDot(canvas, mcell, imageReceiver);
                         canvas.restore();
 
                         if (!replaceAnimation && child.getTranslationY() != 0) {
@@ -13548,6 +13549,32 @@ public class ChatActivity extends BaseFragment implements
 
     public long getDialogId() {
         return dialog_id;
+    }
+
+    private android.graphics.Paint oxOnlinePaint;
+
+    /** oxDesktop online_indicator: a green dot on the sender's avatar while they are online. */
+    private void oxDrawOnlineDot(Canvas canvas, ChatMessageCell cell, ImageReceiver avatar) {
+        if (!org.oxdesktop.OxConfig.getBool("online_indicator")) {
+            return;
+        }
+        final TLRPC.User user = cell.getCurrentUser();
+        if (user == null || user.bot || user.self || user.status == null || user.status.expires <= getConnectionsManager().getCurrentTime()) {
+            return;
+        }
+        if (oxOnlinePaint == null) {
+            oxOnlinePaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        }
+        final float size = avatar.getImageWidth() / 3.5f;
+        final float cx = avatar.getImageX2() - size / 2f;
+        final float cy = avatar.getImageY2() - size / 2f;
+        final int alpha = (int) (255 * avatar.getAlpha());
+        oxOnlinePaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhite, getResourceProvider()));
+        oxOnlinePaint.setAlpha(alpha);
+        canvas.drawCircle(cx, cy, size / 2f + dp(1.5f), oxOnlinePaint);
+        oxOnlinePaint.setColor(Theme.getColor(Theme.key_chats_onlineCircle, getResourceProvider()));
+        oxOnlinePaint.setAlpha(alpha);
+        canvas.drawCircle(cx, cy, size / 2f, oxOnlinePaint);
     }
 
     private static final int OX_TAP_REPLY = 0, OX_TAP_REACTION = 1, OX_TAP_EDIT = 2, OX_TAP_COPY = 3, OX_TAP_FORWARD = 4, OX_TAP_NONE = 5;

@@ -56,6 +56,7 @@ public final class OxConfig {
         DEFAULTS.put("hide_share_button", false);
         DEFAULTS.put("edited_icon", true);
         DEFAULTS.put("double_click_incoming", 0);
+        DEFAULTS.put("online_indicator", true);
         DEFAULTS.put("double_click_outgoing", 0);
         DEFAULTS.put("disable_telegram_ai", false);
         DEFAULTS.put("telegram_ai_editor", true);

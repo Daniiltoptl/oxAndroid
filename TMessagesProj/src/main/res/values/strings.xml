@@ -12269,4 +12269,5 @@
     <string name="OxActionForward">Forward</string>
     <string name="OxActionNone">Disabled</string>
     <string name="OxDoubleTapInfo">Some actions require administrator rights in the chat or channel. Edit falls back to the reaction when the message cannot be edited.</string>
+    <string name="OxOnlineIndicator">Online Indicator</string>
 </resources>
