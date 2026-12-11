@@ -12236,4 +12236,10 @@
     <string name="OxHideCopyToast">Hide Copy Notification</string>
     <string name="OxEditedIcon">Replace \"edited\" with an Icon</string>
     <string name="OxForwardCount">Show Forward Count</string>
+    <string name="OxDownloadBoost">Download Speed Boost</string>
+    <string name="OxUploadBoost">Upload Speed Boost</string>
+    <string name="OxBoostOff">Off</string>
+    <string name="OxBoostMedium">Medium</string>
+    <string name="OxBoostMax">Maximum</string>
+    <string name="OxBoostInfo">More parallel requests and bigger parts. May not help on a slow connection.</string>
 </resources>

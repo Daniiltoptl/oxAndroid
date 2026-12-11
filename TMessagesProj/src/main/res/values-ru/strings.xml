@@ -324,4 +324,10 @@
     <string name="OxHideCopyToast">Скрывать уведомление о копировании</string>
     <string name="OxEditedIcon">Иконка вместо «изменено»</string>
     <string name="OxForwardCount">Счётчик пересылок</string>
+    <string name="OxDownloadBoost">Ускорение загрузки</string>
+    <string name="OxUploadBoost">Ускорение выгрузки</string>
+    <string name="OxBoostOff">Выключено</string>
+    <string name="OxBoostMedium">Среднее</string>
+    <string name="OxBoostMax">Максимальное</string>
+    <string name="OxBoostInfo">Больше параллельных запросов и крупнее части файла. На медленном соединении может не помочь.</string>
 </resources>

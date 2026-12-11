@@ -56,6 +56,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FILTER_ZALGO = 34;
     private static final int ID_HIDE_ARCHIVE = 35;
     private static final int ID_RELATIVE_LAST_SEEN = 36;
+    private static final int ID_DOWNLOAD_BOOST = 37;
+    private static final int ID_UPLOAD_BOOST = 38;
     private static final int ID_GREETING_WAVE = 41;
 
     private static final int ID_SOURCE = 10;
@@ -79,6 +81,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_HIDE_ARCHIVE, getString(R.string.OxHideArchive)).setChecked(OxConfig.getBool("hide_archive")));
         items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
+        items.add(UItem.asButton(ID_DOWNLOAD_BOOST, getString(R.string.OxDownloadBoost), boostName()));
+        items.add(UItem.asCheck(ID_UPLOAD_BOOST, getString(R.string.OxUploadBoost)).setChecked(OxConfig.getBool("upload_boost")));
+        items.add(UItem.asShadow(getString(R.string.OxBoostInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
         items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
@@ -135,6 +140,14 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_SHOW_ID_DC:
                 OxProfile.cycleIdMode();
+                listView.adapter.update(true);
+                break;
+            case ID_DOWNLOAD_BOOST:
+                OxConfig.setInt("download_boost", (OxConfig.getInt("download_boost") + 1) % 3);
+                listView.adapter.update(true);
+                break;
+            case ID_UPLOAD_BOOST:
+                OxConfig.toggle("upload_boost");
                 listView.adapter.update(true);
                 break;
             case ID_RELATIVE_LAST_SEEN:
@@ -212,6 +225,14 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_DESKTOP:
                 Browser.openUrl(getContext(), DESKTOP_URL);
                 break;
+        }
+    }
+
+    private static String boostName() {
+        switch (OxConfig.getInt("download_boost")) {
+            case 1: return getString(R.string.OxBoostMedium);
+            case 2: return getString(R.string.OxBoostMax);
+            default: return getString(R.string.OxBoostOff);
         }
     }
 
