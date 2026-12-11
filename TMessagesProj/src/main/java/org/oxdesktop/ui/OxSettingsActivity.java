@@ -58,6 +58,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STICKER_TIME = 49;
     private static final int ID_MENU_REPORT = 53;
     private static final int ID_HIDE_STORIES = 54;
+    private static final int ID_TAP_IN = 55;
+    private static final int ID_TAP_OUT = 56;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -109,6 +111,11 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
         items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
         items.add(UItem.asShadow(null));
+
+        items.add(UItem.asHeader(getString(R.string.OxDoubleTapHeader)));
+        items.add(UItem.asButton(ID_TAP_IN, getString(R.string.OxDoubleTapIncoming), actionName(OxConfig.getInt("double_click_incoming"))));
+        items.add(UItem.asButton(ID_TAP_OUT, getString(R.string.OxDoubleTapOutgoing), actionName(OxConfig.getInt("double_click_outgoing"))));
+        items.add(UItem.asShadow(getString(R.string.OxDoubleTapInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
         items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
@@ -254,6 +261,13 @@ public class OxSettingsActivity extends UniversalFragment {
                     .makeRed(AlertDialog.BUTTON_POSITIVE)
                     .show();
                 break;
+            case ID_TAP_IN:
+            case ID_TAP_OUT: {
+                final String key = item.id == ID_TAP_IN ? "double_click_incoming" : "double_click_outgoing";
+                OxConfig.setInt(key, (OxConfig.getInt(key) + 1) % 6);
+                listView.adapter.update(true);
+                break;
+            }
             case ID_HIDE_STORIES:
                 OxConfig.toggle("hide_stories");
                 getNotificationCenter().postNotificationName(NotificationCenter.storiesUpdated);
@@ -328,6 +342,17 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_DESKTOP:
                 Browser.openUrl(getContext(), DESKTOP_URL);
                 break;
+        }
+    }
+
+    private static String actionName(int action) {
+        switch (action) {
+            case 1: return getString(R.string.OxActionReaction);
+            case 2: return getString(R.string.OxActionEdit);
+            case 3: return getString(R.string.OxActionCopy);
+            case 4: return getString(R.string.OxActionForward);
+            case 5: return getString(R.string.OxActionNone);
+            default: return getString(R.string.OxActionReply);
         }
     }
 

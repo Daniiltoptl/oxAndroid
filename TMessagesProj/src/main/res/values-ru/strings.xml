@@ -347,4 +347,14 @@
     <string name="OxNoNotifyDelay">Отключить задержку уведомлений</string>
     <string name="OxMenuReport">«Пожаловаться» в меню сообщения</string>
     <string name="OxHideStories">Скрывать истории</string>
+    <string name="OxDoubleTapHeader">Двойное нажатие</string>
+    <string name="OxDoubleTapIncoming">Входящие сообщения</string>
+    <string name="OxDoubleTapOutgoing">Исходящие сообщения</string>
+    <string name="OxActionReply">Ответ</string>
+    <string name="OxActionReaction">Реакция</string>
+    <string name="OxActionEdit">Редактировать</string>
+    <string name="OxActionCopy">Копировать</string>
+    <string name="OxActionForward">Переслать</string>
+    <string name="OxActionNone">Выключено</string>
+    <string name="OxDoubleTapInfo">Некоторые действия требуют прав администратора в чате или канале. Если сообщение нельзя изменить, вместо редактирования ставится реакция.</string>
 </resources>

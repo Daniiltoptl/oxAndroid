@@ -1970,6 +1970,16 @@ public class ChatActivity extends BaseFragment implements
             if (isQuickRepliesOrWelcomeMessagesMode()) return false;
             // A double tap over a widget is the widget's (dblclick, docs/sdk-v1.md §5.5): the reaction is outside it.
             if (view instanceof ChatMessageCell && ((ChatMessageCell) view).isWidgetPress()) return false;
+            if (view instanceof ChatMessageCell) {
+                // oxDesktop double_click_incoming / double_click_outgoing
+                final MessageObject oxMsg = ((ChatMessageCell) view).getPrimaryMessageObject();
+                final int oxAction = oxDoubleTapAction(oxMsg);
+                if (oxAction == OX_TAP_NONE) {
+                    return false;
+                } else if (oxAction != OX_TAP_REACTION) {
+                    return !oxMsg.isDateObject && !oxMsg.isSending() && !oxMsg.isSponsored() && !actionBar.isActionModeShowed() && !isInScheduleMode();
+                }
+            }
             String reactionStringSetting = getMediaDataController().getDoubleTapReaction();
             TLRPC.TL_availableReaction reaction = getMediaDataController().getReactionsMap().get(reactionStringSetting);
             if (reaction == null && (reactionStringSetting == null || !reactionStringSetting.startsWith("animated_"))) {
@@ -1995,7 +2005,23 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onDoubleTap(View view, int position, float x, float y) {
-            if (getParentActivity() == null || isSecretChat() || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode()) {
+            if (getParentActivity() == null || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode()) {
+                return;
+            }
+            if (view instanceof ChatMessageCell) {
+                final MessageObject oxMsg = ((ChatMessageCell) view).getPrimaryMessageObject();
+                final int oxAction = oxDoubleTapAction(oxMsg);
+                if (oxAction == OX_TAP_NONE) {
+                    return;
+                } else if (oxAction != OX_TAP_REACTION) {
+                    selectedObject = oxMsg;
+                    selectedObjectGroup = oxMsg.getGroupId() != 0 ? groupedMessagesMap.get(oxMsg.getGroupId()) : null;
+                    selectedObjectToEditCaption = null;
+                    processSelectedOption(oxAction == OX_TAP_REPLY ? OPTION_REPLY : oxAction == OX_TAP_EDIT ? OPTION_EDIT : oxAction == OX_TAP_COPY ? OPTION_COPY : OPTION_FORWARD);
+                    return;
+                }
+            }
+            if (isSecretChat()) {
                 return;
             }
             MessageObject messageObject;
@@ -13522,6 +13548,24 @@ public class ChatActivity extends BaseFragment implements
 
     public long getDialogId() {
         return dialog_id;
+    }
+
+    private static final int OX_TAP_REPLY = 0, OX_TAP_REACTION = 1, OX_TAP_EDIT = 2, OX_TAP_COPY = 3, OX_TAP_FORWARD = 4, OX_TAP_NONE = 5;
+
+    /** oxDesktop double tap action for this message; edit falls back to a reaction like on the desktop. */
+    private int oxDoubleTapAction(MessageObject message) {
+        if (message == null) {
+            return OX_TAP_NONE;
+        }
+        int action = org.oxdesktop.OxConfig.getInt(message.isOutOwner() ? "double_click_outgoing" : "double_click_incoming");
+        if (action == OX_TAP_EDIT && !message.canEditMessage(currentChat)) {
+            action = OX_TAP_REACTION;
+        } else if (action == OX_TAP_FORWARD && (message.messageOwner == null || message.messageOwner.noforwards || getMessagesController().isPeerNoForwards(message.getDialogId()))) {
+            action = OX_TAP_NONE;
+        } else if (action == OX_TAP_REPLY && currentChat != null && !ChatObject.canSendMessages(currentChat)) {
+            action = OX_TAP_REACTION;
+        }
+        return action < OX_TAP_REPLY || action > OX_TAP_NONE ? OX_TAP_REPLY : action;
     }
 
     /** oxDesktop comma_after_mention: "@name, " when the mention starts the message. */

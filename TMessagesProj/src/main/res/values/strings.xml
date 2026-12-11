@@ -12259,4 +12259,14 @@
     <string name="OxNoNotifyDelay">Disable Notification Delay</string>
     <string name="OxMenuReport">\"Report\" in the Message Menu</string>
     <string name="OxHideStories">Hide Stories</string>
+    <string name="OxDoubleTapHeader">Double Tap</string>
+    <string name="OxDoubleTapIncoming">Incoming Messages</string>
+    <string name="OxDoubleTapOutgoing">Outgoing Messages</string>
+    <string name="OxActionReply">Reply</string>
+    <string name="OxActionReaction">Reaction</string>
+    <string name="OxActionEdit">Edit</string>
+    <string name="OxActionCopy">Copy</string>
+    <string name="OxActionForward">Forward</string>
+    <string name="OxActionNone">Disabled</string>
+    <string name="OxDoubleTapInfo">Some actions require administrator rights in the chat or channel. Edit falls back to the reaction when the message cannot be edited.</string>
 </resources>
