@@ -146,7 +146,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 |---|---|---|
 | Ghost (`ghost_mode`, `ghost_hide_online`, `ghost_hide_read_*`, `ghost_hide_typing`) | 🟡 | PR #1: не шлёт онлайн, прочтение и «печатает»; дальше — просмотры историй и прослушивание голосовых |
 | Локальный «был в сети» (`lastseen_local`), дата регистрации (`extera_regdate`) | ⬜ | |
-| Антиудаление (`anti_delete`, `deleted_mark_text/color`, `deleted_opacity`) | ⬜ | хранить удалённые сообщения в БД, помечать «Удалено» |
+| Антиудаление (`anti_delete`, `deleted_mark_text/color`, `deleted_opacity`) | 🟡 | PR #1: удалённые собеседником сообщения не стираются, у времени метка `deleted_mark_text`; дальше цвет метки и прозрачность, редактирование текста метки |
 
 ### Плагины
 | Десктоп | Android | Примечание |

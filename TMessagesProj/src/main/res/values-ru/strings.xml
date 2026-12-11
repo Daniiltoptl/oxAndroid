@@ -290,4 +290,6 @@
     <string name="OxIdBot">Bot API</string>
     <string name="OxShowIdAbout">Telegram API показывает ID как есть, Bot API добавляет минус для групп и -100 для супергрупп и каналов.</string>
     <string name="OxHidePhone">Скрывать номер телефона</string>
+    <string name="OxAntiDelete">Сохранять удаленные сообщения</string>
+    <string name="OxAntiDeleteInfo">Сохранять удаленные собеседником сообщения с пометкой рядом со временем. Сообщения, удаленные вами на этом устройстве, удаляются как обычно.</string>
 </resources>

@@ -9,6 +9,7 @@ import static org.telegram.messenger.LocaleController.getString;
 
 import android.view.View;
 
+import org.oxdesktop.OxAntiDelete;
 import org.oxdesktop.OxBadges;
 import org.oxdesktop.OxConfig;
 import org.oxdesktop.OxGhost;
@@ -36,6 +37,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_GHOST_READ_GROUPS = 23;
     private static final int ID_GHOST_READ_PMS = 24;
     private static final int ID_GHOST_TYPING = 25;
+    private static final int ID_ANTI_DELETE = 40;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -69,6 +71,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_GHOST_TYPING, getString(R.string.OxGhostHideTyping)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_TYPING)).setEnabled(ghost));
         items.add(UItem.asShadow(getString(R.string.OxGhostInfo)));
 
+        items.add(UItem.asCheck(ID_ANTI_DELETE, getString(R.string.OxAntiDelete)).setChecked(OxAntiDelete.enabled()));
+        items.add(UItem.asShadow(getString(R.string.OxAntiDeleteInfo)));
+
         items.add(UItem.asHeader(getString(R.string.OxBadgesHeader)));
         final boolean badges = OxConfig.badgesEnabled();
         items.add(UItem.asCheck(ID_BADGES, getString(R.string.OxBadgesShow)).setChecked(badges));
@@ -98,6 +103,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_SHOW_ID_DC:
                 OxProfile.cycleIdMode();
+                listView.adapter.update(true);
+                break;
+            case ID_ANTI_DELETE:
+                OxConfig.toggle(OxAntiDelete.KEY_ENABLED);
                 listView.adapter.update(true);
                 break;
             case ID_GHOST:

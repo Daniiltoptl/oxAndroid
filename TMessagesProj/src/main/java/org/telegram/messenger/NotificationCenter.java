@@ -342,6 +342,7 @@ public class NotificationCenter {
     public static final int onEmojiInteractionsReceived = totalEvents++;
     public static final int emojiPreviewThemesChanged = totalEvents++;
     public static final int oxBadgesUpdated = totalEvents++; // oxDesktop: badge registry or settings changed
+    public static final int oxMessagesDeleted = totalEvents++; // oxDesktop: anti-delete kept messages
     public static final int reactionsDidLoad = totalEvents++;
     public static final int attachMenuBotsDidLoad = totalEvents++;
     public static final int chatAvailableReactionsUpdated = totalEvents++;

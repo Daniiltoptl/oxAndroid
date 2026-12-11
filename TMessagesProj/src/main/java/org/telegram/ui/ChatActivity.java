@@ -3027,6 +3027,7 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.botForumDraftDelete)
             .add(NotificationCenter.joinedGroup)
             .addGlobal(NotificationCenter.emojiLoaded)
+            .addGlobal(NotificationCenter.oxMessagesDeleted)
             .addGlobal(NotificationCenter.invalidateMotionBackground)
             .addGlobal(NotificationCenter.didSetNewWallpapper)
             .addGlobal(NotificationCenter.didApplyNewTheme)
@@ -23212,6 +23213,8 @@ public class ChatActivity extends BaseFragment implements
                 });
                 showDialog(alert);
             }
+        } else if (id == NotificationCenter.oxMessagesDeleted) {
+            updateVisibleRows(); // oxDesktop anti-delete: show the "deleted" mark
         } else if (id == NotificationCenter.emojiLoaded) {
             if (chatListView != null) {
                 chatListView.invalidateViews();

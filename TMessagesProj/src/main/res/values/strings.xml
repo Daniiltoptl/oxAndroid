@@ -12202,4 +12202,6 @@
     <string name="OxIdBot">Bot API</string>
     <string name="OxShowIdAbout">Telegram API shows IDs as they are, while the Bot API adds a minus sign for groups and -100 for supergroups and channels.</string>
     <string name="OxHidePhone">Hide Phone Number</string>
+    <string name="OxAntiDelete">Keep deleted messages</string>
+    <string name="OxAntiDeleteInfo">Keep messages deleted by the other side and mark them next to the time. Messages you delete on this device are still deleted.</string>
 </resources>

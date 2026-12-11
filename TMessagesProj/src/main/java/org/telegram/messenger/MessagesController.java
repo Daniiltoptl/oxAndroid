@@ -17045,6 +17045,9 @@ public class MessagesController extends BaseController implements NotificationCe
                     value = getMessagesStorage().getDialogReadMax(true, dialogId);
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
+            } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages
+                    && org.oxdesktop.OxAntiDelete.keep(currentAccount, 0, ((TL_update.TL_updateDeleteMessages) baseUpdate).messages)) {
+                // oxDesktop anti-delete: keep the messages, they are marked as deleted
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
                 if (deletedMessages == null) {
@@ -17572,6 +17575,9 @@ public class MessagesController extends BaseController implements NotificationCe
                     value = getMessagesStorage().getDialogReadMax(true, dialogId);
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
+            } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages
+                    && org.oxdesktop.OxAntiDelete.keep(currentAccount, ((TL_update.TL_updateDeleteChannelMessages) baseUpdate).channel_id, ((TL_update.TL_updateDeleteChannelMessages) baseUpdate).messages)) {
+                // oxDesktop anti-delete: keep the channel messages, they are marked as deleted
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages) {
                 TL_update.TL_updateDeleteChannelMessages update = (TL_update.TL_updateDeleteChannelMessages) baseUpdate;
                 if (BuildVars.LOGS_ENABLED) {

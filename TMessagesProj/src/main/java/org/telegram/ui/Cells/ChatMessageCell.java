@@ -15730,6 +15730,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         timeString = timeString(currentMessageObject, messageObject, edited, currentMessagesGroup != null ? currentMessagesGroup.getMaxEditDate() : messageObject.messageOwner.edit_date);
+        if (org.oxdesktop.OxAntiDelete.isDeleted(messageObject)) {
+            timeString = org.oxdesktop.OxAntiDelete.markText() + " " + timeString; // oxDesktop anti-delete mark
+        }
         if (currentMessageObject.messageOwner.video_processing_pending) {
             timeString = formatString(R.string.ScheduledTimeApprox, timeString);
         }
