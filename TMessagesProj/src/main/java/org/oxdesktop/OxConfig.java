@@ -8,10 +8,14 @@ package org.oxdesktop;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import org.json.JSONObject;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.FileLog;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * oxDesktop settings, kept apart from Telegram's own preferences.
@@ -101,6 +105,66 @@ public final class OxConfig {
 
     public static void toggle(String key) {
         setBoolean(key, !getBool(key));
+    }
+
+    /** Settings as JSON with the desktop's key names (Config::exportJson). */
+    public static String exportJson() {
+        final JSONObject json = new JSONObject();
+        try {
+            for (Map.Entry<String, Object> e : new TreeMap<>(DEFAULTS).entrySet()) {
+                final Object def = e.getValue();
+                final String key = e.getKey();
+                if (def instanceof Boolean) {
+                    json.put(key, getBool(key));
+                } else if (def instanceof Integer) {
+                    json.put(key, getInt(key));
+                } else {
+                    json.put(key, getString(key));
+                }
+            }
+            return json.toString(2);
+        } catch (Exception e) {
+            FileLog.e(e);
+            return "{}";
+        }
+    }
+
+    /**
+     * Imports keys this client knows, like the desktop's Config::importJson; others (desktop-only
+     * features) are ignored. Returns the number of applied keys, or -1 if it is not a JSON object.
+     */
+    public static int importJson(String text) {
+        final JSONObject json;
+        try {
+            json = new JSONObject(text == null ? "" : text.trim());
+        } catch (Exception e) {
+            return -1;
+        }
+        final SharedPreferences.Editor editor = prefs().edit();
+        int applied = 0;
+        final Iterator<String> keys = json.keys();
+        while (keys.hasNext()) {
+            final String key = keys.next();
+            final Object def = DEFAULTS.get(key);
+            final Object value = json.opt(key);
+            if (def instanceof Boolean && value instanceof Boolean) {
+                editor.putBoolean(key, (Boolean) value);
+            } else if (def instanceof Integer && value instanceof Number) {
+                editor.putInt(key, ((Number) value).intValue());
+            } else if (def instanceof String && value instanceof String) {
+                editor.putString(key, (String) value);
+            } else {
+                continue;
+            }
+            applied++;
+        }
+        editor.apply();
+        return applied;
+    }
+
+    /** Back to defaults. */
+    public static void reset() {
+        prefs().edit().clear().apply();
     }
 
     /** Show oxDesktop / exteraGram badges next to names. */

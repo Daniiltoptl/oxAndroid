@@ -12247,4 +12247,13 @@
     <string name="OxDisableAi">Disable Telegram AI Features</string>
     <string name="OxAiEditor">AI Text Editor</string>
     <string name="OxAiSummaries">AI Summaries</string>
+    <string name="OxBackupHeader">Settings</string>
+    <string name="OxExport">Export Settings</string>
+    <string name="OxImport">Import Settings</string>
+    <string name="OxReset">Reset Settings</string>
+    <string name="OxResetSure">All oxDesktop settings will be restored to their default values.</string>
+    <string name="OxExported">Settings copied to the clipboard.</string>
+    <string name="OxImported">Settings imported.</string>
+    <string name="OxImportFailed">The clipboard does not contain oxDesktop settings.</string>
+    <string name="OxBackupInfo">Export copies the settings as JSON (compatible with oxDesktop for PC); import reads them from the clipboard.</string>
 </resources>

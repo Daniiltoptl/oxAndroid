@@ -7,6 +7,9 @@ package org.oxdesktop.ui;
 
 import static org.telegram.messenger.LocaleController.getString;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.view.View;
 
 import org.oxdesktop.OxAntiDelete;
@@ -17,7 +20,11 @@ import org.oxdesktop.OxLastSeen;
 import org.oxdesktop.OxProfile;
 import org.oxdesktop.OxText;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.ui.Components.UItem;
@@ -63,6 +70,10 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_DOWNLOAD_BOOST = 37;
     private static final int ID_UPLOAD_BOOST = 38;
     private static final int ID_GREETING_WAVE = 41;
+
+    private static final int ID_EXPORT = 60;
+    private static final int ID_IMPORT = 61;
+    private static final int ID_RESET = 62;
 
     private static final int ID_SOURCE = 10;
     private static final int ID_DESKTOP = 11;
@@ -132,6 +143,12 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_EXTERA_BADGES, getString(R.string.OxBadgesExtera)).setChecked(OxConfig.exteraBadgesEnabled()).setEnabled(badges));
         items.add(UItem.asShadow(getString(R.string.OxBadgesInfo)));
 
+        items.add(UItem.asHeader(getString(R.string.OxBackupHeader)));
+        items.add(UItem.asButton(ID_EXPORT, getString(R.string.OxExport)));
+        items.add(UItem.asButton(ID_IMPORT, getString(R.string.OxImport)));
+        items.add(UItem.asButton(ID_RESET, getString(R.string.OxReset)).red());
+        items.add(UItem.asShadow(getString(R.string.OxBackupInfo)));
+
         items.add(UItem.asHeader(getString(R.string.OxAboutHeader)));
         items.add(UItem.asButton(ID_SOURCE, getString(R.string.OxSourceCode), "GitHub"));
         items.add(UItem.asButton(ID_DESKTOP, getString(R.string.OxDesktopClient), "GitHub"));
@@ -190,6 +207,42 @@ public class OxSettingsActivity extends UniversalFragment {
                 }
                 OxConfig.toggle(item.id == ID_AI_EDITOR ? "telegram_ai_editor" : "telegram_ai_summaries");
                 listView.adapter.update(true);
+                break;
+            case ID_EXPORT:
+                AndroidUtilities.addToClipboard(OxConfig.exportJson());
+                BulletinFactory.of(this).createSuccessBulletin(getString(R.string.OxExported)).show();
+                break;
+            case ID_IMPORT: {
+                CharSequence clip = null;
+                try {
+                    final ClipboardManager cm = (ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
+                    final ClipData data = cm != null ? cm.getPrimaryClip() : null;
+                    if (data != null && data.getItemCount() > 0) {
+                        clip = data.getItemAt(0).coerceToText(ApplicationLoader.applicationContext);
+                    }
+                } catch (Exception ignore) {
+                }
+                if (clip != null && OxConfig.importJson(clip.toString()) > 0) {
+                    OxBadges.onSettingsChanged();
+                    listView.adapter.update(true);
+                    BulletinFactory.of(this).createSuccessBulletin(getString(R.string.OxImported)).show();
+                } else {
+                    BulletinFactory.of(this).createErrorBulletin(getString(R.string.OxImportFailed)).show();
+                }
+                break;
+            }
+            case ID_RESET:
+                new AlertDialog.Builder(getContext(), getResourceProvider())
+                    .setTitle(getString(R.string.OxReset))
+                    .setMessage(getString(R.string.OxResetSure))
+                    .setPositiveButton(getString(R.string.OxReset), (d, w) -> {
+                        OxConfig.reset();
+                        OxBadges.onSettingsChanged();
+                        listView.adapter.update(true);
+                    })
+                    .setNegativeButton(getString(R.string.Cancel), null)
+                    .makeRed(AlertDialog.BUTTON_POSITIVE)
+                    .show();
                 break;
             case ID_STICKER_TIME:
                 OxConfig.setInt("sticker_time", OxConfig.getInt("sticker_time") == 2 ? 0 : 2);

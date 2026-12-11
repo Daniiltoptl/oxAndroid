@@ -335,4 +335,13 @@
     <string name="OxDisableAi">Отключить ИИ-функции Telegram</string>
     <string name="OxAiEditor">ИИ-редактор текста</string>
     <string name="OxAiSummaries">ИИ-краткие сводки</string>
+    <string name="OxBackupHeader">Настройки</string>
+    <string name="OxExport">Экспорт настроек</string>
+    <string name="OxImport">Импорт настроек</string>
+    <string name="OxReset">Сброс настроек</string>
+    <string name="OxResetSure">Все настройки oxDesktop вернутся к значениям по умолчанию.</string>
+    <string name="OxExported">Настройки скопированы в буфер обмена.</string>
+    <string name="OxImported">Настройки импортированы.</string>
+    <string name="OxImportFailed">В буфере обмена нет настроек oxDesktop.</string>
+    <string name="OxBackupInfo">Экспорт копирует настройки в JSON (совместим с oxDesktop для ПК); импорт берёт их из буфера обмена.</string>
 </resources>

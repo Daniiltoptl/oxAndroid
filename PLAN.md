@@ -170,7 +170,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Changelog / «Что нового», приветствие, мастер (`extera_changelog`, `extera_welcome`, `welcome_shown`, `wizard_shown`, `changelog_seen`) | ⬜ | |
 | Локализация oxDesktop (`oxdesktop_{en,ru,uk,be,es}.strings`) | 🟡 | EN/RU в `strings.xml`; добавить uk/be/es, конвертер `.strings` → `strings.xml` в CI |
 | Звук уведомлений (`notify_sound`), задержка уведомлений (`disable_notification_delay`) | ⬜ | |
-| Экспорт/импорт/сброс настроек | ⬜ | JSON, совместимый с десктопом (`Config::exportJson`) |
+| Экспорт/импорт/сброс настроек | ✅ | PR #1: JSON с ключами десктопа (экспорт в буфер обмена, импорт из него, неизвестные ключи пропускаются), сброс с подтверждением |
 | Поддержка/донаты (`sponsor_subscribed`, ссылки) | ⬜ | только ссылки, без платежей в приложении |
 | Smart bug report (`smart_bug_report_helper`) | ⬜ | |
 | AppImage/инсталляторы, Schannel, Windows-иконки, «поверх окон» | ➖ | только для ПК |
