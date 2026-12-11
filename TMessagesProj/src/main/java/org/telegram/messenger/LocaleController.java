@@ -2995,6 +2995,10 @@ public class LocaleController {
             }
         }
         if (user == null || user.status == null || user.status.expires == 0 || UserObject.isDeleted(user) || user instanceof TLRPC.TL_userEmpty) {
+            final int oxObserved = org.oxdesktop.OxLastSeen.observed(currentAccount, user);
+            if (oxObserved > 0) {
+                return formatDateOnline(oxObserved, madeShorter); // oxDesktop lastseen_local
+            }
             return getString("ALongTimeAgo", R.string.ALongTimeAgo);
         } else {
             int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
@@ -3002,8 +3006,13 @@ public class LocaleController {
                 if (isOnline != null) {
                     isOnline[0] = true;
                 }
+                org.oxdesktop.OxLastSeen.observe(currentAccount, user, currentTime); // oxDesktop lastseen_local
                 return getString("Online", R.string.Online);
             } else {
+                final int oxObserved = user.status.expires < 0 ? org.oxdesktop.OxLastSeen.observed(currentAccount, user) : 0;
+                if (oxObserved > 0) {
+                    return formatDateOnline(oxObserved, madeShorter); // oxDesktop lastseen_local: status hidden by the server
+                }
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {

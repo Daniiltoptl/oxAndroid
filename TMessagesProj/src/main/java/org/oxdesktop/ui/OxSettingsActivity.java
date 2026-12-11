@@ -13,6 +13,7 @@ import org.oxdesktop.OxAntiDelete;
 import org.oxdesktop.OxBadges;
 import org.oxdesktop.OxConfig;
 import org.oxdesktop.OxGhost;
+import org.oxdesktop.OxLastSeen;
 import org.oxdesktop.OxProfile;
 import org.oxdesktop.OxText;
 import org.telegram.messenger.NotificationCenter;
@@ -40,6 +41,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_GHOST_READ_PMS = 24;
     private static final int ID_GHOST_TYPING = 25;
     private static final int ID_ANTI_DELETE = 40;
+    private static final int ID_LOCAL_LAST_SEEN = 42;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -84,6 +86,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_GHOST_READ_CHANNELS, getString(R.string.OxGhostHideReadChannels)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_READ_CHANNELS)).setEnabled(ghost));
         items.add(UItem.asCheck(ID_GHOST_TYPING, getString(R.string.OxGhostHideTyping)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_TYPING)).setEnabled(ghost));
         items.add(UItem.asShadow(getString(R.string.OxGhostInfo)));
+
+        items.add(UItem.asCheck(ID_LOCAL_LAST_SEEN, getString(R.string.OxLocalLastSeen)).setChecked(OxLastSeen.enabled()));
+        items.add(UItem.asShadow(getString(R.string.OxLocalLastSeenInfo)));
 
         items.add(UItem.asCheck(ID_ANTI_DELETE, getString(R.string.OxAntiDelete)).setChecked(OxAntiDelete.enabled()));
         items.add(UItem.asShadow(getString(R.string.OxAntiDeleteInfo)));
@@ -135,6 +140,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_GREETING_WAVE:
                 OxConfig.toggle("disable_greeting_sticker");
+                listView.adapter.update(true);
+                break;
+            case ID_LOCAL_LAST_SEEN:
+                OxConfig.toggle(OxLastSeen.KEY_ENABLED);
                 listView.adapter.update(true);
                 break;
             case ID_ANTI_DELETE:

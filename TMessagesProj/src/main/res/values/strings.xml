@@ -12227,4 +12227,6 @@
     <string name="OxCrashTitle">oxDesktop crashed</string>
     <string name="OxCrashOffer">The previous session ended unexpectedly. Send the report and a description of what happened to @radoqi. Check the report before sending.</string>
     <string name="OxCrashOpen">Open @radoqi</string>
+    <string name="OxLocalLastSeen">Remember the last seen online time</string>
+    <string name="OxLocalLastSeenInfo">The client remembers when it saw a user online and shows that time when the server hides the status. These are local observations, not the server last seen.</string>
 </resources>

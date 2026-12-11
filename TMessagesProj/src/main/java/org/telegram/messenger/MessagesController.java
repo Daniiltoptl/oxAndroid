@@ -18192,6 +18192,9 @@ public class MessagesController extends BaseController implements NotificationCe
                         if (currentUser != null) {
                             currentUser.id = update.user_id;
                             currentUser.status = update.status;
+                            if (update.status instanceof TLRPC.TL_userStatusOnline) {
+                                org.oxdesktop.OxLastSeen.observe(currentAccount, currentUser, getConnectionsManager().getCurrentTime()); // oxDesktop lastseen_local
+                            }
                         }
                         TLRPC.User toDbUser = new TLRPC.TL_user();
                         toDbUser.id = update.user_id;
