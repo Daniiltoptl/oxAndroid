@@ -330,4 +330,6 @@
     <string name="OxBoostMedium">Среднее</string>
     <string name="OxBoostMax">Максимальное</string>
     <string name="OxBoostInfo">Больше параллельных запросов и крупнее части файла. На медленном соединении может не помочь.</string>
+    <string name="OxStickerSize">Размер стикеров</string>
+    <string name="OxStickerTimeHidden">Скрывать время на стикерах</string>
 </resources>

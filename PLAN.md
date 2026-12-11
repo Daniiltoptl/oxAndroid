@@ -126,7 +126,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 ### Чаты (Chats)
 | Десктоп | Android | Примечание |
 |---|---|---|
-| Размер и время стикеров (`sticker_size`, `sticker_time`) | ⬜ | `ChatMessageCell` |
+| Размер и время стикеров (`sticker_size`, `sticker_time`) | 🟡 | PR #1: размер 4–20 (14 — обычный) и скрытое время; режим «время сбоку» — дальше |
 | GIF-бот, безлимит недавних стикеров, локальный премиум-эмодзи, скрыть реакции (`gif_bot`, `unlimited_recent_stickers`, `local_premium_emoji`, `hide_reactions_*`) | ⬜ | |
 | Двойное нажатие по сообщению (`double_click_incoming/outgoing`) | 🟡 | в базе есть «быстрая реакция»; добавить выбор действия (ответ/копировать/редактировать/…) |
 | Нижняя кнопка канала, широкие посты (`bottom_button`, `wide_posts*`, `feed_wide_posts`) | ⬜ | |

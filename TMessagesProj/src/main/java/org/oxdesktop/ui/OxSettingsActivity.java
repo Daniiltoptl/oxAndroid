@@ -48,6 +48,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_DISABLE_MARKDOWN = 46;
     private static final int ID_EDITED_ICON = 47;
     private static final int ID_FORWARD_COUNT = 48;
+    private static final int ID_STICKER_TIME = 49;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -84,6 +85,11 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_DOWNLOAD_BOOST, getString(R.string.OxDownloadBoost), boostName()));
         items.add(UItem.asCheck(ID_UPLOAD_BOOST, getString(R.string.OxUploadBoost)).setChecked(OxConfig.getBool("upload_boost")));
         items.add(UItem.asShadow(getString(R.string.OxBoostInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxStickerSize)));
+        items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
+        items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
         items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
@@ -162,6 +168,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("hide_archive");
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_STICKER_TIME:
+                OxConfig.setInt("sticker_time", OxConfig.getInt("sticker_time") == 2 ? 0 : 2);
                 listView.adapter.update(true);
                 break;
             case ID_EDITED_ICON:

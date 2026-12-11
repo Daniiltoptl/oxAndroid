@@ -12242,4 +12242,6 @@
     <string name="OxBoostMedium">Medium</string>
     <string name="OxBoostMax">Maximum</string>
     <string name="OxBoostInfo">More parallel requests and bigger parts. May not help on a slow connection.</string>
+    <string name="OxStickerSize">Sticker Size</string>
+    <string name="OxStickerTimeHidden">Hide Time on Stickers</string>
 </resources>

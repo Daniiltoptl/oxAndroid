@@ -9025,6 +9025,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     } else {
                         maxHeight = maxWidth = (int) (Math.min(getParentWidth(), AndroidUtilities.displaySize.y) * 0.5f);
                     }
+                    final int oxStickerSize = org.oxdesktop.OxConfig.getInt("sticker_size"); // oxDesktop sticker_size: 14 is the default size
+                    if (oxStickerSize > 0 && oxStickerSize != 14 && !messageObject.isAnimatedEmoji() && !messageObject.isDice()) {
+                        maxHeight = maxWidth = Math.max(dp(50), Math.min((int) (getParentWidth() * 0.8f), maxWidth * oxStickerSize / 14));
+                    }
                     String filter;
                     if (messageObject.isAnimatedEmoji() || messageObject.isDice()) {
                         float zoom = MessagesController.getInstance(currentAccount).config.animatedEmojisZoom.get();
@@ -15636,6 +15640,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public static String timeString(MessageObject current, MessageObject message, boolean edited, int editDate) {
         if (current.notime || current.isSponsored() || current.isQuickReply() || current.isWelcomeMessage()) {
             return "";
+        } else if (current.isAnyKindOfSticker() && !current.isAnimatedEmoji() && org.oxdesktop.OxConfig.getInt("sticker_time") == 2) {
+            return ""; // oxDesktop sticker_time: hidden
         } else if (current.scheduled && current.messageOwner.date == 0x7FFFFFFE) {
             return "";
         } else if (current.realDate != 0) {

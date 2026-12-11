@@ -51,6 +51,8 @@ public final class OxConfig {
         DEFAULTS.put("disable_greeting_sticker", false);
         DEFAULTS.put("hide_share_button", false);
         DEFAULTS.put("edited_icon", true);
+        DEFAULTS.put("sticker_size", 14);
+        DEFAULTS.put("sticker_time", 0);
         DEFAULTS.put("forward_count", true);
         DEFAULTS.put("comma_after_mention", false);
         DEFAULTS.put("hide_copy_toast", false);
