@@ -15903,6 +15903,15 @@ public class ChatActivityEnterView extends FrameLayout implements
         });
     }
 
+    /** oxDesktop hide_send_as: opens the "Send as" picker from the chat menu. */
+    public boolean oxOpenSendAs() {
+        if (senderSelectView == null || delegate == null || delegate.getSendAsPeers() == null || delegate.getSendAsPeers().peers.size() <= 1) {
+            return false;
+        }
+        senderSelectView.callOnClick();
+        return true;
+    }
+
     public void updateSendAsButton(boolean animated) {
         updateSendAsButton(false, animated);
     }
@@ -15931,7 +15940,8 @@ public class ChatActivityEnterView extends FrameLayout implements
             && (runningAnimationAudio == null || !runningAnimationAudio.isRunning() || vtSendAsBack) // the trash animation plays where the avatar is
             && (recordedAudioPanel == null || recordedAudioPanel.getVisibility() != View.VISIBLE)
             && (isLiveComment || (!ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.canSendAsPeers(chat)) && !ChatObject.isMonoForum(chat))
-            && (parentFragment == null || parentFragment.getChatMode() != ChatActivity.MODE_WELCOME_MESSAGES);
+            && (parentFragment == null || parentFragment.getChatMode() != ChatActivity.MODE_WELCOME_MESSAGES)
+            && (isLiveComment || !org.oxdesktop.OxConfig.getBool("hide_send_as")); // oxDesktop hide_send_as
         if (isVisible) {
             createSenderSelectView();
         }

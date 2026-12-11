@@ -75,6 +75,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_BOTTOM_BUTTON = 71;
     private static final int ID_FORWARD_MODE = 72;
     private static final int ID_QUOTE_REPLY = 73;
+    private static final int ID_HIDE_SEND_AS = 74;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -138,6 +139,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_QUOTE_REPLY, getString(R.string.OxQuoteReply)).setChecked(OxConfig.getBool("quote_reply")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
+
+        items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
+        items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxHideReactions)));
         items.add(UItem.asCheck(ID_HIDE_REACT_PM, getString(R.string.OxHideReactionsPrivate)).setChecked(OxConfig.getBool("hide_reactions_private")));
@@ -331,6 +335,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_HIDE_SEND_AS:
+                OxConfig.toggle("hide_send_as");
+                listView.adapter.update(true);
+                break;
             case ID_QUOTE_REPLY:
                 OxConfig.toggle("quote_reply");
                 listView.adapter.update(true);

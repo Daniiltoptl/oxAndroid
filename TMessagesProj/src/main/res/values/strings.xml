@@ -12296,4 +12296,7 @@
     <string name="OxForwardNoCaption">No author and no caption</string>
     <string name="OxQuoteReply">Reply with Quote</string>
     <string name="OxQuoteReplyInfo">A reply quotes the text of the original message.</string>
+    <string name="OxHideSendAs">Hide \"Send as\" Button</string>
+    <string name="OxHideSendAsInfo">The \"Send as\" menu stays available in the chat menu.</string>
+    <string name="OxSendAsUnavailable">No other identities to send as in this chat.</string>
 </resources>

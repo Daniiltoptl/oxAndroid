@@ -1732,6 +1732,7 @@ public class ChatActivity extends BaseFragment implements
 
     private final static int chat_menu_topic_create = 73;
     private final static int chat_menu_topics_panel = 75;
+    private final static int ox_send_as = 76;
 
     private final static int id_chat_compose_panel = 1000;
 
@@ -3965,6 +3966,10 @@ public class ChatActivity extends BaseFragment implements
                             BulletinFactory.of(ChatActivity.this).createDownloadBulletin(isMusic ? BulletinFactory.FileType.AUDIOS : BulletinFactory.FileType.UNKNOWNS, count, themeDelegate).show();
                         }
                     });
+                } else if (id == ox_send_as) {
+                    if (chatActivityEnterView != null && !chatActivityEnterView.oxOpenSendAs()) {
+                        BulletinFactory.of(ChatActivity.this).createErrorBulletin(LocaleController.getString(R.string.OxSendAsUnavailable)).show();
+                    }
                 } else if (id == chat_enc_timer) {
                     if (getParentActivity() == null) {
                         return;
@@ -4518,6 +4523,11 @@ public class ChatActivity extends BaseFragment implements
 
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+            }
+            if (currentChat != null && org.oxdesktop.OxConfig.getBool("hide_send_as") && !ChatObject.isMonoForum(currentChat)
+                    && (!ChatObject.isChannelAndNotMegaGroup(currentChat) || ChatObject.canSendAsPeers(currentChat))) {
+                // oxDesktop hide_send_as: the "Send as" menu stays in the chat menu
+                headerItem.lazilyAddSubItem(ox_send_as, R.drawable.msg_openprofile, LocaleController.getString(R.string.SendMessageAsTitle));
             }
             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
