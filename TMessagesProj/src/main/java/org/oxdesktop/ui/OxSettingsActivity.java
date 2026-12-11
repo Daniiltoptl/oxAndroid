@@ -46,6 +46,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_COMMA_MENTION = 44;
     private static final int ID_HIDE_COPY_TOAST = 45;
     private static final int ID_DISABLE_MARKDOWN = 46;
+    private static final int ID_EDITED_ICON = 47;
+    private static final int ID_FORWARD_COUNT = 48;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -82,6 +84,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
         items.add(UItem.asCheck(ID_HIDE_COPY_TOAST, getString(R.string.OxHideCopyToast)).setChecked(OxConfig.getBool("hide_copy_toast")));
         items.add(UItem.asCheck(ID_DISABLE_MARKDOWN, getString(R.string.OxDisableMarkdown)).setChecked(OxConfig.getBool("disable_markdown")));
+        items.add(UItem.asCheck(ID_EDITED_ICON, getString(R.string.OxEditedIcon)).setChecked(OxConfig.getBool("edited_icon")));
+        items.add(UItem.asCheck(ID_FORWARD_COUNT, getString(R.string.OxForwardCount)).setChecked(OxConfig.getBool("forward_count")));
         items.add(UItem.asCheck(ID_HIDE_SHARE, getString(R.string.OxHideShare)).setChecked(OxConfig.getBool("hide_share_button")));
         items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
         items.add(UItem.asShadow(getString(R.string.OxDisableMarkdownInfo)));
@@ -145,6 +149,11 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("hide_archive");
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_EDITED_ICON:
+            case ID_FORWARD_COUNT:
+                OxConfig.toggle(item.id == ID_EDITED_ICON ? "edited_icon" : "forward_count");
                 listView.adapter.update(true);
                 break;
             case ID_COMMA_MENTION:

@@ -50,6 +50,11 @@ public final class OxConfig {
         // Chats
         DEFAULTS.put("disable_greeting_sticker", false);
         DEFAULTS.put("hide_share_button", false);
+        DEFAULTS.put("edited_icon", true);
+        DEFAULTS.put("forward_count", true);
+        DEFAULTS.put("comma_after_mention", false);
+        DEFAULTS.put("hide_copy_toast", false);
+        DEFAULTS.put("disable_markdown", false);
         DEFAULTS.put("show_report_button", false);
         DEFAULTS.put("anti_delete", true);
         DEFAULTS.put("deleted_mark_text", "Удалено");

@@ -12234,4 +12234,6 @@
     <string name="OxDisableMarkdownInfo">Disable automatic markdown formatting (**bold**, __italic__, `code`…) when sending messages.</string>
     <string name="OxCommaMention">Add Comma after Mention</string>
     <string name="OxHideCopyToast">Hide Copy Notification</string>
+    <string name="OxEditedIcon">Replace \"edited\" with an Icon</string>
+    <string name="OxForwardCount">Show Forward Count</string>
 </resources>

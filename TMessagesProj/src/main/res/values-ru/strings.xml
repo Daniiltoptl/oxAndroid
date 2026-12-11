@@ -322,4 +322,6 @@
     <string name="OxDisableMarkdownInfo">Отключает автоматическое форматирование (**жирный**, __курсив__, `код`…) при отправке сообщений.</string>
     <string name="OxCommaMention">Запятая после упоминания</string>
     <string name="OxHideCopyToast">Скрывать уведомление о копировании</string>
+    <string name="OxEditedIcon">Иконка вместо «изменено»</string>
+    <string name="OxForwardCount">Счётчик пересылок</string>
 </resources>
