@@ -2632,6 +2632,21 @@ public class LocaleController {
     }
 
     public static String formatDateOnline(long date, boolean[] madeShorter) {
+        if (org.oxdesktop.OxConfig.getBool("relative_last_seen")) {
+            // oxDesktop relative_last_seen: "last seen 5 minutes / 3 hours / 2 days ago" up to 30 days
+            final long diff = System.currentTimeMillis() / 1000 - date;
+            final long minutes = diff / 60;
+            final long hours = diff / 3600;
+            if (minutes < 1) {
+                return getString(R.string.OxLastSeenNow);
+            } else if (minutes < 60) {
+                return formatPluralString("OxLastSeenMinutes", (int) minutes);
+            } else if (hours < 24) {
+                return formatPluralString("OxLastSeenHours", (int) hours);
+            } else if (hours < 24 * 30) {
+                return formatPluralString("OxLastSeenDays", (int) (hours / 24));
+            }
+        }
         try {
             date *= 1000;
             Calendar rightNow = Calendar.getInstance();

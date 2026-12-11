@@ -12210,4 +12210,18 @@
     <string name="OxFilterZalgoInfo">Removes \"Zalgo\" symbols in names and messages.</string>
     <string name="OxChatsHeader">Chats</string>
     <string name="OxGreetingWave">👋 Instead of Greeting Sticker</string>
+    <string name="OxLastSeenNow">last seen just now</string>
+    <string name="OxLastSeenMinutes_one">last seen %1$d minute ago</string>
+    <string name="OxLastSeenMinutes_other">last seen %1$d minutes ago</string>
+    <string name="OxLastSeenHours_one">last seen %1$d hour ago</string>
+    <string name="OxLastSeenHours_other">last seen %1$d hours ago</string>
+    <string name="OxLastSeenDays_one">last seen %1$d day ago</string>
+    <string name="OxLastSeenDays_other">last seen %1$d days ago</string>
+    <string name="OxRelativeLastSeen">Relative Last Seen</string>
+    <string name="OxLastSeenMinutes_few">last seen %1$d minutes ago</string>
+    <string name="OxLastSeenMinutes_many">last seen %1$d minutes ago</string>
+    <string name="OxLastSeenHours_few">last seen %1$d hours ago</string>
+    <string name="OxLastSeenHours_many">last seen %1$d hours ago</string>
+    <string name="OxLastSeenDays_few">last seen %1$d days ago</string>
+    <string name="OxLastSeenDays_many">last seen %1$d days ago</string>
 </resources>

@@ -47,6 +47,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_HIDE_PHONE = 33;
     private static final int ID_FILTER_ZALGO = 34;
     private static final int ID_HIDE_ARCHIVE = 35;
+    private static final int ID_RELATIVE_LAST_SEEN = 36;
     private static final int ID_GREETING_WAVE = 41;
 
     private static final int ID_SOURCE = 10;
@@ -62,6 +63,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(getString(R.string.OxGeneralHeader)));
         items.add(UItem.asCheck(ID_NUMBER_ROUNDING, getString(R.string.OxNumberRounding)).setChecked(OxConfig.getBool("disable_number_rounding")));
         items.add(UItem.asCheck(ID_TIME_SECONDS, getString(R.string.OxTimeSeconds)).setChecked(OxConfig.getBool("time_with_seconds")));
+        items.add(UItem.asCheck(ID_RELATIVE_LAST_SEEN, getString(R.string.OxRelativeLastSeen)).setChecked(OxConfig.getBool("relative_last_seen")));
         items.add(UItem.asCheck(ID_HIDE_PHONE, getString(R.string.OxHidePhone)).setChecked(OxConfig.getBool(OxProfile.KEY_HIDE_PHONE)));
         items.add(UItem.asButton(ID_SHOW_ID_DC, getString(R.string.OxShowIdDc), idModeName()));
         items.add(UItem.asShadow(getString(R.string.OxShowIdAbout)));
@@ -115,6 +117,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_SHOW_ID_DC:
                 OxProfile.cycleIdMode();
+                listView.adapter.update(true);
+                break;
+            case ID_RELATIVE_LAST_SEEN:
+                OxConfig.toggle("relative_last_seen");
                 listView.adapter.update(true);
                 break;
             case ID_FILTER_ZALGO:

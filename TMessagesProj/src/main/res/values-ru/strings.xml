@@ -298,4 +298,18 @@
     <string name="OxFilterZalgoInfo">Удаляет символы «Zalgo» из имён и сообщений.</string>
     <string name="OxChatsHeader">Чаты</string>
     <string name="OxGreetingWave">Эмодзи 👋 вместо приветственного стикера</string>
+    <string name="OxLastSeenNow">был(а) только что</string>
+    <string name="OxLastSeenMinutes_one">был(а) %1$d минуту назад</string>
+    <string name="OxLastSeenMinutes_few">был(а) %1$d минуты назад</string>
+    <string name="OxLastSeenMinutes_many">был(а) %1$d минут назад</string>
+    <string name="OxLastSeenMinutes_other">был(а) %1$d минуты назад</string>
+    <string name="OxLastSeenHours_one">был(а) %1$d час назад</string>
+    <string name="OxLastSeenHours_few">был(а) %1$d часа назад</string>
+    <string name="OxLastSeenHours_many">был(а) %1$d часов назад</string>
+    <string name="OxLastSeenHours_other">был(а) %1$d часа назад</string>
+    <string name="OxLastSeenDays_one">был(а) %1$d день назад</string>
+    <string name="OxLastSeenDays_few">был(а) %1$d дня назад</string>
+    <string name="OxLastSeenDays_many">был(а) %1$d дней назад</string>
+    <string name="OxLastSeenDays_other">был(а) %1$d дня назад</string>
+    <string name="OxRelativeLastSeen">Относительное время в сети</string>
 </resources>
