@@ -40,6 +40,8 @@ api_id/api_hash только из секретов репозитория, ни�
 - Кэш ccache/Gradle в CI, чтобы сборка шла быстрее; ночная сборка всех ABI.
 
 ## Этап 2 — раздел настроек oxDesktop
+
+
 Пункт «oxDesktop» в настройках (`SettingsActivity` → новый `OxSettingsActivity`), разделы как на
 десктопе (`Telegram/SourceFiles/extera`, `extera_menu.*`, `extera_config.*`):
 - Внешний вид (MD3-тема, иконки, шрифт), Чаты (ghost-режим, last seen, regdate, фильтр поиска),
@@ -47,7 +49,16 @@ api_id/api_hash только из секретов репозитория, ни�
 - Хранение: `SharedPreferences("oxconfig")` с теми же ключами, что в `extera_config`, чтобы
   экспорт/импорт настроек был совместим с десктопом.
 
+**Начато (PR #1):** пункт «oxDesktop» вверху настроек → `org.oxdesktop.ui.OxSettingsActivity`
+(`UniversalFragment`), настройки в `org.oxdesktop.OxConfig`. Пока есть разделы «Бейджи» и «О приложении»;
+остальные добавляются по мере появления функций. Строки EN/RU в `values/` и `values-ru/strings.xml`.
+
 ## Этап 3 — бейджи oxDesktop
+**Начато (PR #1):** `org.oxdesktop.OxBadges` — порт `extera_badges.cpp` (реестр, профили exteraGram,
+кэш `files/ox_profiles.json`, обновление раз в час, событие `NotificationCenter.oxBadgesUpdated`).
+Бейдж показывается в профиле слева от имени (слот значка верификации бота). Дальше: бейдж в списке
+чатов, в заголовке чата и у имени отправителя; подпись бейджа (`text`) и номер по нажатию.
+
 Логика десктопа: `extera_badges.cpp/.h`.
 - Источники: `https://raw.githubusercontent.com/nanodevmc/oxDesktop/main/badges.json`,
   `trusted_hashes.json` оттуда же и профили `https://api.exteragram.app/api/v1/profiles`.
