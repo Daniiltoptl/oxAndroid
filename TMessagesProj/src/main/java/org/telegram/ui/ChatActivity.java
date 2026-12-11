@@ -7530,10 +7530,10 @@ public class ChatActivity extends BaseFragment implements
                     searchUserMessages(user, null);
                 } else {
                     if (UserObject.getPublicUsername(user) != null) {
-                        chatActivityEnterView.replaceWithText(start, len, "@" + UserObject.getPublicUsername(user) + " ", false);
+                        chatActivityEnterView.replaceWithText(start, len, "@" + UserObject.getPublicUsername(user) + oxMentionSuffix(start), false);
                     } else {
                         String name = UserObject.getFirstName(user, false);
-                        Spannable spannable = new SpannableString(name + " ");
+                        Spannable spannable = new SpannableString(name + oxMentionSuffix(start));
                         spannable.setSpan(new URLSpanUserMention("" + user.id, 3), 0, spannable.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                         chatActivityEnterView.replaceWithText(start, len, spannable, false);
                     }
@@ -13522,6 +13522,18 @@ public class ChatActivity extends BaseFragment implements
 
     public long getDialogId() {
         return dialog_id;
+    }
+
+    /** oxDesktop comma_after_mention: "@name, " when the mention starts the message. */
+    private String oxMentionSuffix(int start) {
+        if (!org.oxdesktop.OxConfig.getBool("comma_after_mention") || chatActivityEnterView == null) {
+            return " ";
+        }
+        final CharSequence text = chatActivityEnterView.getFieldText();
+        if (text == null || start <= 0) {
+            return ", ";
+        }
+        return TextUtils.isEmpty(text.subSequence(0, Math.min(start, text.length())).toString().trim()) ? ", " : " ";
     }
     public int getDialogFolderId() {
         return dialogFolderId;

@@ -43,6 +43,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_ANTI_DELETE = 40;
     private static final int ID_LOCAL_LAST_SEEN = 42;
     private static final int ID_HIDE_SHARE = 43;
+    private static final int ID_COMMA_MENTION = 44;
+    private static final int ID_HIDE_COPY_TOAST = 45;
+    private static final int ID_DISABLE_MARKDOWN = 46;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -76,8 +79,12 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
+        items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
+        items.add(UItem.asCheck(ID_HIDE_COPY_TOAST, getString(R.string.OxHideCopyToast)).setChecked(OxConfig.getBool("hide_copy_toast")));
+        items.add(UItem.asCheck(ID_DISABLE_MARKDOWN, getString(R.string.OxDisableMarkdown)).setChecked(OxConfig.getBool("disable_markdown")));
         items.add(UItem.asCheck(ID_HIDE_SHARE, getString(R.string.OxHideShare)).setChecked(OxConfig.getBool("hide_share_button")));
         items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
+        items.add(UItem.asShadow(getString(R.string.OxDisableMarkdownInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
@@ -138,6 +145,12 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("hide_archive");
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_COMMA_MENTION:
+            case ID_HIDE_COPY_TOAST:
+            case ID_DISABLE_MARKDOWN:
+                OxConfig.toggle(item.id == ID_COMMA_MENTION ? "comma_after_mention" : item.id == ID_HIDE_COPY_TOAST ? "hide_copy_toast" : "disable_markdown");
                 listView.adapter.update(true);
                 break;
             case ID_HIDE_SHARE:

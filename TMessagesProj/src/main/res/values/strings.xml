@@ -12230,4 +12230,8 @@
     <string name="OxLocalLastSeen">Remember the last seen online time</string>
     <string name="OxLocalLastSeenInfo">The client remembers when it saw a user online and shows that time when the server hides the status. These are local observations, not the server last seen.</string>
     <string name="OxHideShare">Hide Side \"Share\" Button</string>
+    <string name="OxDisableMarkdown">Disable Markdown Formatting</string>
+    <string name="OxDisableMarkdownInfo">Disable automatic markdown formatting (**bold**, __italic__, `code`…) when sending messages.</string>
+    <string name="OxCommaMention">Add Comma after Mention</string>
+    <string name="OxHideCopyToast">Hide Copy Notification</string>
 </resources>

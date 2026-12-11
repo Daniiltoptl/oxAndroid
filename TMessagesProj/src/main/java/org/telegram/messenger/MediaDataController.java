@@ -7374,6 +7374,9 @@ public class MediaDataController extends BaseController {
         if (message == null || message[0] == null) {
             return null;
         }
+        if (parseMarkdown && org.oxdesktop.OxConfig.getBool("disable_markdown")) {
+            parseMarkdown = false; // oxDesktop: no markdown when sending
+        }
         ArrayList<TLRPC.MessageEntity> entities = null;
         int index;
         int start = -1;
