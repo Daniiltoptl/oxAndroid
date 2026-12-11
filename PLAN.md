@@ -105,10 +105,10 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | OCR (`ocr_enabled`, `ocr_show_button`) | ⬜ | ML Kit Text Recognition (уже есть зависимости play-services-mlkit) |
 | Без округления чисел (`disable_number_rounding`) | ✅ | `LocaleController.formatShortNumber` |
 | Время с секундами (`time_with_seconds`) | ✅ | форматтеры `LocaleController` |
-| Фильтр Zalgo (`filter_zalgo`) | ⬜ | очистка комбинирующих символов при отрисовке |
+| Фильтр Zalgo (`filter_zalgo`) | ✅ | PR #1: та же регулярка, что на десктопе; имена (`putUser`/`putChat`) и текст сообщений со сдвигом entities |
 | Ускорение загрузки/выгрузки (`download_boost`, `upload_boost`) | ⬜ | размер частей и число потоков в `FileLoadOperation`/`FileUploadOperation` |
 | Относительный «был в сети», скрыть телефон, ID и DC (`relative_last_seen`, `hide_phone`, `show_id_dc`) | 🟡 | ID и DC в профиле и скрытие своего номера (маска вместо спойлера) готовы; дальше относительный «был в сети» |
-| Архив (`hide_archive`) | ⬜ | скрыть строку архива в списке чатов |
+| Архив (`hide_archive`) | ✅ | PR #1: строка архива скрыта, архив открывается из меню ⋮ списка чатов (на десктопе — из главного меню) |
 | Режим стримера (`streamer_*`, 25 ключей) | ⬜ | скрытие имён/аватаров/текста по типам чатов, маскирование номера/username/ID |
 
 ### Оформление (Appearance)
@@ -130,7 +130,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | GIF-бот, безлимит недавних стикеров, локальный премиум-эмодзи, скрыть реакции (`gif_bot`, `unlimited_recent_stickers`, `local_premium_emoji`, `hide_reactions_*`) | ⬜ | |
 | Двойное нажатие по сообщению (`double_click_incoming/outgoing`) | 🟡 | в базе есть «быстрая реакция»; добавить выбор действия (ответ/копировать/редактировать/…) |
 | Нижняя кнопка канала, широкие посты (`bottom_button`, `wide_posts*`, `feed_wide_posts`) | ⬜ | |
-| Отключить Telegram AI, приветственный стикер (`disable_telegram_ai`, `telegram_ai_*`, `disable_greeting_sticker`) | ⬜ | |
+| Отключить Telegram AI, приветственный стикер (`disable_telegram_ai`, `telegram_ai_*`, `disable_greeting_sticker`) | 🟡 | PR #1: 👋 вместо приветственного стикера; Telegram AI — дальше |
 | Запятая после упоминания, очередь ответов, цитата при ответе (`comma_after_mention`, `queue_reply`, `quote_reply`, `quote_deleted_*`) | ⬜ | |
 | Тост копирования, счётчик символов, сервисные сообщения, участники, цвет имени, формулы, markdown, «отправить как» (`hide_copy_toast`, `chars_counter`, `select_service`, `full_members`, `name_accent`, `inline_math`, `disable_markdown`, `hide_send_as`) | ⬜ | `inline_math`: в базе есть LaTeX (jlatexmath) |
 | Хвост сообщения, значок «изм.», индикатор онлайн, счётчик пересылок, кнопка «поделиться» (`remove_message_tail`, `edited_icon`, `online_indicator`, `forward_count`, `hide_share_button`) | ⬜ | `ChatMessageCell`/`Theme` |

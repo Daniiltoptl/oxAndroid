@@ -4795,6 +4795,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (user == null) {
             return false;
         }
+        org.oxdesktop.OxText.filterUser(user); // oxDesktop filter_zalgo
         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
         TLRPC.User oldUser = users.get(user.id);
         if (oldUser == user && !force) {
@@ -4950,6 +4951,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (chat == null) {
             return;
         }
+        org.oxdesktop.OxText.filterChat(chat); // oxDesktop filter_zalgo
         TLRPC.Chat oldChat = chats.get(chat.id);
         if (oldChat == chat) {
             return;
@@ -7793,7 +7795,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean hasHiddenArchive() {
-        return SharedConfig.archiveHidden && dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null;
+        return SharedConfig.archiveHidden && dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null && !org.oxdesktop.OxConfig.getBool("hide_archive");
     }
 
 
@@ -20924,6 +20926,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     private void addDialogToItsFolder(int index, TLRPC.Dialog dialog) {
         if (isNewsOnlyDialog(dialog.id)) return;
+        if (dialog instanceof TLRPC.TL_dialogFolder && org.oxdesktop.OxConfig.getBool("hide_archive")) return; // oxDesktop: archive is in the menu
         int folderId;
         if (dialog instanceof TLRPC.TL_dialogFolder) {
             folderId = 0;

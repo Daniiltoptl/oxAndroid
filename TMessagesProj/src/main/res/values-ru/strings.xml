@@ -292,4 +292,10 @@
     <string name="OxHidePhone">Скрывать номер телефона</string>
     <string name="OxAntiDelete">Сохранять удаленные сообщения</string>
     <string name="OxAntiDeleteInfo">Сохранять удаленные собеседником сообщения с пометкой рядом со временем. Сообщения, удаленные вами на этом устройстве, удаляются как обычно.</string>
+    <string name="OxHideArchive">Скрыть папку архива</string>
+    <string name="OxHideArchiveInfo">Архив переносится в меню ⋮ списка чатов.</string>
+    <string name="OxFilterZalgo">Фильтр «Zalgo»</string>
+    <string name="OxFilterZalgoInfo">Удаляет символы «Zalgo» из имён и сообщений.</string>
+    <string name="OxChatsHeader">Чаты</string>
+    <string name="OxGreetingWave">Эмодзи 👋 вместо приветственного стикера</string>
 </resources>

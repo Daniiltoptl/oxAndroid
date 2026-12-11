@@ -12204,4 +12204,10 @@
     <string name="OxHidePhone">Hide Phone Number</string>
     <string name="OxAntiDelete">Keep deleted messages</string>
     <string name="OxAntiDeleteInfo">Keep messages deleted by the other side and mark them next to the time. Messages you delete on this device are still deleted.</string>
+    <string name="OxHideArchive">Hide Archive Folder</string>
+    <string name="OxHideArchiveInfo">The archive is moved to the ⋮ menu of the chat list.</string>
+    <string name="OxFilterZalgo">Filter \"Zalgo\"</string>
+    <string name="OxFilterZalgoInfo">Removes \"Zalgo\" symbols in names and messages.</string>
+    <string name="OxChatsHeader">Chats</string>
+    <string name="OxGreetingWave">👋 Instead of Greeting Sticker</string>
 </resources>

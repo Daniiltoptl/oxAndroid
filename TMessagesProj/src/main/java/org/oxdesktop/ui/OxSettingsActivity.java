@@ -14,6 +14,8 @@ import org.oxdesktop.OxBadges;
 import org.oxdesktop.OxConfig;
 import org.oxdesktop.OxGhost;
 import org.oxdesktop.OxProfile;
+import org.oxdesktop.OxText;
+import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
@@ -43,6 +45,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_TIME_SECONDS = 31;
     private static final int ID_SHOW_ID_DC = 32;
     private static final int ID_HIDE_PHONE = 33;
+    private static final int ID_FILTER_ZALGO = 34;
+    private static final int ID_HIDE_ARCHIVE = 35;
+    private static final int ID_GREETING_WAVE = 41;
 
     private static final int ID_SOURCE = 10;
     private static final int ID_DESKTOP = 11;
@@ -60,6 +65,13 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_HIDE_PHONE, getString(R.string.OxHidePhone)).setChecked(OxConfig.getBool(OxProfile.KEY_HIDE_PHONE)));
         items.add(UItem.asButton(ID_SHOW_ID_DC, getString(R.string.OxShowIdDc), idModeName()));
         items.add(UItem.asShadow(getString(R.string.OxShowIdAbout)));
+        items.add(UItem.asCheck(ID_FILTER_ZALGO, getString(R.string.OxFilterZalgo)).setChecked(OxConfig.getBool(OxText.KEY_FILTER_ZALGO)));
+        items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
+        items.add(UItem.asCheck(ID_HIDE_ARCHIVE, getString(R.string.OxHideArchive)).setChecked(OxConfig.getBool("hide_archive")));
+        items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
+        items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
@@ -103,6 +115,20 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_SHOW_ID_DC:
                 OxProfile.cycleIdMode();
+                listView.adapter.update(true);
+                break;
+            case ID_FILTER_ZALGO:
+                OxConfig.toggle(OxText.KEY_FILTER_ZALGO);
+                listView.adapter.update(true);
+                break;
+            case ID_HIDE_ARCHIVE:
+                OxConfig.toggle("hide_archive");
+                getMessagesController().sortDialogs(null);
+                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_GREETING_WAVE:
+                OxConfig.toggle("disable_greeting_sticker");
                 listView.adapter.update(true);
                 break;
             case ID_ANTI_DELETE:
