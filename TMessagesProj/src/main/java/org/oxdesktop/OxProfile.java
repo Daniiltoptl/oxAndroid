@@ -69,6 +69,26 @@ public final class OxProfile {
         return dc != 0 ? "ID · DC " + dc : "ID";
     }
 
+    public static final String KEY_HIDE_PHONE = "hide_phone";
+
+    /**
+     * hide_phone: your own number is masked ("+7 ••• ••• •• ••") wherever the app shows it.
+     * The desktop wraps it in a spoiler; plain text views on Android get a mask instead.
+     */
+    public static String ownPhone(String formatted) {
+        if (formatted == null || !OxConfig.getBool(KEY_HIDE_PHONE)) {
+            return formatted;
+        }
+        final int space = formatted.indexOf(' ');
+        final int keep = space > 0 ? space : Math.min(2, formatted.length());
+        final StringBuilder sb = new StringBuilder(formatted.length());
+        for (int i = 0; i < formatted.length(); i++) {
+            final char c = formatted.charAt(i);
+            sb.append(i >= keep && Character.isDigit(c) ? '\u2022' : c);
+        }
+        return sb.toString();
+    }
+
     public static void cycleIdMode() {
         OxConfig.setInt(KEY_SHOW_ID_DC, (idMode() + 1) % 3);
     }

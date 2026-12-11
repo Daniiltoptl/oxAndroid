@@ -289,4 +289,5 @@
     <string name="OxIdTelegram">Telegram API</string>
     <string name="OxIdBot">Bot API</string>
     <string name="OxShowIdAbout">Telegram API показывает ID как есть, Bot API добавляет минус для групп и -100 для супергрупп и каналов.</string>
+    <string name="OxHidePhone">Скрывать номер телефона</string>
 </resources>
