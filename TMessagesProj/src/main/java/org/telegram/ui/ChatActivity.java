@@ -6587,7 +6587,7 @@ public class ChatActivity extends BaseFragment implements
                             canvas.translate(dp(24) * getSideMenuAlpha(), 0f);
                         }
                         imageReceiver.draw(canvas);
-                        oxDrawOnlineDot(canvas, mcell, imageReceiver);
+                        oxDrawOnlineDot(canvas, message, imageReceiver);
                         canvas.restore();
 
                         if (!replaceAnimation && child.getTranslationY() != 0) {
@@ -13564,11 +13564,12 @@ public class ChatActivity extends BaseFragment implements
     private android.graphics.Paint oxOnlinePaint;
 
     /** oxDesktop online_indicator: a green dot on the sender's avatar while they are online. */
-    private void oxDrawOnlineDot(Canvas canvas, ChatMessageCell cell, ImageReceiver avatar) {
-        if (!org.oxdesktop.OxConfig.getBool("online_indicator")) {
+    private void oxDrawOnlineDot(Canvas canvas, MessageObject message, ImageReceiver avatar) {
+        if (message == null || !org.oxdesktop.OxConfig.getBool("online_indicator")) {
             return;
         }
-        final TLRPC.User user = cell.getCurrentUser();
+        final long fromId = message.getFromChatId();
+        final TLRPC.User user = fromId > 0 ? getMessagesController().getUser(fromId) : null;
         if (user == null || user.bot || user.self || user.status == null || user.status.expires <= getConnectionsManager().getCurrentTime()) {
             return;
         }
