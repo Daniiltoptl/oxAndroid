@@ -63,6 +63,9 @@ public final class OxConfig {
         DEFAULTS.put("hide_all_chats", false);
         DEFAULTS.put("video_seek_step", 5);
         DEFAULTS.put("amoled_pure_black", false);
+        DEFAULTS.put("hide_reactions_private", false);
+        DEFAULTS.put("hide_reactions_groups", false);
+        DEFAULTS.put("hide_reactions_channels", false);
         DEFAULTS.put("double_click_outgoing", 0);
         DEFAULTS.put("disable_telegram_ai", false);
         DEFAULTS.put("telegram_ai_editor", true);

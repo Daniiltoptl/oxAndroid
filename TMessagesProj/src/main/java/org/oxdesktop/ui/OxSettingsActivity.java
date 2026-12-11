@@ -68,6 +68,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_HIDE_ALL_CHATS = 64;
     private static final int ID_SEEK_STEP = 65;
     private static final int ID_AMOLED = 66;
+    private static final int ID_HIDE_REACT_PM = 67;
+    private static final int ID_HIDE_REACT_GROUPS = 68;
+    private static final int ID_HIDE_REACT_CHANNELS = 69;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -127,6 +130,12 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_SEND_HD, getString(R.string.OxSendHd)).setChecked(OxConfig.getBool("always_send_hd")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxHideReactions)));
+        items.add(UItem.asCheck(ID_HIDE_REACT_PM, getString(R.string.OxHideReactionsPrivate)).setChecked(OxConfig.getBool("hide_reactions_private")));
+        items.add(UItem.asCheck(ID_HIDE_REACT_GROUPS, getString(R.string.OxHideReactionsGroups)).setChecked(OxConfig.getBool("hide_reactions_groups")));
+        items.add(UItem.asCheck(ID_HIDE_REACT_CHANNELS, getString(R.string.OxHideReactionsChannels)).setChecked(OxConfig.getBool("hide_reactions_channels")));
+        items.add(UItem.asShadow(getString(R.string.OxHideReactionsInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxDoubleTapHeader)));
         items.add(UItem.asButton(ID_TAP_IN, getString(R.string.OxDoubleTapIncoming), actionName(OxConfig.getInt("double_click_incoming"))));
@@ -287,6 +296,12 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_HIDE_REACT_PM:
+            case ID_HIDE_REACT_GROUPS:
+            case ID_HIDE_REACT_CHANNELS:
+                OxConfig.toggle(item.id == ID_HIDE_REACT_PM ? "hide_reactions_private" : item.id == ID_HIDE_REACT_GROUPS ? "hide_reactions_groups" : "hide_reactions_channels");
+                listView.adapter.update(true);
+                break;
             case ID_AMOLED:
                 OxConfig.toggle("amoled_pure_black");
                 Theme.setOxAmoledBlack(OxConfig.getBool("amoled_pure_black"));

@@ -6754,7 +6754,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (messageIdChanged || messageObject.reactionsChanged || wasPlayingRound != isPlayingRound) {
                 messageObject.reactionsChanged = false;
                 boolean isTag = messageObject.messageOwner != null && messageObject.messageOwner.reactions != null && messageObject.messageOwner.reactions.reactions_as_tags;
-                if (messageObject.shouldDrawReactions() && !messageObject.isExpiredStory() && (currentPosition == null || ((currentPosition.flags & MessageObject.POSITION_FLAG_BOTTOM) != 0))) {
+                if (messageObject.shouldDrawReactions() && !messageObject.isExpiredStory() && (isTag || !oxReactionsHidden(messageObject)) && (currentPosition == null || ((currentPosition.flags & MessageObject.POSITION_FLAG_BOTTOM) != 0))) {
                     boolean isSmall = !messageObject.shouldDrawReactionsInLayout();
                     if (currentPosition != null) {
                         MessageObject primaryMessage = groupedMessages.findPrimaryMessageObject();
@@ -17232,6 +17232,18 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         return null;
+    }
+
+    /** oxDesktop hide_reactions_private / _groups / _channels (saved message tags stay). */
+    private boolean oxReactionsHidden(MessageObject messageObject) {
+        final long dialogId = messageObject.getDialogId();
+        if (dialogId >= 0) {
+            return org.oxdesktop.OxConfig.getBool("hide_reactions_private");
+        }
+        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        return ChatObject.isChannelAndNotMegaGroup(chat)
+            ? org.oxdesktop.OxConfig.getBool("hide_reactions_channels")
+            : org.oxdesktop.OxConfig.getBool("hide_reactions_groups");
     }
 
     private long getAuthorBotVerificationId() {

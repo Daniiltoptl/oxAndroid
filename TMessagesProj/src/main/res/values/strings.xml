@@ -12279,4 +12279,9 @@
     <string name="OxSeconds">%1$d s</string>
     <string name="OxAmoled">AMOLED Pure Black</string>
     <string name="OxAmoledInfo">Pure black backgrounds in dark themes.</string>
+    <string name="OxHideReactions">Hide Reactions</string>
+    <string name="OxHideReactionsPrivate">Private Chats</string>
+    <string name="OxHideReactionsGroups">Groups</string>
+    <string name="OxHideReactionsChannels">Channels</string>
+    <string name="OxHideReactionsInfo">Reactions will be completely hidden from the interface.</string>
 </resources>

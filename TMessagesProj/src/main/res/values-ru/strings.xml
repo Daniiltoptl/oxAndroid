@@ -367,4 +367,9 @@
     <string name="OxSeconds">%1$d с</string>
     <string name="OxAmoled">Чисто чёрный (AMOLED)</string>
     <string name="OxAmoledInfo">Чёрный фон в тёмных темах.</string>
+    <string name="OxHideReactions">Скрывать реакции</string>
+    <string name="OxHideReactionsPrivate">Личные чаты</string>
+    <string name="OxHideReactionsGroups">Группы</string>
+    <string name="OxHideReactionsChannels">Каналы</string>
+    <string name="OxHideReactionsInfo">Реакции будут полностью скрыты из интерфейса.</string>
 </resources>
