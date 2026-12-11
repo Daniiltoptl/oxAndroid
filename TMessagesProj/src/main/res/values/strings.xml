@@ -12287,4 +12287,7 @@
     <string name="OxFolderCounter">Notification Counter</string>
     <string name="OxCounterAll">All Chats</string>
     <string name="OxCounterUnmuted">Unmuted Chats</string>
+    <string name="OxBottomButton">Bottom Button</string>
+    <string name="OxBottomMute">Mute</string>
+    <string name="OxBottomDiscuss">Discuss</string>
 </resources>

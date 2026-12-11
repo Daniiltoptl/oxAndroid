@@ -8843,6 +8843,10 @@ public class ChatActivity extends BaseFragment implements
                         changeChannelNews(false, false);
                     } else if (isNewsChannel()) {
                         showChannelMembershipMenu();
+                    } else if (oxDiscussButton()) {
+                        final Bundle oxArgs = new Bundle();
+                        oxArgs.putLong("chat_id", chatInfo.linked_chat_id);
+                        presentFragment(new ChatActivity(oxArgs));
                     } else {
                         toggleMute(true);
                     }
@@ -13549,6 +13553,12 @@ public class ChatActivity extends BaseFragment implements
 
     public long getDialogId() {
         return dialog_id;
+    }
+
+    /** oxDesktop bottom_button == 1: the channel's bottom button opens the linked discussion. */
+    private boolean oxDiscussButton() {
+        return org.oxdesktop.OxConfig.getInt("bottom_button") == 1 && ChatObject.isChannelAndNotMegaGroup(currentChat)
+            && !isThreadChat() && chatInfo != null && chatInfo.linked_chat_id != 0;
     }
 
     private android.graphics.Paint oxOnlinePaint;
@@ -29416,6 +29426,9 @@ public class ChatActivity extends BaseFragment implements
                             offer ? "add_chats" : (currentChat.in_news ? "in_news" : "in_chats") + (getMessagesController().isDialogMuted(dialog_id, 0) ? "_muted" : ""));
                         // the offer uses the settled state's white glass pill
                         bottomOverlayChatText.setEnabled(!channelMembershipRequest);
+                    } else if (oxDiscussButton()) {
+                        bottomOverlayChatText.setText(LocaleController.getString(R.string.ViewDiscussion), false);
+                        bottomOverlayChatText.setEnabled(true);
                     } else if (!getMessagesController().isDialogMuted(dialog_id, getTopicId())) {
                         bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelMuteNoCaps), false);
                         bottomOverlayChatText.setEnabled(true);

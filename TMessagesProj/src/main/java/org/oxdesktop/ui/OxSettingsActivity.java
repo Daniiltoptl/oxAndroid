@@ -72,6 +72,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_HIDE_REACT_GROUPS = 68;
     private static final int ID_HIDE_REACT_CHANNELS = 69;
     private static final int ID_FOLDER_COUNTER = 70;
+    private static final int ID_BOTTOM_BUTTON = 71;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -113,6 +114,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
         items.add(UItem.asCheck(ID_REMOVE_TAIL, getString(R.string.OxRemoveTail)).setChecked(OxConfig.getBool("remove_message_tail")));
+        items.add(UItem.asButton(ID_BOTTOM_BUTTON, getString(R.string.OxBottomButton), getString(OxConfig.getInt("bottom_button") == 1 ? R.string.OxBottomDiscuss : R.string.OxBottomMute)));
         items.add(UItem.asCheck(ID_ONLINE_DOT, getString(R.string.OxOnlineIndicator)).setChecked(OxConfig.getBool("online_indicator")));
         items.add(UItem.asButton(ID_FOLDER_COUNTER, getString(R.string.OxFolderCounter), getString(OxConfig.getInt("folder_counter") == 1 ? R.string.OxCounterUnmuted : R.string.OxCounterAll)));
         items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, getString(R.string.OxHideAllChats)).setChecked(OxConfig.getBool("hide_all_chats")));
@@ -325,6 +327,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_BOTTOM_BUTTON:
+                OxConfig.setInt("bottom_button", OxConfig.getInt("bottom_button") == 1 ? 0 : 1);
+                listView.adapter.update(true);
+                break;
             case ID_FOLDER_COUNTER:
                 OxConfig.setInt("folder_counter", OxConfig.getInt("folder_counter") == 1 ? 0 : 1);
                 getMessagesStorage().updateMutedDialogsFiltersCounters();
