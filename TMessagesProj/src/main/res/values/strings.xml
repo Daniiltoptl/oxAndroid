@@ -12258,4 +12258,5 @@
     <string name="OxBackupInfo">Export copies the settings as JSON (compatible with oxDesktop for PC); import reads them from the clipboard.</string>
     <string name="OxNoNotifyDelay">Disable Notification Delay</string>
     <string name="OxMenuReport">\"Report\" in the Message Menu</string>
+    <string name="OxHideStories">Hide Stories</string>
 </resources>

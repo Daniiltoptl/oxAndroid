@@ -57,6 +57,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FORWARD_COUNT = 48;
     private static final int ID_STICKER_TIME = 49;
     private static final int ID_MENU_REPORT = 53;
+    private static final int ID_HIDE_STORIES = 54;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -97,6 +98,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_FILTER_ZALGO, getString(R.string.OxFilterZalgo)).setChecked(OxConfig.getBool(OxText.KEY_FILTER_ZALGO)));
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
+        items.add(UItem.asCheck(ID_HIDE_STORIES, getString(R.string.OxHideStories)).setChecked(OxConfig.getBool("hide_stories")));
         items.add(UItem.asCheck(ID_HIDE_ARCHIVE, getString(R.string.OxHideArchive)).setChecked(OxConfig.getBool("hide_archive")));
         items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
         items.add(UItem.asButton(ID_DOWNLOAD_BOOST, getString(R.string.OxDownloadBoost), boostName()));
@@ -251,6 +253,11 @@ public class OxSettingsActivity extends UniversalFragment {
                     .setNegativeButton(getString(R.string.Cancel), null)
                     .makeRed(AlertDialog.BUTTON_POSITIVE)
                     .show();
+                break;
+            case ID_HIDE_STORIES:
+                OxConfig.toggle("hide_stories");
+                getNotificationCenter().postNotificationName(NotificationCenter.storiesUpdated);
+                listView.adapter.update(true);
                 break;
             case ID_MENU_REPORT:
                 OxConfig.toggle("show_report_button");
