@@ -12256,4 +12256,5 @@
     <string name="OxImported">Settings imported.</string>
     <string name="OxImportFailed">The clipboard does not contain oxDesktop settings.</string>
     <string name="OxBackupInfo">Export copies the settings as JSON (compatible with oxDesktop for PC); import reads them from the clipboard.</string>
+    <string name="OxNoNotifyDelay">Disable Notification Delay</string>
 </resources>

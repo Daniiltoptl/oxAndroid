@@ -69,6 +69,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_RELATIVE_LAST_SEEN = 36;
     private static final int ID_DOWNLOAD_BOOST = 37;
     private static final int ID_UPLOAD_BOOST = 38;
+    private static final int ID_NO_NOTIFY_DELAY = 39;
     private static final int ID_GREETING_WAVE = 41;
 
     private static final int ID_EXPORT = 60;
@@ -94,6 +95,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxShowIdAbout)));
         items.add(UItem.asCheck(ID_FILTER_ZALGO, getString(R.string.OxFilterZalgo)).setChecked(OxConfig.getBool(OxText.KEY_FILTER_ZALGO)));
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
+        items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
         items.add(UItem.asCheck(ID_HIDE_ARCHIVE, getString(R.string.OxHideArchive)).setChecked(OxConfig.getBool("hide_archive")));
         items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
         items.add(UItem.asButton(ID_DOWNLOAD_BOOST, getString(R.string.OxDownloadBoost), boostName()));
@@ -176,6 +178,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_DOWNLOAD_BOOST:
                 OxConfig.setInt("download_boost", (OxConfig.getInt("download_boost") + 1) % 3);
+                listView.adapter.update(true);
+                break;
+            case ID_NO_NOTIFY_DELAY:
+                OxConfig.toggle("disable_notification_delay");
                 listView.adapter.update(true);
                 break;
             case ID_UPLOAD_BOOST:

@@ -344,4 +344,5 @@
     <string name="OxImported">Настройки импортированы.</string>
     <string name="OxImportFailed">В буфере обмена нет настроек oxDesktop.</string>
     <string name="OxBackupInfo">Экспорт копирует настройки в JSON (совместим с oxDesktop для ПК); импорт берёт их из буфера обмена.</string>
+    <string name="OxNoNotifyDelay">Отключить задержку уведомлений</string>
 </resources>

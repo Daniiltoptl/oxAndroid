@@ -169,7 +169,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Сбои (`extera_crash_handler`) | ✅ | PR #1: отчёт в `files/ox_last_crash.txt`, при следующем запуске окно с отчётом, «Копировать» и «Открыть @radoqi» |
 | Changelog / «Что нового», приветствие, мастер (`extera_changelog`, `extera_welcome`, `welcome_shown`, `wizard_shown`, `changelog_seen`) | ⬜ | |
 | Локализация oxDesktop (`oxdesktop_{en,ru,uk,be,es}.strings`) | 🟡 | EN/RU в `strings.xml`; добавить uk/be/es, конвертер `.strings` → `strings.xml` в CI |
-| Звук уведомлений (`notify_sound`), задержка уведомлений (`disable_notification_delay`) | ⬜ | |
+| Звук уведомлений (`notify_sound`), задержка уведомлений (`disable_notification_delay`) | 🟡 | PR #1: без задержки уведомлений; свой звук — дальше (на Android есть выбор звука в настройках уведомлений) |
 | Экспорт/импорт/сброс настроек | ✅ | PR #1: JSON с ключами десктопа (экспорт в буфер обмена, импорт из него, неизвестные ключи пропускаются), сброс с подтверждением |
 | Поддержка/донаты (`sponsor_subscribed`, ссылки) | ⬜ | только ссылки, без платежей в приложении |
 | Smart bug report (`smart_bug_report_helper`) | ⬜ | |
