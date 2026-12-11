@@ -143,11 +143,19 @@ public final class OxBadges {
      * (bare id), or 0 when there is none or badges are turned off.
      */
     public static long getBadgeDocumentId(long bareId, boolean isUser) {
+        return getBadgeDocumentId(bareId, isUser, true);
+    }
+
+    /**
+     * Same, but with fetch == false only known badges are used (lists, messages):
+     * no per-user request to the exteraGram profile API for every visible peer.
+     */
+    public static long getBadgeDocumentId(long bareId, boolean isUser, boolean fetch) {
         if (bareId == 0 || !OxConfig.badgesEnabled()) {
             return 0;
         }
         start();
-        if (isUser) {
+        if (isUser && fetch) {
             maybeFetchProfile(bareId);
         }
         final Profile p = profiles.get(bareId);
