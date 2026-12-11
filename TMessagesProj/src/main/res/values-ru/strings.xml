@@ -388,4 +388,6 @@
     <string name="OxHideSendAsInfo">Меню «Отправить от имени» остаётся доступным в меню чата.</string>
     <string name="OxSendAsUnavailable">В этом чате нельзя отправлять от другого имени.</string>
     <string name="OxCharsCounter">Счётчик символов</string>
+    <string name="OxNameAccent">Акцентный цвет имён</string>
+    <string name="OxNameAccentInfo">Имена отправителей окрашиваются в акцентный цвет темы вместо цветов профиля.</string>
 </resources>

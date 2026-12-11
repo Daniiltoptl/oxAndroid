@@ -77,6 +77,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_QUOTE_REPLY = 73;
     private static final int ID_HIDE_SEND_AS = 74;
     private static final int ID_CHARS_COUNTER = 75;
+    private static final int ID_NAME_ACCENT = 76;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -156,6 +157,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_TAP_OUT, getString(R.string.OxDoubleTapOutgoing), actionName(OxConfig.getInt("double_click_outgoing"))));
         items.add(UItem.asShadow(getString(R.string.OxDoubleTapInfo)));
 
+        items.add(UItem.asCheck(ID_NAME_ACCENT, getString(R.string.OxNameAccent)).setChecked(OxConfig.getBool("name_accent")));
         items.add(UItem.asCheck(ID_AMOLED, getString(R.string.OxAmoled)).setChecked(OxConfig.getBool("amoled_pure_black")));
         items.add(UItem.asShadow(getString(R.string.OxAmoledInfo)));
 
@@ -337,6 +339,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_NAME_ACCENT:
+                OxConfig.toggle("name_accent");
+                listView.adapter.update(true);
+                break;
             case ID_CHARS_COUNTER:
                 OxConfig.toggle("chars_counter");
                 listView.adapter.update(true);

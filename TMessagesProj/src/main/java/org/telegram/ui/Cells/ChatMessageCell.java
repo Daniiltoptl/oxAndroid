@@ -19568,7 +19568,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     } else {
                         colorId = ChatObject.getColorId(currentChat);
                     }
-                    if (colorId < 7) {
+                    if (org.oxdesktop.OxConfig.getBool("name_accent")) {
+                        Theme.chat_namePaint.setColor(getThemedColor(Theme.key_chat_inForwardedNameText)); // oxDesktop name_accent
+                    } else if (colorId < 7) {
                         Theme.chat_namePaint.setColor(getThemedColor(Theme.keys_avatar_nameInMessage[colorId]));
                     } else {
                         MessagesController.PeerColors peerColors = MessagesController.getInstance(currentAccount).peerColors;

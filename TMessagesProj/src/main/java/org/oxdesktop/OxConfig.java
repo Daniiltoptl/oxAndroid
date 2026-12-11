@@ -67,6 +67,7 @@ public final class OxConfig {
         DEFAULTS.put("quote_reply", false);
         DEFAULTS.put("hide_send_as", false);
         DEFAULTS.put("chars_counter", true);
+        DEFAULTS.put("name_accent", false);
         DEFAULTS.put("video_seek_step", 5);
         DEFAULTS.put("amoled_pure_black", false);
         DEFAULTS.put("hide_reactions_private", false);
