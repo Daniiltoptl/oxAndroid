@@ -273,4 +273,15 @@
     <string name="OxAboutHeader">О приложении</string>
     <string name="OxSourceCode">Исходный код</string>
     <string name="OxDesktopClient">oxDesktop для ПК</string>
+    <string name="OxGhostHeader">Режим призрака</string>
+    <string name="OxGhostMode">Режим призрака</string>
+    <string name="OxGhostHideOnline">Скрывать статус онлайн</string>
+    <string name="OxGhostHideReadChannels">Скрывать прочтение в каналах</string>
+    <string name="OxGhostHideReadGroups">Скрывать прочтение в беседах</string>
+    <string name="OxGhostHideReadPms">Скрывать прочтение в личных сообщениях</string>
+    <string name="OxGhostHideTyping">Скрывать статус «печатает»</string>
+    <string name="OxGhostInfo">Пока режим призрака включён, этот клиент не сообщает, что вы онлайн, читаете или печатаете. Другие ваши клиенты всё ещё могут менять статус, а отправка сообщения показывает вас онлайн.</string>
+    <string name="OxGeneralHeader">Основные</string>
+    <string name="OxNumberRounding">Отключить округление чисел</string>
+    <string name="OxTimeSeconds">Время с секундами</string>
 </resources>

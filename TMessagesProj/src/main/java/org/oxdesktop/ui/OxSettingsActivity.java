@@ -11,6 +11,7 @@ import android.view.View;
 
 import org.oxdesktop.OxBadges;
 import org.oxdesktop.OxConfig;
+import org.oxdesktop.OxGhost;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
@@ -28,6 +29,16 @@ public class OxSettingsActivity extends UniversalFragment {
 
     private static final int ID_BADGES = 1;
     private static final int ID_EXTERA_BADGES = 2;
+    private static final int ID_GHOST = 20;
+    private static final int ID_GHOST_ONLINE = 21;
+    private static final int ID_GHOST_READ_CHANNELS = 22;
+    private static final int ID_GHOST_READ_GROUPS = 23;
+    private static final int ID_GHOST_READ_PMS = 24;
+    private static final int ID_GHOST_TYPING = 25;
+
+    private static final int ID_NUMBER_ROUNDING = 30;
+    private static final int ID_TIME_SECONDS = 31;
+
     private static final int ID_SOURCE = 10;
     private static final int ID_DESKTOP = 11;
 
@@ -38,6 +49,21 @@ public class OxSettingsActivity extends UniversalFragment {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(UItem.asHeader(getString(R.string.OxGeneralHeader)));
+        items.add(UItem.asCheck(ID_NUMBER_ROUNDING, getString(R.string.OxNumberRounding)).setChecked(OxConfig.getBool("disable_number_rounding")));
+        items.add(UItem.asCheck(ID_TIME_SECONDS, getString(R.string.OxTimeSeconds)).setChecked(OxConfig.getBool("time_with_seconds")));
+        items.add(UItem.asShadow(null));
+
+        items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
+        final boolean ghost = OxGhost.enabled();
+        items.add(UItem.asCheck(ID_GHOST, getString(R.string.OxGhostMode)).setChecked(ghost));
+        items.add(UItem.asCheck(ID_GHOST_ONLINE, getString(R.string.OxGhostHideOnline)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_ONLINE)).setEnabled(ghost));
+        items.add(UItem.asCheck(ID_GHOST_READ_PMS, getString(R.string.OxGhostHideReadPms)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_READ_PMS)).setEnabled(ghost));
+        items.add(UItem.asCheck(ID_GHOST_READ_GROUPS, getString(R.string.OxGhostHideReadGroups)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_READ_GROUPS)).setEnabled(ghost));
+        items.add(UItem.asCheck(ID_GHOST_READ_CHANNELS, getString(R.string.OxGhostHideReadChannels)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_READ_CHANNELS)).setEnabled(ghost));
+        items.add(UItem.asCheck(ID_GHOST_TYPING, getString(R.string.OxGhostHideTyping)).setChecked(OxConfig.getBool(OxGhost.KEY_HIDE_TYPING)).setEnabled(ghost));
+        items.add(UItem.asShadow(getString(R.string.OxGhostInfo)));
+
         items.add(UItem.asHeader(getString(R.string.OxBadgesHeader)));
         final boolean badges = OxConfig.badgesEnabled();
         items.add(UItem.asCheck(ID_BADGES, getString(R.string.OxBadgesShow)).setChecked(badges));
@@ -53,8 +79,31 @@ public class OxSettingsActivity extends UniversalFragment {
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
         switch (item.id) {
+            case ID_NUMBER_ROUNDING:
+                OxConfig.toggle("disable_number_rounding");
+                listView.adapter.update(true);
+                break;
+            case ID_TIME_SECONDS:
+                OxConfig.toggle("time_with_seconds");
+                listView.adapter.update(true);
+                break;
+            case ID_GHOST:
+                OxConfig.toggle(OxGhost.KEY_ENABLED);
+                listView.adapter.update(true);
+                break;
+            case ID_GHOST_ONLINE:
+            case ID_GHOST_READ_PMS:
+            case ID_GHOST_READ_GROUPS:
+            case ID_GHOST_READ_CHANNELS:
+            case ID_GHOST_TYPING:
+                if (!OxGhost.enabled()) {
+                    return;
+                }
+                OxConfig.toggle(ghostKey(item.id));
+                listView.adapter.update(true);
+                break;
             case ID_BADGES:
-                OxConfig.setBoolean(OxConfig.KEY_BADGES_ENABLED, !OxConfig.badgesEnabled());
+                OxConfig.toggle(OxConfig.KEY_BADGES_ENABLED);
                 OxBadges.onSettingsChanged();
                 listView.adapter.update(true);
                 break;
@@ -62,7 +111,7 @@ public class OxSettingsActivity extends UniversalFragment {
                 if (!OxConfig.badgesEnabled()) {
                     return;
                 }
-                OxConfig.setBoolean(OxConfig.KEY_EXTERA_BADGES, !OxConfig.exteraBadgesEnabled());
+                OxConfig.toggle(OxConfig.KEY_EXTERA_BADGES);
                 OxBadges.onSettingsChanged();
                 listView.adapter.update(true);
                 break;
@@ -72,6 +121,16 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_DESKTOP:
                 Browser.openUrl(getContext(), DESKTOP_URL);
                 break;
+        }
+    }
+
+    private static String ghostKey(int id) {
+        switch (id) {
+            case ID_GHOST_ONLINE: return OxGhost.KEY_HIDE_ONLINE;
+            case ID_GHOST_READ_PMS: return OxGhost.KEY_HIDE_READ_PMS;
+            case ID_GHOST_READ_GROUPS: return OxGhost.KEY_HIDE_READ_GROUPS;
+            case ID_GHOST_READ_CHANNELS: return OxGhost.KEY_HIDE_READ_CHANNELS;
+            default: return OxGhost.KEY_HIDE_TYPING;
         }
     }
 

@@ -15656,6 +15656,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
             return LocaleController.formatSeenDate(date);
         }
+        if (org.oxdesktop.OxConfig.getBool("time_with_seconds")) {
+            // oxDesktop: message time with seconds
+            return LocaleController.getInstance().getFormatterDayWithSeconds().format((long) (message.messageOwner.date) * 1000);
+        }
         return LocaleController.getInstance().getFormatterDay().format((long) (message.messageOwner.date) * 1000);
     }
 

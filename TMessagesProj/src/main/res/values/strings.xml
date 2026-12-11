@@ -12185,4 +12185,15 @@
     <string name="OxAboutHeader">About</string>
     <string name="OxSourceCode">Source code</string>
     <string name="OxDesktopClient">oxDesktop for PC</string>
+    <string name="OxGhostHeader">Ghost Mode</string>
+    <string name="OxGhostMode">Ghost Mode</string>
+    <string name="OxGhostHideOnline">Hide online status</string>
+    <string name="OxGhostHideReadChannels">Hide Read in Channels</string>
+    <string name="OxGhostHideReadGroups">Hide Read in Groups</string>
+    <string name="OxGhostHideReadPms">Hide Read in Direct Messages</string>
+    <string name="OxGhostHideTyping">Hide the typing status</string>
+    <string name="OxGhostInfo">Stops this client from announcing that you are online, reading or typing while Ghost Mode is enabled. Other logged-in clients can still change your status, and sending a message shows you online.</string>
+    <string name="OxGeneralHeader">General</string>
+    <string name="OxNumberRounding">Disable Number Rounding</string>
+    <string name="OxTimeSeconds">Format Time with Seconds</string>
 </resources>
