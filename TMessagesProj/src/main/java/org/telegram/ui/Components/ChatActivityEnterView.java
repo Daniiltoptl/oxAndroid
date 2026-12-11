@@ -8630,7 +8630,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                 int beforeLimit;
                 codePointCount = Character.codePointCount(editable, 0, editable.length());
                 boolean doneButtonEnabledLocal = true;
-                if (currentLimit > 0 && (beforeLimit = currentLimit - codePointCount) <= (isLiveComment ? 5 : 100)) {
+                // oxDesktop chars_counter: characters left, shown while typing (4096 per message)
+                final boolean oxCounter = currentLimit <= 0 && !isLiveComment && codePointCount > 0 && org.oxdesktop.OxConfig.getBool("chars_counter");
+                final int oxLimit = oxCounter ? 4096 : currentLimit;
+                if (oxLimit > 0 && (beforeLimit = oxLimit - codePointCount) <= (oxCounter ? Integer.MAX_VALUE : isLiveComment ? 5 : 100)) {
                     if (beforeLimit < -9999) {
                         beforeLimit = -9999;
                     }
@@ -8645,7 +8648,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     captionLimitView.animate().setListener(null).cancel();
                     captionLimitView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(100).start();
                     if (beforeLimit < 0) {
-                        doneButtonEnabledLocal = false;
+                        doneButtonEnabledLocal = oxCounter;
                         captionLimitView.setTextColor(getThemedColor(Theme.key_text_RedRegular));
                     } else {
                         captionLimitView.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));

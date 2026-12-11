@@ -12299,4 +12299,5 @@
     <string name="OxHideSendAs">Hide \"Send as\" Button</string>
     <string name="OxHideSendAsInfo">The \"Send as\" menu stays available in the chat menu.</string>
     <string name="OxSendAsUnavailable">No other identities to send as in this chat.</string>
+    <string name="OxCharsCounter">Character Counter</string>
 </resources>

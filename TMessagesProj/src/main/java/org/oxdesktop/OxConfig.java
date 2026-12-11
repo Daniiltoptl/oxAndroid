@@ -66,6 +66,7 @@ public final class OxConfig {
         DEFAULTS.put("default_forward_mode", 0);
         DEFAULTS.put("quote_reply", false);
         DEFAULTS.put("hide_send_as", false);
+        DEFAULTS.put("chars_counter", true);
         DEFAULTS.put("video_seek_step", 5);
         DEFAULTS.put("amoled_pure_black", false);
         DEFAULTS.put("hide_reactions_private", false);

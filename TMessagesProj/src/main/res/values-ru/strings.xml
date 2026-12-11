@@ -387,4 +387,5 @@
     <string name="OxHideSendAs">Скрыть кнопку «Отправить от имени»</string>
     <string name="OxHideSendAsInfo">Меню «Отправить от имени» остаётся доступным в меню чата.</string>
     <string name="OxSendAsUnavailable">В этом чате нельзя отправлять от другого имени.</string>
+    <string name="OxCharsCounter">Счётчик символов</string>
 </resources>

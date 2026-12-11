@@ -76,6 +76,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FORWARD_MODE = 72;
     private static final int ID_QUOTE_REPLY = 73;
     private static final int ID_HIDE_SEND_AS = 74;
+    private static final int ID_CHARS_COUNTER = 75;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -136,6 +137,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_SEEK_STEP, getString(R.string.OxSeekStep), org.telegram.messenger.LocaleController.formatString(R.string.OxSeconds, OxConfig.getInt("video_seek_step"))));
         items.add(UItem.asButton(ID_FORWARD_MODE, getString(R.string.OxForwardMode), forwardModeName(OxConfig.getInt("default_forward_mode"))));
         items.add(UItem.asCheck(ID_SEND_HD, getString(R.string.OxSendHd)).setChecked(OxConfig.getBool("always_send_hd")));
+        items.add(UItem.asCheck(ID_CHARS_COUNTER, getString(R.string.OxCharsCounter)).setChecked(OxConfig.getBool("chars_counter")));
         items.add(UItem.asCheck(ID_QUOTE_REPLY, getString(R.string.OxQuoteReply)).setChecked(OxConfig.getBool("quote_reply")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
@@ -335,6 +337,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_CHARS_COUNTER:
+                OxConfig.toggle("chars_counter");
+                listView.adapter.update(true);
+                break;
             case ID_HIDE_SEND_AS:
                 OxConfig.toggle("hide_send_as");
                 listView.adapter.update(true);
