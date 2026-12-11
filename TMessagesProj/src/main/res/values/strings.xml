@@ -12302,4 +12302,5 @@
     <string name="OxCharsCounter">Character Counter</string>
     <string name="OxNameAccent">Accent Color for Names</string>
     <string name="OxNameAccentInfo">Sender names use the theme accent color instead of profile colors.</string>
+    <string name="OxUnlimitedStickers">Unlimited Recent Stickers</string>
 </resources>

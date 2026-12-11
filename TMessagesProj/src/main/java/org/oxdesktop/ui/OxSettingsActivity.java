@@ -78,6 +78,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_HIDE_SEND_AS = 74;
     private static final int ID_CHARS_COUNTER = 75;
     private static final int ID_NAME_ACCENT = 76;
+    private static final int ID_UNLIMITED_STICKERS = 77;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -132,6 +133,7 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asHeader(getString(R.string.OxStickerSize)));
         items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
+        items.add(UItem.asCheck(ID_UNLIMITED_STICKERS, getString(R.string.OxUnlimitedStickers)).setChecked(OxConfig.getBool("unlimited_recent_stickers")));
         items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
         items.add(UItem.asShadow(null));
 
@@ -339,6 +341,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_UNLIMITED_STICKERS:
+                OxConfig.toggle("unlimited_recent_stickers");
+                listView.adapter.update(true);
+                break;
             case ID_NAME_ACCENT:
                 OxConfig.toggle("name_accent");
                 listView.adapter.update(true);

@@ -243,6 +243,12 @@ public class MediaDataController extends BaseController {
         });
     }
 
+    /** oxDesktop unlimited_recent_stickers: keep at least 200 recent stickers locally. */
+    private int oxRecentStickersLimit() {
+        final int serverLimit = getMessagesController().maxRecentStickersCount;
+        return org.oxdesktop.OxConfig.getBool("unlimited_recent_stickers") ? Math.max(serverLimit, 200) : serverLimit;
+    }
+
     public static final int TYPE_IMAGE = 0;
     public static final int TYPE_MASK = 1;
     public static final int TYPE_FAVE = 2;
@@ -1021,7 +1027,7 @@ public class MediaDataController extends BaseController {
                     }
                 });
             }
-            maxCount = getMessagesController().maxRecentStickersCount;
+            maxCount = oxRecentStickersLimit();
         }
         if (recentStickers[type].size() > maxCount || remove) {
             TLRPC.Document old = remove ? document : recentStickers[type].remove(recentStickers[type].size() - 1);
@@ -2096,7 +2102,7 @@ public class MediaDataController extends BaseController {
                         } else if (type == TYPE_FAVE) {
                             maxCount = getMessagesController().maxFaveStickersCount;
                         } else {
-                            maxCount = getMessagesController().maxRecentStickersCount;
+                            maxCount = oxRecentStickersLimit();
                         }
                     }
                     database.beginTransaction();
