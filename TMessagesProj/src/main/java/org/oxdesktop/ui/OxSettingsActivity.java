@@ -63,6 +63,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_ONLINE_DOT = 57;
     private static final int ID_REMOVE_TAIL = 58;
     private static final int ID_POLLS_PM = 59;
+    private static final int ID_SEND_HD = 63;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -117,6 +118,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
         items.add(UItem.asShadow(null));
 
+        items.add(UItem.asCheck(ID_SEND_HD, getString(R.string.OxSendHd)).setChecked(OxConfig.getBool("always_send_hd")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
 
@@ -276,6 +278,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_SEND_HD:
+                OxConfig.toggle("always_send_hd");
+                listView.adapter.update(true);
+                break;
             case ID_POLLS_PM:
                 OxConfig.toggle("polls_in_pm");
                 listView.adapter.update(true);

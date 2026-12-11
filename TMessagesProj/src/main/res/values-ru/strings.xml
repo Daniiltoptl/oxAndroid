@@ -361,4 +361,5 @@
     <string name="OxRemoveTail">Убрать хвостик сообщений</string>
     <string name="OxPollsInPm">Опросы в личных сообщениях</string>
     <string name="OxPollsInPmInfo">Разрешает создание опросов в личных диалогах и Избранном (режим BETA).</string>
+    <string name="OxSendHd">Всегда отправлять в HD</string>
 </resources>

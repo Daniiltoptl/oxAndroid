@@ -12273,4 +12273,5 @@
     <string name="OxRemoveTail">Remove Message Tail</string>
     <string name="OxPollsInPm">Polls in Private Chats</string>
     <string name="OxPollsInPmInfo">Allows creating polls in private chats and Saved Messages (BETA).</string>
+    <string name="OxSendHd">Always Send in HD</string>
 </resources>
