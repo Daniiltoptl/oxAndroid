@@ -12229,4 +12229,5 @@
     <string name="OxCrashOpen">Open @radoqi</string>
     <string name="OxLocalLastSeen">Remember the last seen online time</string>
     <string name="OxLocalLastSeenInfo">The client remembers when it saw a user online and shows that time when the server hides the status. These are local observations, not the server last seen.</string>
+    <string name="OxHideShare">Hide Side \"Share\" Button</string>
 </resources>

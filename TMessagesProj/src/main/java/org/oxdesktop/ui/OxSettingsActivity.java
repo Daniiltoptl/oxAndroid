@@ -42,6 +42,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_GHOST_TYPING = 25;
     private static final int ID_ANTI_DELETE = 40;
     private static final int ID_LOCAL_LAST_SEEN = 42;
+    private static final int ID_HIDE_SHARE = 43;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -75,6 +76,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxHideArchiveInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
+        items.add(UItem.asCheck(ID_HIDE_SHARE, getString(R.string.OxHideShare)).setChecked(OxConfig.getBool("hide_share_button")));
         items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
@@ -136,6 +138,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("hide_archive");
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_HIDE_SHARE:
+                OxConfig.toggle("hide_share_button");
                 listView.adapter.update(true);
                 break;
             case ID_GREETING_WAVE:

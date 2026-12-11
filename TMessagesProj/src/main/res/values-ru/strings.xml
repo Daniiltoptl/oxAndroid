@@ -317,4 +317,5 @@
     <string name="OxCrashOpen">Открыть @radoqi</string>
     <string name="OxLocalLastSeen">Запоминать последний онлайн</string>
     <string name="OxLocalLastSeenInfo">Клиент запоминает время, когда видел пользователя в сети, и показывает его, если сервер скрывает статус. Это локальные данные, а не серверный last seen.</string>
+    <string name="OxHideShare">Скрыть боковую кнопку «Поделиться»</string>
 </resources>

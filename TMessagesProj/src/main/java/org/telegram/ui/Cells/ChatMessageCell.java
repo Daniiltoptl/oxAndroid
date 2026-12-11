@@ -6492,6 +6492,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 drawSummarizeButton = false;
             }
+            if (drawSideButton == 1 && org.oxdesktop.OxConfig.getBool("hide_share_button")) {
+                drawSideButton = 0; // oxDesktop: hide the side "Share" button
+            }
             hasReplyQuote = false;
             isReplyQuote = false;
             isReplyTaskOrPollOption = false;
