@@ -12271,4 +12271,6 @@
     <string name="OxDoubleTapInfo">Some actions require administrator rights in the chat or channel. Edit falls back to the reaction when the message cannot be edited.</string>
     <string name="OxOnlineIndicator">Online Indicator</string>
     <string name="OxRemoveTail">Remove Message Tail</string>
+    <string name="OxPollsInPm">Polls in Private Chats</string>
+    <string name="OxPollsInPmInfo">Allows creating polls in private chats and Saved Messages (BETA).</string>
 </resources>

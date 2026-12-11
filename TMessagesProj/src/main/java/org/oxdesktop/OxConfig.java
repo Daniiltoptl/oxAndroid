@@ -58,6 +58,7 @@ public final class OxConfig {
         DEFAULTS.put("double_click_incoming", 0);
         DEFAULTS.put("online_indicator", true);
         DEFAULTS.put("remove_message_tail", false);
+        DEFAULTS.put("polls_in_pm", true);
         DEFAULTS.put("double_click_outgoing", 0);
         DEFAULTS.put("disable_telegram_ai", false);
         DEFAULTS.put("telegram_ai_editor", true);

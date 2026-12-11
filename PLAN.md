@@ -139,7 +139,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Всегда HD, дедупликация медиа (`always_send_hd`, `media_deduplication`) | ⬜ | |
 | Плеер: шаг перемотки, оригинальное качество, пауза при сворачивании, gapless, луп, сохранение тона (`video_seek_step`, `prefer_original_quality`, `pause_on_minimize_*`, `gapless_playback`, `audio_looper_enabled`, `pitch_preserved_speed`) | ⬜ | ExoPlayer/media3 в базе |
 | Поверх окон для мини-плеера/окна (`mini_player_always_on_top`, `window_always_on_top`, `mini_player_compact`) | ➖ | понятия «окна поверх» на телефоне нет; PiP уже есть в базе |
-| Опросы в личке (`polls_in_pm`) | ⬜ | |
+| Опросы в личке (`polls_in_pm`) | ✅ | PR #1: кнопка «Опрос» во вложениях личных чатов (не секретных), по умолчанию включено, как на десктопе |
 
 ### Приватность: Ghost-режим и антиудаление
 | Десктоп | Android | Примечание |

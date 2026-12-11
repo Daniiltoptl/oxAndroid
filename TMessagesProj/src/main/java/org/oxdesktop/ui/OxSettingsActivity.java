@@ -62,6 +62,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_TAP_OUT = 56;
     private static final int ID_ONLINE_DOT = 57;
     private static final int ID_REMOVE_TAIL = 58;
+    private static final int ID_POLLS_PM = 59;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -115,6 +116,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
         items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
         items.add(UItem.asShadow(null));
+
+        items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
+        items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxDoubleTapHeader)));
         items.add(UItem.asButton(ID_TAP_IN, getString(R.string.OxDoubleTapIncoming), actionName(OxConfig.getInt("double_click_incoming"))));
@@ -272,6 +276,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_POLLS_PM:
+                OxConfig.toggle("polls_in_pm");
+                listView.adapter.update(true);
+                break;
             case ID_REMOVE_TAIL:
                 OxConfig.toggle("remove_message_tail");
                 listView.adapter.update(true);
