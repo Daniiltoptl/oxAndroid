@@ -8791,7 +8791,8 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
-        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
+        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) // [DICTATION] the styles island replaces it
+            && !org.oxdesktop.OxConfig.getBool("disable_telegram_ai") && org.oxdesktop.OxConfig.getBool("telegram_ai_editor"); // oxDesktop
 
         if (shownAiButton == show) return;
         if (show) {

@@ -51,6 +51,9 @@ public final class OxConfig {
         DEFAULTS.put("disable_greeting_sticker", false);
         DEFAULTS.put("hide_share_button", false);
         DEFAULTS.put("edited_icon", true);
+        DEFAULTS.put("disable_telegram_ai", false);
+        DEFAULTS.put("telegram_ai_editor", true);
+        DEFAULTS.put("telegram_ai_summaries", true);
         DEFAULTS.put("sticker_size", 14);
         DEFAULTS.put("sticker_time", 0);
         DEFAULTS.put("forward_count", true);

@@ -137,6 +137,9 @@ public class TranslateController extends BaseController {
     }
 
     public static boolean isSummarizable(MessageObject messageObject) {
+        if (org.oxdesktop.OxConfig.getBool("disable_telegram_ai") || !org.oxdesktop.OxConfig.getBool("telegram_ai_summaries")) {
+            return false; // oxDesktop: Telegram AI summaries off
+        }
         return (
             messageObject != null &&
             messageObject.messageOwner != null &&

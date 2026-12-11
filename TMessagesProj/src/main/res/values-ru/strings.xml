@@ -332,4 +332,7 @@
     <string name="OxBoostInfo">Больше параллельных запросов и крупнее части файла. На медленном соединении может не помочь.</string>
     <string name="OxStickerSize">Размер стикеров</string>
     <string name="OxStickerTimeHidden">Скрывать время на стикерах</string>
+    <string name="OxDisableAi">Отключить ИИ-функции Telegram</string>
+    <string name="OxAiEditor">ИИ-редактор текста</string>
+    <string name="OxAiSummaries">ИИ-краткие сводки</string>
 </resources>

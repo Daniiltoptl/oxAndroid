@@ -49,6 +49,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_EDITED_ICON = 47;
     private static final int ID_FORWARD_COUNT = 48;
     private static final int ID_STICKER_TIME = 49;
+    private static final int ID_DISABLE_AI = 50;
+    private static final int ID_AI_EDITOR = 51;
+    private static final int ID_AI_SUMMARIES = 52;
 
     private static final int ID_NUMBER_ROUNDING = 30;
     private static final int ID_TIME_SECONDS = 31;
@@ -100,6 +103,12 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_HIDE_SHARE, getString(R.string.OxHideShare)).setChecked(OxConfig.getBool("hide_share_button")));
         items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
         items.add(UItem.asShadow(getString(R.string.OxDisableMarkdownInfo)));
+
+        final boolean ai = !OxConfig.getBool("disable_telegram_ai");
+        items.add(UItem.asCheck(ID_DISABLE_AI, getString(R.string.OxDisableAi)).setChecked(!ai));
+        items.add(UItem.asCheck(ID_AI_EDITOR, getString(R.string.OxAiEditor)).setChecked(OxConfig.getBool("telegram_ai_editor")).setEnabled(ai));
+        items.add(UItem.asCheck(ID_AI_SUMMARIES, getString(R.string.OxAiSummaries)).setChecked(OxConfig.getBool("telegram_ai_summaries")).setEnabled(ai));
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
@@ -168,6 +177,18 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("hide_archive");
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                listView.adapter.update(true);
+                break;
+            case ID_DISABLE_AI:
+                OxConfig.toggle("disable_telegram_ai");
+                listView.adapter.update(true);
+                break;
+            case ID_AI_EDITOR:
+            case ID_AI_SUMMARIES:
+                if (OxConfig.getBool("disable_telegram_ai")) {
+                    return;
+                }
+                OxConfig.toggle(item.id == ID_AI_EDITOR ? "telegram_ai_editor" : "telegram_ai_summaries");
                 listView.adapter.update(true);
                 break;
             case ID_STICKER_TIME:
