@@ -62,6 +62,7 @@ public final class OxConfig {
         DEFAULTS.put("always_send_hd", true);
         DEFAULTS.put("hide_all_chats", false);
         DEFAULTS.put("video_seek_step", 5);
+        DEFAULTS.put("amoled_pure_black", false);
         DEFAULTS.put("double_click_outgoing", 0);
         DEFAULTS.put("disable_telegram_ai", false);
         DEFAULTS.put("telegram_ai_editor", true);

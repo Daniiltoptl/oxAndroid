@@ -12277,4 +12277,6 @@
     <string name="OxHideAllChats">Hide \"All Chats\" Tab</string>
     <string name="OxSeekStep">Seek Step</string>
     <string name="OxSeconds">%1$d s</string>
+    <string name="OxAmoled">AMOLED Pure Black</string>
+    <string name="OxAmoledInfo">Pure black backgrounds in dark themes.</string>
 </resources>

@@ -24,6 +24,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
 import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
@@ -66,6 +67,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_SEND_HD = 63;
     private static final int ID_HIDE_ALL_CHATS = 64;
     private static final int ID_SEEK_STEP = 65;
+    private static final int ID_AMOLED = 66;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -130,6 +132,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_TAP_IN, getString(R.string.OxDoubleTapIncoming), actionName(OxConfig.getInt("double_click_incoming"))));
         items.add(UItem.asButton(ID_TAP_OUT, getString(R.string.OxDoubleTapOutgoing), actionName(OxConfig.getInt("double_click_outgoing"))));
         items.add(UItem.asShadow(getString(R.string.OxDoubleTapInfo)));
+
+        items.add(UItem.asCheck(ID_AMOLED, getString(R.string.OxAmoled)).setChecked(OxConfig.getBool("amoled_pure_black")));
+        items.add(UItem.asShadow(getString(R.string.OxAmoledInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
         items.add(UItem.asCheck(ID_COMMA_MENTION, getString(R.string.OxCommaMention)).setChecked(OxConfig.getBool("comma_after_mention")));
@@ -282,6 +287,13 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_AMOLED:
+                OxConfig.toggle("amoled_pure_black");
+                Theme.setOxAmoledBlack(OxConfig.getBool("amoled_pure_black"));
+                if (getParentLayout() != null) {
+                    getParentLayout().rebuildAllFragmentViews(false, false);
+                }
+                break;
             case ID_SEEK_STEP: {
                 final int[] steps = {5, 10, 15, 30};
                 final int current = OxConfig.getInt("video_seek_step");

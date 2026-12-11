@@ -365,4 +365,6 @@
     <string name="OxHideAllChats">Скрыть вкладку «Все чаты»</string>
     <string name="OxSeekStep">Шаг перемотки</string>
     <string name="OxSeconds">%1$d с</string>
+    <string name="OxAmoled">Чисто чёрный (AMOLED)</string>
+    <string name="OxAmoledInfo">Чёрный фон в тёмных темах.</string>
 </resources>

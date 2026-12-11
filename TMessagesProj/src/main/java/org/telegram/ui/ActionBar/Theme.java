@@ -8783,7 +8783,28 @@ public class Theme {
                 return animatingColors.valueAt(index);
             }
         }
+        if (oxAmoledBlack() && isOxAmoledKey(key) && currentTheme != null && currentTheme.isDark()) {
+            return 0xff000000; // oxDesktop amoled_pure_black
+        }
         return getColorFromTable(currentColors, key, isDefault);
+    }
+
+    private static Boolean oxAmoledBlack;
+
+    private static boolean oxAmoledBlack() {
+        if (oxAmoledBlack == null) {
+            oxAmoledBlack = org.oxdesktop.OxConfig.getBool("amoled_pure_black");
+        }
+        return oxAmoledBlack;
+    }
+
+    /** Called when the oxDesktop AMOLED option changes. */
+    public static void setOxAmoledBlack(boolean value) {
+        oxAmoledBlack = value;
+    }
+
+    private static boolean isOxAmoledKey(int key) {
+        return key == key_windowBackgroundWhite || key == key_windowBackgroundGray || key == key_actionBarDefault || key == key_chats_menuBackground;
     }
 
     /**
