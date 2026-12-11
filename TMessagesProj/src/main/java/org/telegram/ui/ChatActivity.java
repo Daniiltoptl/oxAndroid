@@ -36263,7 +36263,7 @@ public class ChatActivity extends BaseFragment implements
                         params.suggestionParams = messageSuggestionParams;
                         getSendMessagesHelper().sendMessage(params);
                     }
-                    getSendMessagesHelper().sendMessage(fmessages, did, false, false, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+                    getSendMessagesHelper().sendMessage(fmessages, did, org.oxdesktop.OxConfig.getInt("default_forward_mode") >= 1, org.oxdesktop.OxConfig.getInt("default_forward_mode") == 2, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams()); // oxDesktop default_forward_mode
                 }
                 fragment.finishFragment();
                 createUndoView();

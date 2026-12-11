@@ -12290,4 +12290,8 @@
     <string name="OxBottomButton">Bottom Button</string>
     <string name="OxBottomMute">Mute</string>
     <string name="OxBottomDiscuss">Discuss</string>
+    <string name="OxForwardMode">Default Forward Mode</string>
+    <string name="OxForwardStandard">Standard (with author)</string>
+    <string name="OxForwardNoAuthor">No author</string>
+    <string name="OxForwardNoCaption">No author and no caption</string>
 </resources>
