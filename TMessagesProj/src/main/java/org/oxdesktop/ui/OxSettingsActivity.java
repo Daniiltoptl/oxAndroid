@@ -61,6 +61,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_TAP_IN = 55;
     private static final int ID_TAP_OUT = 56;
     private static final int ID_ONLINE_DOT = 57;
+    private static final int ID_REMOVE_TAIL = 58;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -101,6 +102,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_FILTER_ZALGO, getString(R.string.OxFilterZalgo)).setChecked(OxConfig.getBool(OxText.KEY_FILTER_ZALGO)));
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
+        items.add(UItem.asCheck(ID_REMOVE_TAIL, getString(R.string.OxRemoveTail)).setChecked(OxConfig.getBool("remove_message_tail")));
         items.add(UItem.asCheck(ID_ONLINE_DOT, getString(R.string.OxOnlineIndicator)).setChecked(OxConfig.getBool("online_indicator")));
         items.add(UItem.asCheck(ID_HIDE_STORIES, getString(R.string.OxHideStories)).setChecked(OxConfig.getBool("hide_stories")));
         items.add(UItem.asCheck(ID_HIDE_ARCHIVE, getString(R.string.OxHideArchive)).setChecked(OxConfig.getBool("hide_archive")));
@@ -270,6 +272,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_REMOVE_TAIL:
+                OxConfig.toggle("remove_message_tail");
+                listView.adapter.update(true);
+                break;
             case ID_ONLINE_DOT:
                 OxConfig.toggle("online_indicator");
                 listView.adapter.update(true);

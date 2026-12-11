@@ -358,4 +358,5 @@
     <string name="OxActionNone">Выключено</string>
     <string name="OxDoubleTapInfo">Некоторые действия требуют прав администратора в чате или канале. Если сообщение нельзя изменить, вместо редактирования ставится реакция.</string>
     <string name="OxOnlineIndicator">Индикатор «в сети»</string>
+    <string name="OxRemoveTail">Убрать хвостик сообщений</string>
 </resources>
