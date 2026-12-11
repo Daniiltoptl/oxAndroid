@@ -12294,4 +12294,6 @@
     <string name="OxForwardStandard">Standard (with author)</string>
     <string name="OxForwardNoAuthor">No author</string>
     <string name="OxForwardNoCaption">No author and no caption</string>
+    <string name="OxQuoteReply">Reply with Quote</string>
+    <string name="OxQuoteReplyInfo">A reply quotes the text of the original message.</string>
 </resources>

@@ -15678,7 +15678,12 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public void showFieldPanelForReply(MessageObject messageObjectToReply) {
-        showFieldPanel(true, messageObjectToReply, null, null, null, true, 0, null, false, 0, true);
+        ReplyQuote oxQuote = null;
+        if (org.oxdesktop.OxConfig.getBool("quote_reply") && messageObjectToReply != null && messageObjectToReply.messageOwner != null
+                && !TextUtils.isEmpty(messageObjectToReply.messageOwner.message)) {
+            oxQuote = ReplyQuote.from(messageObjectToReply); // oxDesktop quote_reply: quote the message text
+        }
+        showFieldPanel(true, messageObjectToReply, null, null, null, true, 0, oxQuote, false, 0, true);
     }
 
     private Runnable onHideFieldPanelRunnable;

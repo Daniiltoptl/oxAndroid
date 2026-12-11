@@ -382,4 +382,6 @@
     <string name="OxForwardStandard">Стандартный (с автором)</string>
     <string name="OxForwardNoAuthor">Без автора</string>
     <string name="OxForwardNoCaption">Без автора и подписи</string>
+    <string name="OxQuoteReply">Ответ с цитатой</string>
+    <string name="OxQuoteReplyInfo">Ответ цитирует текст исходного сообщения.</string>
 </resources>
