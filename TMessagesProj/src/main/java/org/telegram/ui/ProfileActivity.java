@@ -2671,6 +2671,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().addWeakObserver(this, NotificationCenter.profileMusicUpdated);
         getNotificationCenter().addWeakObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.emojiLoaded);
+        NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.oxBadgesUpdated);
         updateRowsIds();
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
@@ -2820,6 +2821,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().removeObserver(this, NotificationCenter.profileMusicUpdated);
         getNotificationCenter().removeObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded);
+        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.oxBadgesUpdated);
         if (avatarsViewPager != null) {
             avatarsViewPager.onDestroy();
         }
@@ -10191,6 +10193,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
             }
+        } else if (id == NotificationCenter.oxBadgesUpdated) {
+            if (fragmentView != null) {
+                updateProfileData(false);
+            }
         } else if (id == NotificationCenter.emojiLoaded) {
             if (listView != null) {
                 listView.invalidateViews();
@@ -12490,9 +12496,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable(null);
                     nameTextViewRightDrawableContentDescription = null;
                 }
+                final long oxBadge = org.oxdesktop.OxBadges.getBadgeDocumentId(user.id, true);
                 if (leftIcon == null && currentEncryptedChat == null && user.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
                     leftIcon = getBotVerificationDrawable(user.bot_verification_icon, false);
+                } else if (leftIcon == null && oxBadge != 0) {
+                    // oxDesktop badge, drawn in the same slot as a bot verification icon
+                    nameTextView.setLeftDrawableOutside(true);
+                    leftIcon = getBotVerificationDrawable(oxBadge, false);
                 } else {
                     nameTextView.setLeftDrawableOutside(false);
                 }
@@ -12764,9 +12775,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else {
                     nameTextView.setRightDrawable(null);
                 }
+                final long oxChatBadge = org.oxdesktop.OxBadges.getBadgeDocumentId(chat.id, false);
                 if (chat.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
                     nameTextView.setLeftDrawable(getBotVerificationDrawable(chat.bot_verification_icon, false));
+                } else if (oxChatBadge != 0) {
+                    // oxDesktop badge, drawn in the same slot as a bot verification icon
+                    nameTextView.setLeftDrawableOutside(true);
+                    nameTextView.setLeftDrawable(getBotVerificationDrawable(oxChatBadge, false));
                 } else {
                     nameTextView.setLeftDrawable(null);
                 }

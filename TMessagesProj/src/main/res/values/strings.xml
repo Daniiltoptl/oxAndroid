@@ -12175,4 +12175,14 @@
     <string name="AdsInfoCompactLaunchTitle">Easy to Launch</string>
     <string name="AdsInfoCompactLaunchText">Anyone can launch ads — even with minimal budgets.</string>
     <string name="AdsInfoCompactButton">Launch your Ad</string>
+    <!-- oxDesktop -->
+    <string name="OxSettings">oxDesktop</string>
+    <string name="OxSettingsInfo">Badges, plugins and appearance</string>
+    <string name="OxBadgesHeader">Badges</string>
+    <string name="OxBadgesShow">Show oxDesktop badges</string>
+    <string name="OxBadgesExtera">Load exteraGram badges</string>
+    <string name="OxBadgesInfo">Badges come from the oxDesktop registry on GitHub and from api.exteragram.app. With exteraGram badges on, the app asks api.exteragram.app about profiles you open.</string>
+    <string name="OxAboutHeader">About</string>
+    <string name="OxSourceCode">Source code</string>
+    <string name="OxDesktopClient">oxDesktop for PC</string>
 </resources>

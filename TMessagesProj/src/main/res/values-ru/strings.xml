@@ -263,4 +263,14 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <!-- oxDesktop -->
+    <string name="OxSettings">oxDesktop</string>
+    <string name="OxSettingsInfo">Бейджи, плагины и оформление</string>
+    <string name="OxBadgesHeader">Бейджи</string>
+    <string name="OxBadgesShow">Показывать бейджи oxDesktop</string>
+    <string name="OxBadgesExtera">Загружать бейджи exteraGram</string>
+    <string name="OxBadgesInfo">Бейджи берутся из реестра oxDesktop на GitHub и с api.exteragram.app. Если бейджи exteraGram включены, приложение запрашивает у api.exteragram.app открытые вами профили.</string>
+    <string name="OxAboutHeader">О приложении</string>
+    <string name="OxSourceCode">Исходный код</string>
+    <string name="OxDesktopClient">oxDesktop для ПК</string>
 </resources>
