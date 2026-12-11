@@ -12224,4 +12224,7 @@
     <string name="OxLastSeenHours_many">last seen %1$d hours ago</string>
     <string name="OxLastSeenDays_few">last seen %1$d days ago</string>
     <string name="OxLastSeenDays_many">last seen %1$d days ago</string>
+    <string name="OxCrashTitle">oxDesktop crashed</string>
+    <string name="OxCrashOffer">The previous session ended unexpectedly. Send the report and a description of what happened to @radoqi. Check the report before sending.</string>
+    <string name="OxCrashOpen">Open @radoqi</string>
 </resources>

@@ -166,7 +166,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Кружки, PDF, cross-send, IP-инфо, навигация, меню (`extera_round_video`, `extera_pdf_viewer`, `extera_cross_send`, `extera_ip_info`, `extera_navigation`, `extera_menu`) | ⬜ / 🟡 | PDF и кружки частично есть в базе |
 | Аккаунт бота (`extera_bot_account`) | ⬜ | вход по токену бота (`auth.importBotAuthorization`) |
 | Обновления (`auto_update`, `extera_update`) | ⬜ | проверка релизов GitHub своего репозитория, скачивание APK, установка через системный установщик |
-| Сбои (`extera_crash_handler`) | ⬜ | `Thread.setDefaultUncaughtExceptionHandler` + запись `last_crash.txt`, окно после перезапуска |
+| Сбои (`extera_crash_handler`) | ✅ | PR #1: отчёт в `files/ox_last_crash.txt`, при следующем запуске окно с отчётом, «Копировать» и «Открыть @radoqi» |
 | Changelog / «Что нового», приветствие, мастер (`extera_changelog`, `extera_welcome`, `welcome_shown`, `wizard_shown`, `changelog_seen`) | ⬜ | |
 | Локализация oxDesktop (`oxdesktop_{en,ru,uk,be,es}.strings`) | 🟡 | EN/RU в `strings.xml`; добавить uk/be/es, конвертер `.strings` → `strings.xml` в CI |
 | Звук уведомлений (`notify_sound`), задержка уведомлений (`disable_notification_delay`) | ⬜ | |

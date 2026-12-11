@@ -312,4 +312,7 @@
     <string name="OxLastSeenDays_many">был(а) %1$d дней назад</string>
     <string name="OxLastSeenDays_other">был(а) %1$d дня назад</string>
     <string name="OxRelativeLastSeen">Относительное время в сети</string>
+    <string name="OxCrashTitle">Сбой oxDesktop</string>
+    <string name="OxCrashOffer">Предыдущий запуск завершился с ошибкой. Отправьте отчёт и описание действий перед сбоем разработчику @radoqi. Перед отправкой проверьте содержимое отчёта.</string>
+    <string name="OxCrashOpen">Открыть @radoqi</string>
 </resources>
