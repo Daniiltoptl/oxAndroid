@@ -537,4 +537,5 @@
     <string name="OxAiStreaming">Потоковые ответы</string>
     <string name="OxPollResultsBeforeVoting">Результаты опросов до голосования</string>
     <string name="OxSenderMiniAvatars">Мини-аватары отправителя</string>
+    <string name="OxInlineMath">Вычисления в поле ввода</string>
 </resources>

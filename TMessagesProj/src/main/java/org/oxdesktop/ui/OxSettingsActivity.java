@@ -136,6 +136,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_AI_STREAMING = 145;
     private static final int ID_POLL_RESULTS = 146;
     private static final int ID_MINI_AVATARS = 147;
+    private static final int ID_INLINE_MATH = 148;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -295,6 +296,7 @@ public class OxSettingsActivity extends UniversalFragment {
             items.add(UItem.asButton(ID_STATIC_REACTIONS_LIST, getString(R.string.OxStaticReactionsList), OxConfig.getString("static_reactions_list").replace(",", "")));
         }
         items.add(UItem.asCheck(ID_FULL_MEMBERS, getString(R.string.OxFullMembers)).setChecked(OxConfig.getBool("full_members")));
+        items.add(UItem.asCheck(ID_INLINE_MATH, getString(R.string.OxInlineMath)).setChecked(OxConfig.getBool("inline_math")));
         items.add(UItem.asCheck(ID_SHADOW_DRAFTS, getString(R.string.OxDraftHistory)).setChecked(OxConfig.getBool("shadow_drafts_enabled")));
         items.add(UItem.asCheck(ID_BUG_HELPER, getString(R.string.OxBugHelperSetting)).setChecked(OxConfig.getBool("smart_bug_report_helper")));
         items.add(UItem.asCheck(ID_MENU_REPEAT, getString(R.string.OxMenuRepeat)).setChecked(OxConfig.getBool("menu_repeat")));
@@ -505,6 +507,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AI_ROLE:
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
+                listView.adapter.update(true);
+                break;
+            case ID_INLINE_MATH:
+                OxConfig.toggle("inline_math");
                 listView.adapter.update(true);
                 break;
             case ID_MINI_AVATARS:

@@ -8604,6 +8604,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 checkIosIconVibrant(); // [INPUT-ICON-VIBRANT] the placeholder's layer only while empty
                 org.oxdesktop.OxBugHelper.onTextChanged(parentFragment, messageEditText, editable); // oxDesktop smart_bug_report_helper
                 org.oxdesktop.OxDrafts.onTextChanged(dialog_id, editable); // oxDesktop shadow_drafts
+                org.oxdesktop.OxMath.onTextChanged(editable); // oxDesktop inline_math
                 if (ignorePrevTextChange) {
                     return;
                 }
