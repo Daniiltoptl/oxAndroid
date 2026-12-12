@@ -532,4 +532,6 @@
     <string name="OxDraftHistoryEmpty">В этом чате пока нет прежних версий текста.</string>
     <string name="OxFullMembers">Админы в группах со скрытым списком</string>
     <string name="OxLyricsQuoteCopied">Цитата из песни скопирована.</string>
+    <string name="OxUpdatedTo">oxDesktop обновлён до версии %1$s.</string>
+    <string name="OxWhatsNew">Что нового</string>
 </resources>

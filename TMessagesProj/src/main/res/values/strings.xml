@@ -12442,4 +12442,6 @@
     <string name="OxDraftHistoryEmpty">No earlier versions of the text in this chat yet.</string>
     <string name="OxFullMembers">Admins in Groups with Hidden Members</string>
     <string name="OxLyricsQuoteCopied">Song quote copied.</string>
+    <string name="OxUpdatedTo">oxDesktop has been updated to version %1$s.</string>
+    <string name="OxWhatsNew">What\'s New</string>
 </resources>
