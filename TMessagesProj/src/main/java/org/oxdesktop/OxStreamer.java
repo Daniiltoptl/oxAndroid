@@ -103,6 +103,9 @@ public final class OxStreamer {
             }
         }
         final String kind = kind(user, chat);
+        if (kind != null && OxConfig.getBool("streamer_full")) {
+            return true; // desktop streamer_full: everything is hidden
+        }
         return kind != null && OxConfig.getBool("streamer_" + kind + "_" + part);
     }
 }

@@ -125,6 +125,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_TRANSLATE_PROVIDER = 134;
     private static final int ID_QUOTE_DELETED_TEXT = 135;
     private static final int ID_QUOTE_DELETED_AUTHOR = 136;
+    private static final int ID_STREAMER_FULL = 137;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -203,6 +204,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_STREAMER, getString(R.string.OxStreamerEnable)).setChecked(OxConfig.getBool("streamer_mode")));
         items.add(UItem.asCheck(ID_STREAMER_CAPTURE, getString(R.string.OxStreamerCapture)).setChecked(OxConfig.getInt("streamer_capture") != 0));
         if (OxConfig.getBool("streamer_mode")) {
+            items.add(UItem.asCheck(ID_STREAMER_FULL, getString(R.string.OxStreamerFull)).setChecked(OxConfig.getBool("streamer_full")));
             items.add(UItem.asCheck(ID_STREAMER_OWN_NAME, getString(R.string.OxStreamerOwnName)).setChecked(OxConfig.getBool("streamer_name")));
             items.add(UItem.asCheck(ID_STREAMER_OWN_AVATAR, getString(R.string.OxStreamerOwnAvatar)).setChecked(OxConfig.getBool("streamer_avatar")));
             final int phoneMode = OxConfig.getInt("streamer_phone");
@@ -752,6 +754,11 @@ public class OxSettingsActivity extends UniversalFragment {
                     break;
                 }
                 OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
+                listView.adapter.update(true);
+                break;
+            case ID_STREAMER_FULL:
+                OxConfig.toggle("streamer_full");
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
                 listView.adapter.update(true);
                 break;
             case ID_STREAMER_ID:

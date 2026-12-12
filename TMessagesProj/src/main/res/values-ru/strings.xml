@@ -515,4 +515,5 @@
     <string name="OxQuoteDeletedText">Цитировать текст удалённого сообщения</string>
     <string name="OxQuoteDeletedAuthor">Добавлять имя автора</string>
     <string name="OxQuoteDeletedQuoted">Текст удалённого сообщения добавлен как цитата; ссылка на оригинал не отправлена.</string>
+    <string name="OxStreamerFull">Скрывать всё</string>
 </resources>
