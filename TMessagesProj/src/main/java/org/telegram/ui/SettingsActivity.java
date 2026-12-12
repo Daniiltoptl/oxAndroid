@@ -796,6 +796,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         // oxDesktop section
         items.add(SettingCell.Factory.of(100, 0xFFF96A2A, 0xFFDC3319, R.drawable.ox_settings_glyph, getString(R.string.OxSettings), getString(R.string.OxSettingsInfo)));
+        if (org.oxdesktop.OxConfig.getBool("feed_in_menu")) {
+            items.add(SettingCell.Factory.of(101, 0xFF5BB0F5, 0xFF3A87DF, R.drawable.msg_channel, getString(R.string.OxFeed), getString(R.string.OxFeedInfo)));
+        }
         items.add(UItem.asShadow(null));
 
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
@@ -913,6 +916,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         switch (item.id) {
             case 100:
                 presentSettingFragment(new org.oxdesktop.ui.OxSettingsActivity());
+                break;
+            case 101:
+                presentFragment(new org.oxdesktop.ui.OxFeedActivity());
                 break;
             case 1:
                 presentSettingFragment(new UserInfoActivity());

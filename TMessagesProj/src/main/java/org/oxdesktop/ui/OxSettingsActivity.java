@@ -112,6 +112,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FEED_OPEN = 121;
     private static final int ID_FEED_ARCHIVED = 122;
     private static final int ID_FEED_RESET_HIDDEN = 123;
+    private static final int ID_FEED_IN_MENU = 124;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -263,6 +264,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(getString(R.string.OxFeed)));
         items.add(UItem.asButton(ID_FEED_OPEN, getString(R.string.OxFeedOpen)));
         items.add(UItem.asCheck(ID_FEED_ARCHIVED, getString(R.string.OxFeedArchived)).setChecked(OxConfig.getBool("feed_include_archived")));
+        items.add(UItem.asCheck(ID_FEED_IN_MENU, getString(R.string.OxFeedInMenu)).setChecked(OxConfig.getBool("feed_in_menu")));
         if (!OxConfig.getString("feed_hidden").isEmpty()) {
             items.add(UItem.asButton(ID_FEED_RESET_HIDDEN, getString(R.string.OxFeedShowHidden), String.valueOf(OxConfig.getString("feed_hidden").split(",").length)));
         }
@@ -389,6 +391,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_FEED_RESET_HIDDEN:
                 OxConfig.setString("feed_hidden", "");
+                listView.adapter.update(true);
+                break;
+            case ID_FEED_IN_MENU:
+                OxConfig.toggle("feed_in_menu");
                 listView.adapter.update(true);
                 break;
             case ID_FEED_ARCHIVED:

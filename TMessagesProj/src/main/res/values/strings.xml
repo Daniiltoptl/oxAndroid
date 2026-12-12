@@ -12406,4 +12406,6 @@
     <string name="OxStreamerAlwaysHide">Always Hide</string>
     <string name="OxFeedHideChannel">Hide Channel from Feed</string>
     <string name="OxFeedShowHidden">Show Hidden Channels Again</string>
+    <string name="OxFeedInfo">Latest posts of your channels</string>
+    <string name="OxFeedInMenu">Show in Settings</string>
 </resources>
