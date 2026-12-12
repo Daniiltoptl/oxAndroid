@@ -8836,6 +8836,20 @@ public class Theme {
         } else if (key == key_windowBackgroundWhiteBlueText4 || key == key_windowBackgroundWhiteBlueHeader
                 || key == key_dialogTextBlue || key == key_windowBackgroundWhiteBlueButton) {
             res = dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600;
+        } else if (key == key_chat_outBubble) {
+            res = dark ? android.R.color.system_accent1_800 : android.R.color.system_accent1_100;
+        } else if (key == key_chat_outBubbleSelected) {
+            res = dark ? android.R.color.system_accent1_700 : android.R.color.system_accent1_200;
+        } else if (key == key_chat_inBubble) {
+            res = dark ? android.R.color.system_neutral2_800 : android.R.color.system_neutral1_10;
+        } else if (key == key_chat_inBubbleSelected) {
+            res = dark ? android.R.color.system_neutral2_700 : android.R.color.system_neutral1_100;
+        } else if (key == key_windowBackgroundWhite) {
+            res = dark ? android.R.color.system_neutral1_900 : android.R.color.system_neutral1_10;
+        } else if (key == key_windowBackgroundGray) {
+            res = dark ? android.R.color.system_neutral1_1000 : android.R.color.system_neutral1_50;
+        } else if (key == key_actionBarDefault) {
+            res = dark ? android.R.color.system_neutral1_900 : android.R.color.system_accent1_600;
         } else {
             return 0;
         }
