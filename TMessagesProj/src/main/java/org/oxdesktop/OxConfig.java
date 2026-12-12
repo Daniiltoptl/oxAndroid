@@ -105,6 +105,7 @@ public final class OxConfig {
         DEFAULTS.put("pitch_preserved_speed", true);
         DEFAULTS.put("streamer_mode", false);
         DEFAULTS.put("streamer_capture", 0);
+        DEFAULTS.put("streamer_phone", 0);
         DEFAULTS.put("streamer_private_avatar", true);
         DEFAULTS.put("streamer_private_name", true);
         DEFAULTS.put("streamer_private_text", true);

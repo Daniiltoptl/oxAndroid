@@ -452,4 +452,8 @@
     <string name="OxMenuCleanLink">«Копировать чистую ссылку» для ссылок</string>
     <string name="OxPitchPreserved">Качественное ускорение звука</string>
     <string name="OxPitchPreservedInfo">Сохраняет естественную тональность голоса при ускорении аудио и голосовых. Если выключить, при ускорении тон тоже повышается.</string>
+    <string name="OxStreamerPhone">Ваш номер телефона</string>
+    <string name="OxStreamerUnknownNumber">Неизвестный номер</string>
+    <string name="OxStreamerMasked">Маска</string>
+    <string name="OxStreamerShown">Показывать</string>
 </resources>

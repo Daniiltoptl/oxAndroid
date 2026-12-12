@@ -12364,4 +12364,8 @@
     <string name="OxMenuCleanLink">\"Copy Clean Link\" for links</string>
     <string name="OxPitchPreserved">High-Quality Time-Stretch</string>
     <string name="OxPitchPreservedInfo">Preserves natural voice pitch when speeding up audio and voice messages. When off, faster playback also raises the pitch.</string>
+    <string name="OxStreamerPhone">Your Phone Number</string>
+    <string name="OxStreamerUnknownNumber">Unknown Number</string>
+    <string name="OxStreamerMasked">Masked</string>
+    <string name="OxStreamerShown">Shown</string>
 </resources>

@@ -83,9 +83,21 @@ public final class OxProfile {
      * The desktop wraps it in a spoiler; plain text views on Android get a mask instead.
      */
     public static String ownPhone(String formatted) {
+        if (formatted != null && OxStreamer.active()) {
+            final int mode = OxConfig.getInt("streamer_phone"); // 0 unknown, 1 masked, 2 shown
+            if (mode == 0) {
+                return org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.OxStreamerUnknownNumber);
+            } else if (mode == 1) {
+                return mask(formatted);
+            }
+        }
         if (formatted == null || !OxConfig.getBool(KEY_HIDE_PHONE)) {
             return formatted;
         }
+        return mask(formatted);
+    }
+
+    private static String mask(String formatted) {
         final int space = formatted.indexOf(' ');
         final int keep = space > 0 ? space : Math.min(2, formatted.length());
         final StringBuilder sb = new StringBuilder(formatted.length());
