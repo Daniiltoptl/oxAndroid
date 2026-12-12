@@ -82,6 +82,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_DELETED_MARK = 78;
     private static final int ID_CHECK_UPDATES = 79;
     private static final int ID_AUTO_UPDATE = 80;
+    private static final int ID_LINK_DEVELOPER = 81;
+    private static final int ID_LINK_CHANNEL = 82;
+    private static final int ID_LINK_CHANGELOG = 83;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -218,6 +221,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxBackupInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxAboutHeader)));
+        items.add(UItem.asButton(ID_LINK_DEVELOPER, getString(R.string.OxDeveloper), "@radoqi"));
+        items.add(UItem.asButton(ID_LINK_CHANNEL, getString(R.string.OxChannel), "@oxDesktop"));
+        items.add(UItem.asButton(ID_LINK_CHANGELOG, getString(R.string.OxChangelog), "@oxDesktop_Cl"));
         items.add(UItem.asButton(ID_SOURCE, getString(R.string.OxSourceCode), "GitHub"));
         items.add(UItem.asButton(ID_DESKTOP, getString(R.string.OxDesktopClient), "GitHub"));
         items.add(UItem.asShadow("oxDesktop for Android " + BuildVars.BUILD_VERSION_STRING));
@@ -481,6 +487,15 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle(OxConfig.KEY_EXTERA_BADGES);
                 OxBadges.onSettingsChanged();
                 listView.adapter.update(true);
+                break;
+            case ID_LINK_DEVELOPER:
+                Browser.openUrl(getContext(), "https://t.me/radoqi");
+                break;
+            case ID_LINK_CHANNEL:
+                Browser.openUrl(getContext(), "https://t.me/oxDesktop");
+                break;
+            case ID_LINK_CHANGELOG:
+                Browser.openUrl(getContext(), "https://t.me/oxDesktop_Cl");
                 break;
             case ID_SOURCE:
                 Browser.openUrl(getContext(), SOURCE_URL);

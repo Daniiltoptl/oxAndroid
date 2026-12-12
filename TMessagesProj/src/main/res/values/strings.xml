@@ -12314,4 +12314,7 @@
     <string name="OxUpdateOpen">Open release</string>
     <string name="OxAutoUpdate">Check Automatically</string>
     <string name="OxUpdatesInfo">Releases of github.com/Daniiltoptl/oxAndroid. The APK opens on GitHub and is installed by Android.</string>
+    <string name="OxDeveloper">Developer</string>
+    <string name="OxChannel">Channel</string>
+    <string name="OxChangelog">Changelog</string>
 </resources>

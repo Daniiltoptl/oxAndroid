@@ -402,4 +402,7 @@
     <string name="OxUpdateOpen">Открыть релиз</string>
     <string name="OxAutoUpdate">Проверять автоматически</string>
     <string name="OxUpdatesInfo">Релизы github.com/Daniiltoptl/oxAndroid. APK открывается на GitHub и устанавливается системой.</string>
+    <string name="OxDeveloper">Разработчик</string>
+    <string name="OxChannel">Канал</string>
+    <string name="OxChangelog">Список изменений</string>
 </resources>
