@@ -954,6 +954,11 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     }
 
     public void setTitle(CharSequence value, boolean scam, boolean fake, boolean spam, boolean verified, boolean premium, TLRPC.EmojiStatus emojiStatus, boolean animated) {
+        if (parentFragment != null && parentFragment.getChatMode() == 0
+                && org.oxdesktop.OxStreamer.hide(parentFragment.getCurrentUser(), parentFragment.getCurrentChat(), "name")) {
+            value = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer mode
+            emojiStatus = null;
+        }
         if (value != null) {
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
         }
@@ -1477,6 +1482,13 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
                     avatarImageView.setAnimatedEmojiDrawable(null);
                     avatarImageView.setImage(null, null, avatarDrawable, user);
                 }
+            } else if (org.oxdesktop.OxStreamer.hide(user, null, "avatar")) {
+                avatarDrawable.setScaleSize(.8f);
+                avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS); // oxDesktop streamer mode
+                if (avatarImageView != null) {
+                    avatarImageView.setAnimatedEmojiDrawable(null);
+                    avatarImageView.setImage(null, null, avatarDrawable, user);
+                }
             } else {
                 avatarDrawable.setScaleSize(1f);
                 if (avatarImageView != null) {
@@ -1509,8 +1521,13 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
 
             if (avatarImageView != null) {
                 avatarImageView.setAnimatedEmojiDrawable(null);
-                avatarImageView.setForUserOrChat(chat, avatarDrawable);
-                avatarImageView.setRoundRadius(chat.forum ? dp(ChatObject.hasStories(chat) ? 11 : 16) : dp(21));
+                if (org.oxdesktop.OxStreamer.hide(null, chat, "avatar")) {
+                    avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS); // oxDesktop streamer mode
+                    avatarImageView.setImage(null, null, avatarDrawable, chat);
+                } else {
+                    avatarImageView.setForUserOrChat(chat, avatarDrawable);
+                }
+                avatarImageView.setRoundRadius(chat.forum ? dp(ChatObject.hasStories(chat) ? 11 : 16) : org.oxdesktop.OxConfig.avatarRadius(42));
             }
         }
     }
