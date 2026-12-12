@@ -46,8 +46,21 @@ public final class OxLyrics {
                 final String header = !isEmpty(artist) ? artist + " — " + title : title;
                 final AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider)
                     .setTitle(header)
-                    .setMessage(lyrics != null ? lyrics : LocaleController.getString(R.string.OxLyricsNotFound))
                     .setPositiveButton(LocaleController.getString(R.string.Close), null);
+                if (lyrics != null && OxConfig.getBool("lyrics_quote_card")) {
+                    // desktop lyrics quote card: tapping a line copies « line » — artist • title
+                    final String[] lines = lyrics.split("\n");
+                    builder.setItems(lines, (d, which) -> {
+                        final String line = lines[which].trim();
+                        if (line.isEmpty()) {
+                            return;
+                        }
+                        AndroidUtilities.addToClipboard("\u00AB " + line + " \u00BB\n\u2014 " + (artist == null ? "" : artist.trim()) + " \u2022 " + (title == null ? "" : title.trim()));
+                        android.widget.Toast.makeText(context, LocaleController.getString(R.string.OxLyricsQuoteCopied), android.widget.Toast.LENGTH_SHORT).show();
+                    });
+                } else {
+                    builder.setMessage(lyrics != null ? lyrics : LocaleController.getString(R.string.OxLyricsNotFound));
+                }
                 if (lyrics != null) {
                     builder.setNeutralButton(LocaleController.getString(R.string.Copy), (d, w) -> AndroidUtilities.addToClipboard(lyrics));
                 }

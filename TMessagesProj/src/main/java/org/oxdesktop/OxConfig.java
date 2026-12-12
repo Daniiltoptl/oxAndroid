@@ -120,6 +120,7 @@ public final class OxConfig {
         DEFAULTS.put("audio_looper_enabled", true);
         DEFAULTS.put("shadow_drafts_enabled", true);
         DEFAULTS.put("full_members", true);
+        DEFAULTS.put("lyrics_quote_card", true);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");
