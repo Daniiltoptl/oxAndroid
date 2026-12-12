@@ -1304,6 +1304,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
     public final static int OPTION_OX_REPEAT = 1201; // oxDesktop menu_repeat
     public final static int OPTION_OX_DETAILS = 1202; // oxDesktop menu_details
+    public final static int OPTION_OX_COPY_PHOTO = 1203; // oxDesktop menu_copy_photo
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -11073,6 +11074,21 @@ public class ChatActivity extends BaseFragment implements
         if (currentEncryptedChat == null) {
             actionMode.setItemVisibility(ox_shot, !isPeerNoForwards() ? View.VISIBLE : View.GONE);
         }
+    }
+
+    /** Downloaded file of a photo message, or null. */
+    private File oxPhotoFile(MessageObject mo) {
+        if (mo == null || mo.messageOwner == null) {
+            return null;
+        }
+        if (!TextUtils.isEmpty(mo.messageOwner.attachPath)) {
+            final File f = new File(mo.messageOwner.attachPath);
+            if (f.exists()) {
+                return f;
+            }
+        }
+        final File f = getFileLoader().getPathToMessage(mo.messageOwner);
+        return f != null && f.exists() ? f : null;
     }
 
     /** oxDesktop menu_details: ids, dates and file info of a message. */
@@ -35963,6 +35979,20 @@ public class ChatActivity extends BaseFragment implements
                 getSendMessagesHelper().sendMessage(list, dialog_id, true, false, true, 0, 0, null, -1, 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
                 break;
             }
+            case OPTION_OX_COPY_PHOTO: {
+                final File photo = oxPhotoFile(selectedObject);
+                if (photo != null && getParentActivity() != null) {
+                    try {
+                        final android.net.Uri uri = FileProvider.getUriForFile(getParentActivity(), ApplicationLoader.getApplicationId() + ".provider", photo);
+                        final android.content.ClipboardManager cm = (android.content.ClipboardManager) getParentActivity().getSystemService(Context.CLIPBOARD_SERVICE);
+                        cm.setPrimaryClip(android.content.ClipData.newUri(getParentActivity().getContentResolver(), "image", uri));
+                        BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.OxPhotoCopied)).show();
+                    } catch (Throwable e) {
+                        FileLog.e(e);
+                    }
+                }
+                break;
+            }
             case OPTION_OX_DETAILS: {
                 oxShowMessageDetails(selectedObject);
                 break;
@@ -48035,6 +48065,12 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.OxRepeat));
                     options.add(OPTION_OX_REPEAT);
                     icons.add(R.drawable.msg_retry);
+                }
+                if (org.oxdesktop.OxConfig.getBool("menu_copy_photo") && selectedObject.isPhoto() && !isPeerNoForwards() && !selectedObject.messageOwner.noforwards
+                        && !selectedObject.needDrawBluredPreview() && oxPhotoFile(selectedObject) != null) {
+                    items.add(LocaleController.getString(R.string.OxCopyPhoto));
+                    options.add(OPTION_OX_COPY_PHOTO);
+                    icons.add(R.drawable.msg_copy);
                 }
                 if (org.oxdesktop.OxConfig.getBool("menu_details") && selectedObject.messageOwner != null) {
                     items.add(LocaleController.getString(R.string.OxDetails));

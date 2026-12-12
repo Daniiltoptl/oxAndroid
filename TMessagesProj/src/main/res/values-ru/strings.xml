@@ -445,4 +445,7 @@
     <string name="OxDetails">Подробности</string>
     <string name="OxMenuRepeat">«Повторить» в меню сообщения</string>
     <string name="OxMenuDetails">«Подробности» в меню сообщения</string>
+    <string name="OxCopyPhoto">Копировать фото</string>
+    <string name="OxPhotoCopied">Фото скопировано в буфер обмена</string>
+    <string name="OxMenuCopyPhoto">«Копировать фото» в меню сообщения</string>
 </resources>

@@ -12357,4 +12357,7 @@
     <string name="OxDetails">Details</string>
     <string name="OxMenuRepeat">\"Repeat\" in message menu</string>
     <string name="OxMenuDetails">\"Details\" in message menu</string>
+    <string name="OxCopyPhoto">Copy Photo</string>
+    <string name="OxPhotoCopied">Photo copied to clipboard</string>
+    <string name="OxMenuCopyPhoto">\"Copy Photo\" in message menu</string>
 </resources>
