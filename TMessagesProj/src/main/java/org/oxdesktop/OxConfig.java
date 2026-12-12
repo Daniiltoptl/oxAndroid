@@ -73,6 +73,8 @@ public final class OxConfig {
         DEFAULTS.put("pause_on_minimize_video", false);
         DEFAULTS.put("pause_on_minimize_voice", false);
         DEFAULTS.put("pause_on_minimize_round", false);
+        DEFAULTS.put("ocr_enabled", true);
+        DEFAULTS.put("ocr_show_button", true);
         DEFAULTS.put("video_seek_step", 5);
         DEFAULTS.put("amoled_pure_black", false);
         DEFAULTS.put("hide_reactions_private", false);

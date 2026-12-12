@@ -12321,4 +12321,14 @@
     <string name="OxPauseVideo">Videos</string>
     <string name="OxPauseVoice">Voice Messages</string>
     <string name="OxPauseRound">Video Messages</string>
+    <string name="OxOcrTitle">Text Recognition</string>
+    <string name="OxOcrExtract">Extract Text</string>
+    <string name="OxOcrEnabled">Enable text recognition (OCR)</string>
+    <string name="OxOcrShowButton">Show Extract Text in image menus</string>
+    <string name="OxOcrInfo">Recognize text from images on the device. Disabling OCR also hides the menu item.</string>
+    <string name="OxOcrEmpty">No text found in image</string>
+    <string name="OxOcrFailed">Text recognition is unavailable on this device.</string>
+    <string name="OxOcrNoImage">Image is missing.</string>
+    <string name="OxOcrCopy">Copy</string>
+    <string name="OxOcrCopied">Text copied</string>
 </resources>

@@ -409,4 +409,14 @@
     <string name="OxPauseVideo">Видео</string>
     <string name="OxPauseVoice">Голосовые сообщения</string>
     <string name="OxPauseRound">Видеосообщения</string>
+    <string name="OxOcrTitle">Распознавание текста</string>
+    <string name="OxOcrExtract">Распознать текст</string>
+    <string name="OxOcrEnabled">Включить распознавание текста (OCR)</string>
+    <string name="OxOcrShowButton">Показывать «Распознать текст» в меню изображений</string>
+    <string name="OxOcrInfo">Текст распознаётся на устройстве. Если выключить OCR, пункт меню тоже скрывается.</string>
+    <string name="OxOcrEmpty">Текст на изображении не найден</string>
+    <string name="OxOcrFailed">Распознавание текста недоступно на этом устройстве.</string>
+    <string name="OxOcrNoImage">Изображение отсутствует.</string>
+    <string name="OxOcrCopy">Копировать</string>
+    <string name="OxOcrCopied">Текст скопирован</string>
 </resources>

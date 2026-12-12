@@ -88,6 +88,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_PAUSE_VIDEO = 84;
     private static final int ID_PAUSE_VOICE = 85;
     private static final int ID_PAUSE_ROUND = 86;
+    private static final int ID_OCR_ENABLED = 87;
+    private static final int ID_OCR_BUTTON = 88;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -156,6 +158,11 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxOcrTitle)));
+        items.add(UItem.asCheck(ID_OCR_ENABLED, getString(R.string.OxOcrEnabled)).setChecked(OxConfig.getBool("ocr_enabled")));
+        items.add(UItem.asCheck(ID_OCR_BUTTON, getString(R.string.OxOcrShowButton)).setChecked(OxConfig.getBool("ocr_show_button")).setEnabled(OxConfig.getBool("ocr_enabled")));
+        items.add(UItem.asShadow(getString(R.string.OxOcrInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxPauseMinimize)));
         items.add(UItem.asCheck(ID_PAUSE_VIDEO, getString(R.string.OxPauseVideo)).setChecked(OxConfig.getBool("pause_on_minimize_video")));
@@ -495,6 +502,14 @@ public class OxSettingsActivity extends UniversalFragment {
                 }
                 OxConfig.toggle(OxConfig.KEY_EXTERA_BADGES);
                 OxBadges.onSettingsChanged();
+                listView.adapter.update(true);
+                break;
+            case ID_OCR_ENABLED:
+            case ID_OCR_BUTTON:
+                if (item.id == ID_OCR_BUTTON && !OxConfig.getBool("ocr_enabled")) {
+                    break;
+                }
+                OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
                 listView.adapter.update(true);
                 break;
             case ID_PAUSE_VIDEO:
