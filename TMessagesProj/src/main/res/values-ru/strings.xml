@@ -573,4 +573,5 @@
     <string name="OxWidePosts">Широкие посты в каналах</string>
     <string name="OxWsProxy">oxWsProxy: подключение через WebSocket</string>
     <string name="OxWsProxyInfo">Трафик Telegram идёт через web.telegram.org по WebSocket, когда прямое подключение заблокировано. Если включён свой прокси, используется он.</string>
+    <string name="OxMd3Switches">Переключатели Material 3</string>
 </resources>

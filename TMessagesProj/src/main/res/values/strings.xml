@@ -12483,4 +12483,5 @@
     <string name="OxWidePosts">Wide Posts in Channels</string>
     <string name="OxWsProxy">oxWsProxy: Connect over WebSocket</string>
     <string name="OxWsProxyInfo">Telegram traffic goes through web.telegram.org over WebSocket when direct connections are blocked. Your own proxy, if on, takes priority.</string>
+    <string name="OxMd3Switches">Material 3 Switches</string>
 </resources>

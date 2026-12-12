@@ -133,6 +133,7 @@ public final class OxConfig {
         DEFAULTS.put("queue_reply", true);
         DEFAULTS.put("wide_posts", false);
         DEFAULTS.put("ws_proxy", false);
+        DEFAULTS.put("md3_switches", true);
         DEFAULTS.put("ws_proxy_secret", "");
         DEFAULTS.put("ws_proxy_port", 0);
         DEFAULTS.put("menu_quick_row", false);

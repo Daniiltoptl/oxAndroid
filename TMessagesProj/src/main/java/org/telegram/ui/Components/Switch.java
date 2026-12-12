@@ -8,6 +8,7 @@
 
 package org.telegram.ui.Components;
 
+import androidx.core.graphics.ColorUtils;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
@@ -376,9 +377,50 @@ public class Switch extends View implements Theme.Colorable {
         invalidate();
     }
 
+    private static Paint oxStrokePaint;
+
+    /** oxDesktop md3_switches: a Material 3 switch (outlined track and small thumb when off). */
+    private void oxDrawMaterial(Canvas canvas) {
+        final int width = AndroidUtilities.dp(34);
+        final int height = AndroidUtilities.dp(20);
+        final float x = (getMeasuredWidth() - width) / 2f;
+        final float y = (getMeasuredHeight() - height) / 2f;
+        final float tx = x + AndroidUtilities.dp(10) + AndroidUtilities.dp(14) * progress;
+        final float ty = getMeasuredHeight() / 2f;
+        final int off = processColor(Theme.getColor(trackColorKey, resourcesProvider));
+        final int on = processColor(Theme.getColor(trackCheckedColorKey, resourcesProvider));
+        final int thumbOn = processColor(Theme.getColor(thumbCheckedColorKey, resourcesProvider));
+
+        rectF.set(x, y, x + width, y + height);
+        paint.setColor(ColorUtils.blendARGB(ColorUtils.setAlphaComponent(off, Color.alpha(off) / 4), on, progress));
+        canvas.drawRoundRect(rectF, height / 2f, height / 2f, paint);
+        if (progress < 1f) {
+            if (oxStrokePaint == null) {
+                oxStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                oxStrokePaint.setStyle(Paint.Style.STROKE);
+            }
+            oxStrokePaint.setStrokeWidth(AndroidUtilities.dp(1.5f));
+            oxStrokePaint.setColor(ColorUtils.setAlphaComponent(off, (int) (Color.alpha(off) * (1f - progress))));
+            final float inset = AndroidUtilities.dp(0.75f);
+            rectF.inset(inset, inset);
+            canvas.drawRoundRect(rectF, height / 2f - inset, height / 2f - inset, oxStrokePaint);
+        }
+        if (rippleDrawable != null) {
+            rippleDrawable.setBounds((int) tx - AndroidUtilities.dp(18), (int) ty - AndroidUtilities.dp(18), (int) tx + AndroidUtilities.dp(18), (int) ty + AndroidUtilities.dp(18));
+            rippleDrawable.draw(canvas);
+        }
+        paint.setColor(ColorUtils.blendARGB(off, thumbOn, progress));
+        canvas.drawCircle(tx, ty, AndroidUtilities.dpf2(5) + AndroidUtilities.dpf2(2.5f) * progress, paint);
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         if (getVisibility() != VISIBLE) {
+            return;
+        }
+        if (overrideColorProgress == 0 && iconDrawable == null && drawIconType == 0 && iconAnimator == null
+                && org.oxdesktop.OxConfig.getBool("md3_switches")) {
+            oxDrawMaterial(canvas);
             return;
         }
 
