@@ -439,4 +439,6 @@
     <string name="OxWelcomeFeatures">В клиенте много собственных функций, работа над новыми продолжается.</string>
     <string name="OxWelcomeHelp">Проекту нужны разработчики.</string>
     <string name="OxWelcomeContinue">Продолжить</string>
+    <string name="OxMonet">Цвета Monet</string>
+    <string name="OxMonetInfo">Акцентные цвета из системной палитры обоев (Android 12 и новее).</string>
 </resources>

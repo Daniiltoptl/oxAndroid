@@ -93,6 +93,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_DELETED_OPACITY = 89;
     private static final int ID_STREAMER = 90;
     private static final int ID_AVATAR_CORNERS = 92;
+    private static final int ID_MONET = 93;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -208,6 +209,9 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_NAME_ACCENT, getString(R.string.OxNameAccent)).setChecked(OxConfig.getBool("name_accent")));
         items.add(UItem.asCheck(ID_AMOLED, getString(R.string.OxAmoled)).setChecked(OxConfig.getBool("amoled_pure_black")));
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            items.add(UItem.asCheck(ID_MONET, getString(R.string.OxMonet)).setChecked(OxConfig.getBool("monet_colors")));
+        }
         items.add(UItem.asShadow(getString(R.string.OxAmoledInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
@@ -381,6 +385,14 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_HIDE_REACT_GROUPS:
             case ID_HIDE_REACT_CHANNELS:
                 OxConfig.toggle(item.id == ID_HIDE_REACT_PM ? "hide_reactions_private" : item.id == ID_HIDE_REACT_GROUPS ? "hide_reactions_groups" : "hide_reactions_channels");
+                listView.adapter.update(true);
+                break;
+            case ID_MONET:
+                OxConfig.toggle("monet_colors");
+                Theme.setOxMonet(OxConfig.getBool("monet_colors"));
+                if (getParentLayout() != null) {
+                    getParentLayout().rebuildAllFragmentViews(false, false);
+                }
                 listView.adapter.update(true);
                 break;
             case ID_AMOLED:

@@ -121,7 +121,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Свои темы чатов (`custom_chat_themes`) | ✅ | есть в базе |
 | Свой шрифт (`custom_font_*`), AMOLED (`amoled_pure_black`) | 🟡 | PR #1: AMOLED — чёрные фон окон, шапка и меню в тёмных темах; шрифт — дальше; шрифт через `AndroidUtilities.getTypeface`; AMOLED — тема |
 | Иконка приложения (`app_icon`, `app_icon_square`), пакеты иконок | ⬜ | `LauncherIconController` + свои варианты |
-| Monet (`monet_colors`) | ⬜ | dynamic color на Android 12+ |
+| Monet (`monet_colors`) | 🟡 | PR #1: Android 12+: акцент кнопок, счётчиков, переключателей, синих текстов и заголовков из system_accent1; пузыри и фон — дальше |
 
 ### Чаты (Chats)
 | Десктоп | Android | Примечание |

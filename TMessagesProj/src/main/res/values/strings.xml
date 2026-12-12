@@ -12351,4 +12351,6 @@
     <string name="OxWelcomeFeatures">The client includes a wide range of custom features. More improvements are in progress.</string>
     <string name="OxWelcomeHelp">The project is looking for developers.</string>
     <string name="OxWelcomeContinue">Continue</string>
+    <string name="OxMonet">Monet Colors</string>
+    <string name="OxMonetInfo">Accent colors from the system wallpaper palette (Android 12 and newer).</string>
 </resources>
