@@ -420,4 +420,15 @@
     <string name="OxOcrCopy">Копировать</string>
     <string name="OxOcrCopied">Текст скопирован</string>
     <string name="OxDeletedOpacity">Затемнение удалённых сообщений</string>
+    <string name="OxStreamer">Режим стримера</string>
+    <string name="OxStreamerEnable">Включить режим стримера</string>
+    <string name="OxStreamerCapture">Запретить запись экрана</string>
+    <string name="OxStreamerInfo">Скрывает названия, аватары и сообщения в списке чатов по типу чата. Запрет записи экрана даёт чёрный экран на скриншотах и записях.</string>
+    <string name="OxStreamerPrivate">Личные чаты</string>
+    <string name="OxStreamerBots">Боты</string>
+    <string name="OxStreamerGroups">Группы</string>
+    <string name="OxStreamerChannels">Каналы</string>
+    <string name="OxStreamerAvatar">Скрывать аватар</string>
+    <string name="OxStreamerName">Скрывать имя</string>
+    <string name="OxStreamerText">Скрывать сообщения</string>
 </resources>

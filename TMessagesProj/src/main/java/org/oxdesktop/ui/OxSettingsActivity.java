@@ -91,6 +91,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_OCR_ENABLED = 87;
     private static final int ID_OCR_BUTTON = 88;
     private static final int ID_DELETED_OPACITY = 89;
+    private static final int ID_STREAMER = 90;
+    private static final int ID_STREAMER_CAPTURE = 91;
+    private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -159,6 +162,23 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxStreamer)));
+        items.add(UItem.asCheck(ID_STREAMER, getString(R.string.OxStreamerEnable)).setChecked(OxConfig.getBool("streamer_mode")));
+        items.add(UItem.asCheck(ID_STREAMER_CAPTURE, getString(R.string.OxStreamerCapture)).setChecked(OxConfig.getInt("streamer_capture") != 0));
+        if (OxConfig.getBool("streamer_mode")) {
+            final int[] kindTitles = {R.string.OxStreamerPrivate, R.string.OxStreamerBots, R.string.OxStreamerGroups, R.string.OxStreamerChannels};
+            final int[] partTitles = {R.string.OxStreamerAvatar, R.string.OxStreamerName, R.string.OxStreamerText};
+            for (int k = 0; k < org.oxdesktop.OxStreamer.KINDS.length; k++) {
+                items.add(UItem.asShadow(null));
+                items.add(UItem.asHeader(getString(kindTitles[k])));
+                for (int p = 0; p < org.oxdesktop.OxStreamer.PARTS.length; p++) {
+                    items.add(UItem.asCheck(ID_STREAMER_PART + k * 3 + p, getString(partTitles[p]))
+                        .setChecked(OxConfig.getBool("streamer_" + org.oxdesktop.OxStreamer.KINDS[k] + "_" + org.oxdesktop.OxStreamer.PARTS[p])));
+                }
+            }
+        }
+        items.add(UItem.asShadow(getString(R.string.OxStreamerInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxOcrTitle)));
         items.add(UItem.asCheck(ID_OCR_ENABLED, getString(R.string.OxOcrEnabled)).setChecked(OxConfig.getBool("ocr_enabled")));
@@ -249,6 +269,13 @@ public class OxSettingsActivity extends UniversalFragment {
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id >= ID_STREAMER_PART && item.id < ID_STREAMER_PART + 12) {
+            final int k = (item.id - ID_STREAMER_PART) / 3, p = (item.id - ID_STREAMER_PART) % 3;
+            OxConfig.toggle("streamer_" + org.oxdesktop.OxStreamer.KINDS[k] + "_" + org.oxdesktop.OxStreamer.PARTS[p]);
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+            listView.adapter.update(true);
+            return;
+        }
         switch (item.id) {
             case ID_NUMBER_ROUNDING:
                 OxConfig.toggle("disable_number_rounding");
@@ -288,7 +315,6 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_HIDE_ARCHIVE:
                 OxConfig.toggle("hide_archive");
-                getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
                 listView.adapter.update(true);
                 break;
@@ -379,6 +405,17 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AUTO_UPDATE:
                 OxConfig.setInt(org.oxdesktop.OxUpdate.KEY_AUTO, org.oxdesktop.OxUpdate.autoEnabled() ? 2 : 0);
+                listView.adapter.update(true);
+                break;
+            case ID_STREAMER:
+            case ID_STREAMER_CAPTURE:
+                if (item.id == ID_STREAMER) {
+                    OxConfig.toggle("streamer_mode");
+                } else {
+                    OxConfig.setInt("streamer_capture", OxConfig.getInt("streamer_capture") != 0 ? 0 : 1);
+                }
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetPasscode);
+                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
                 listView.adapter.update(true);
                 break;
             case ID_DELETED_OPACITY:

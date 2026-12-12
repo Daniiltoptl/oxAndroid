@@ -12332,4 +12332,15 @@
     <string name="OxOcrCopy">Copy</string>
     <string name="OxOcrCopied">Text copied</string>
     <string name="OxDeletedOpacity">Dim deleted messages</string>
+    <string name="OxStreamer">Streamer Mode</string>
+    <string name="OxStreamerEnable">Enable Streamer Mode</string>
+    <string name="OxStreamerCapture">Block Screen Capture</string>
+    <string name="OxStreamerInfo">Hides chat names, avatars and messages in the chat list by chat type. Screen capture blocking shows a black screen in screenshots and recordings.</string>
+    <string name="OxStreamerPrivate">Private Chats</string>
+    <string name="OxStreamerBots">Bots</string>
+    <string name="OxStreamerGroups">Groups</string>
+    <string name="OxStreamerChannels">Channels</string>
+    <string name="OxStreamerAvatar">Hide Avatar</string>
+    <string name="OxStreamerName">Hide Name</string>
+    <string name="OxStreamerText">Hide Messages</string>
 </resources>

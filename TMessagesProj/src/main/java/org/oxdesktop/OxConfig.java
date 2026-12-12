@@ -95,6 +95,20 @@ public final class OxConfig {
         DEFAULTS.put("deleted_mark_text", "Удалено");
         DEFAULTS.put("deleted_mark_color", "#e53935");
         DEFAULTS.put("deleted_opacity", 30);
+        DEFAULTS.put("streamer_mode", false);
+        DEFAULTS.put("streamer_capture", 0);
+        DEFAULTS.put("streamer_private_avatar", true);
+        DEFAULTS.put("streamer_private_name", true);
+        DEFAULTS.put("streamer_private_text", true);
+        DEFAULTS.put("streamer_bots_avatar", true);
+        DEFAULTS.put("streamer_bots_name", true);
+        DEFAULTS.put("streamer_bots_text", true);
+        DEFAULTS.put("streamer_groups_avatar", true);
+        DEFAULTS.put("streamer_groups_name", true);
+        DEFAULTS.put("streamer_groups_text", true);
+        DEFAULTS.put("streamer_channels_avatar", false);
+        DEFAULTS.put("streamer_channels_name", false);
+        DEFAULTS.put("streamer_channels_text", true);
         // Updates
         DEFAULTS.put("auto_update", 1);
     }

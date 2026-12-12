@@ -2454,6 +2454,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (nameString instanceof String) {
                 nameString = ((String) nameString).replace('\n', ' ');
             }
+            if (currentDialogFolderId == 0 && org.oxdesktop.OxStreamer.hide(user, chat, "name")) {
+                nameString = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer mode
+            }
             CharSequence nameStringFinal = nameString;
             if (nameLayoutEllipsizeByGradient) {
                 nameLayoutFits = nameStringFinal.length() == TextUtils.ellipsize(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, TextUtils.TruncateAt.END).length();
@@ -2823,6 +2826,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             FileLog.e(e);
         }
 
+        if (currentDialogFolderId == 0 && org.oxdesktop.OxStreamer.hide(user, chat, "text")) {
+            messageString = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer mode
+            messageNameString = null;
+            thumbsCount = 0;
+        }
         try {
             CharSequence messageStringFinal;
             // Removing links and bold spans to get rid of underlining and boldness
@@ -3665,6 +3673,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     } else if (UserObject.isUserSelf(user) && !useMeForMyMessages && !isMonoForumTopicDialog) {
                         avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_SAVED);
                         avatarImage.setImage(null, null, avatarDrawable, null, user, 0);
+                    } else if (org.oxdesktop.OxStreamer.hide(user, null, "avatar")) {
+                        avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS);
+                        avatarImage.setImage(null, null, avatarDrawable, null, user, 0);
                     } else {
                         avatarImage.setForUserOrChat(user, avatarDrawable, null, true, VectorAvatarThumbDrawable.TYPE_SMALL, false);
                     }
@@ -3675,7 +3686,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         avatarDrawable.setScaleSize(1f);
                     } else {
                         avatarDrawable.setInfo(currentAccount, chat);
-                        avatarImage.setForUserOrChat(chat, avatarDrawable);
+                        if (org.oxdesktop.OxStreamer.hide(null, chat, "avatar")) {
+                            avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS);
+                            avatarImage.setImage(null, null, avatarDrawable, null, chat, 0);
+                        } else {
+                            avatarImage.setForUserOrChat(chat, avatarDrawable);
+                        }
                     }
                 }
             }
