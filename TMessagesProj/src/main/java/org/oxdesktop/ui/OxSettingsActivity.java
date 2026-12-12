@@ -141,6 +141,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_DELETED_COLOR = 150;
     private static final int ID_QUEUE_REPLY = 151;
     private static final int ID_QUICK_ROW = 152;
+    private static final int ID_WIDE_POSTS = 153;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -184,6 +185,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
         items.add(UItem.asCheck(ID_REMOVE_TAIL, getString(R.string.OxRemoveTail)).setChecked(OxConfig.getBool("remove_message_tail")));
+        items.add(UItem.asCheck(ID_WIDE_POSTS, getString(R.string.OxWidePosts)).setChecked(OxConfig.getBool("wide_posts")));
         items.add(UItem.asButton(ID_BOTTOM_BUTTON, getString(R.string.OxBottomButton), getString(OxConfig.getInt("bottom_button") == 2 ? R.string.OxBottomHidden : OxConfig.getInt("bottom_button") == 1 ? R.string.OxBottomDiscuss : R.string.OxBottomMute)));
         items.add(UItem.asCheck(ID_ONLINE_DOT, getString(R.string.OxOnlineIndicator)).setChecked(OxConfig.getBool("online_indicator")));
         items.add(UItem.asButton(ID_FOLDER_COUNTER, getString(R.string.OxFolderCounter), getString(OxConfig.getInt("folder_counter") == 1 ? R.string.OxCounterUnmuted : R.string.OxCounterAll)));
@@ -521,6 +523,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_MENU_HISTORY:
                 OxConfig.toggle("menu_history");
+                listView.adapter.update(true);
+                break;
+            case ID_WIDE_POSTS:
+                OxConfig.toggle("wide_posts");
                 listView.adapter.update(true);
                 break;
             case ID_QUICK_ROW:

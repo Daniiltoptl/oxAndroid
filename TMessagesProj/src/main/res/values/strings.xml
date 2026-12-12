@@ -12480,4 +12480,5 @@
     <string name="OxStickerTimeSide">Beside</string>
     <string name="OxStickerTimeHiddenShort">Hidden</string>
     <string name="OxBottomHidden">Hidden</string>
+    <string name="OxWidePosts">Wide Posts in Channels</string>
 </resources>

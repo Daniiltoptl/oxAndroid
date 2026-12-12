@@ -570,4 +570,5 @@
     <string name="OxStickerTimeSide">Сбоку</string>
     <string name="OxStickerTimeHiddenShort">Скрыто</string>
     <string name="OxBottomHidden">Скрыта</string>
+    <string name="OxWidePosts">Широкие посты в каналах</string>
 </resources>

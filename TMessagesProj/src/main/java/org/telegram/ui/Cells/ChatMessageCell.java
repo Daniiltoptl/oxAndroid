@@ -9174,7 +9174,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                     messageObject.type == MessageObject.TYPE_EXTENDED_MEDIA_PREVIEW ||
                                     messageObject.type == MessageObject.TYPE_VIDEO ||
                                     messageObject.type == MessageObject.TYPE_GIF
-                                ) && currentPhotoObject.w >= currentPhotoObject.h
+                                ) && (currentPhotoObject.w >= currentPhotoObject.h || oxWidePost(messageObject))
                             ) {
                                 photoWidth = Math.min(getParentWidth(), AndroidUtilities.displaySize.y) - dp(64 + (checkNeedDrawShareButton(messageObject) ? 10 : 0));
                                 useFullWidth = true;
@@ -12268,6 +12268,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         MessageObject messageObject = messageObjectToSet != null ? messageObjectToSet : currentMessageObject;
         currentMessageObject = null;
         setMessageObject(messageObject, currentMessagesGroup, pinnedBottom, pinnedTop, firstInChat);
+    }
+
+    /** oxDesktop wide_posts: channel posts (not own) use the full chat width for portrait media too. */
+    private static boolean oxWidePost(MessageObject messageObject) {
+        return org.oxdesktop.OxConfig.getBool("wide_posts") && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.post && !messageObject.isOutOwner()
+            && messageObject.messageOwner != null && messageObject.messageOwner.peer_id != null && messageObject.messageOwner.peer_id.channel_id != 0;
     }
 
     private int getGroupPhotosWidth() {
