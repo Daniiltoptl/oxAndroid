@@ -129,6 +129,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STREAMER_PROFILE = 138;
     private static final int ID_FEED_COUNTER = 139;
     private static final int ID_SINGLE_CORNER = 140;
+    private static final int ID_SYSTEM_EMOJI = 141;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -279,6 +280,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_ORIGINAL_QUALITY, getString(R.string.OxOriginalQuality)).setChecked(OxConfig.getBool("prefer_original_quality")));
         items.add(UItem.asCheck(ID_HIDE_STATUS, getString(R.string.OxHideStatus)).setChecked(OxConfig.getBool("hide_status")));
         items.add(UItem.asButton(ID_GIF_BOT, getString(R.string.OxGifBot), OxConfig.getString("gif_bot").isEmpty() ? "@gif" : OxConfig.getString("gif_bot")));
+        items.add(UItem.asCheck(ID_SYSTEM_EMOJI, getString(R.string.OxSystemEmoji)).setChecked(org.telegram.messenger.SharedConfig.useSystemEmoji));
         items.add(UItem.asCheck(ID_STATIC_REACTIONS, getString(R.string.OxStaticReactions)).setChecked(OxConfig.getBool("static_reactions_enabled")));
         if (OxConfig.getBool("static_reactions_enabled")) {
             items.add(UItem.asButton(ID_STATIC_REACTIONS_LIST, getString(R.string.OxStaticReactionsList), OxConfig.getString("static_reactions_list").replace(",", "")));
@@ -429,6 +431,14 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_FEED_RESET_HIDDEN:
                 OxConfig.setString("feed_hidden", "");
+                listView.adapter.update(true);
+                break;
+            case ID_SYSTEM_EMOJI:
+                // oxDesktop system_emoji: the base's own (hidden) useSystemEmoji switch
+                org.telegram.messenger.SharedConfig.useSystemEmoji = !org.telegram.messenger.SharedConfig.useSystemEmoji;
+                org.telegram.messenger.MessagesController.getGlobalMainSettings().edit()
+                    .putBoolean("useSystemEmoji", org.telegram.messenger.SharedConfig.useSystemEmoji).apply();
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.emojiLoaded);
                 listView.adapter.update(true);
                 break;
             case ID_SINGLE_CORNER:

@@ -12433,4 +12433,5 @@
     <string name="OxFeedUnread_one">%1$d unread post</string>
     <string name="OxFeedUnread_other">%1$d unread posts</string>
     <string name="OxSingleCorner">Same Shape for Forums</string>
+    <string name="OxSystemEmoji">Use System Emoji</string>
 </resources>
