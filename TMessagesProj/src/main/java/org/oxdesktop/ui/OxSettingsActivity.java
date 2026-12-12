@@ -144,6 +144,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_WIDE_POSTS = 153;
     private static final int ID_WS_PROXY = 154;
     private static final int ID_MD3_SWITCHES = 155;
+    private static final int ID_MD3_SLIDERS = 156;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -285,6 +286,7 @@ public class OxSettingsActivity extends UniversalFragment {
             items.add(UItem.asCheck(ID_MONET, getString(R.string.OxMonet)).setChecked(OxConfig.getBool("monet_colors")));
         }
         items.add(UItem.asCheck(ID_MD3_SWITCHES, getString(R.string.OxMd3Switches)).setChecked(OxConfig.getBool("md3_switches")));
+        items.add(UItem.asCheck(ID_MD3_SLIDERS, getString(R.string.OxMd3Sliders)).setChecked(OxConfig.getBool("md3_sliders")));
         items.add(UItem.asShadow(getString(R.string.OxAmoledInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxChatsHeader)));
@@ -529,6 +531,11 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_MENU_HISTORY:
                 OxConfig.toggle("menu_history");
                 listView.adapter.update(true);
+                break;
+            case ID_MD3_SLIDERS:
+                OxConfig.toggle("md3_sliders");
+                listView.adapter.update(true);
+                listView.invalidateViews();
                 break;
             case ID_MD3_SWITCHES:
                 OxConfig.toggle("md3_switches");
