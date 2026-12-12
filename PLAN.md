@@ -120,7 +120,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | MD3 (`material_design`, `md3_switches`, `md3_sliders`, `ox_md3_chats`, `ox_md3_glow`) | ⬜ | этап 5; на Android размытие под шапкой есть в базе (blur) |
 | Свои темы чатов (`custom_chat_themes`) | ✅ | есть в базе |
 | Свой шрифт (`custom_font_*`), AMOLED (`amoled_pure_black`) | 🟡 | PR #1: AMOLED — чёрные фон окон, шапка и меню в тёмных темах; шрифт — дальше; шрифт через `AndroidUtilities.getTypeface`; AMOLED — тема |
-| Иконка приложения (`app_icon`, `app_icon_square`), пакеты иконок | ⬜ | `LauncherIconController` + свои варианты |
+| Иконка приложения (`app_icon`, `app_icon_square`), пакеты иконок | 🟡 | значок по умолчанию — логотип oxDesktop (с ребрендинга); PR #1: превью «По умолчанию» в выборе иконок тоже oxDesktop; квадратный вариант и пакеты иконок — дальше |
 | Monet (`monet_colors`) | 🟡 | PR #1: Android 12+: акцент кнопок, счётчиков, переключателей, синих текстов и заголовков из system_accent1; пузыри и фон — дальше |
 
 ### Чаты (Chats)
