@@ -21751,6 +21751,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     timeX = this.timeX + transitionParams.deltaRight;
                     timeWidth = this.timeWidth;
                 }
+                if (org.oxdesktop.OxConfig.getInt("sticker_time") == 1 && currentMessageObject != null && currentMessageObject.isAnyKindOfSticker()
+                        && !currentMessageObject.isAnimatedEmoji() && currentMessagesGroup == null) {
+                    // oxDesktop sticker_time: beside the sticker instead of over its corner
+                    timeX = currentMessageObject.isOutOwner()
+                        ? Math.max(0, photoImage.getImageX() - timeWidth - dp(30))
+                        : Math.min(getMeasuredWidth() - timeWidth - dp(12), photoImage.getImageX2() + dp(6));
+                }
                 drawTimeInternal(canvas, currentAlpha, fromParent, timeX, timeLayout, timeWidth, drawSelectionBackground);
             }
         }

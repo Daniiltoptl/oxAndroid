@@ -198,7 +198,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(getString(R.string.OxStickerSize)));
         items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
         items.add(UItem.asCheck(ID_UNLIMITED_STICKERS, getString(R.string.OxUnlimitedStickers)).setChecked(OxConfig.getBool("unlimited_recent_stickers")));
-        items.add(UItem.asCheck(ID_STICKER_TIME, getString(R.string.OxStickerTimeHidden)).setChecked(OxConfig.getInt("sticker_time") == 2));
+        final int stickerTime = OxConfig.getInt("sticker_time");
+        items.add(UItem.asButton(ID_STICKER_TIME, getString(R.string.OxStickerTime),
+            getString(stickerTime == 2 ? R.string.OxStickerTimeHiddenShort : stickerTime == 1 ? R.string.OxStickerTimeSide : R.string.OxStickerTimeDefault)));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asButton(ID_SEEK_STEP, getString(R.string.OxSeekStep), org.telegram.messenger.LocaleController.formatString(R.string.OxSeconds, OxConfig.getInt("video_seek_step"))));
@@ -781,7 +783,7 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             case ID_STICKER_TIME:
-                OxConfig.setInt("sticker_time", OxConfig.getInt("sticker_time") == 2 ? 0 : 2);
+                OxConfig.setInt("sticker_time", (OxConfig.getInt("sticker_time") + 1) % 3);
                 listView.adapter.update(true);
                 break;
             case ID_EDITED_ICON:

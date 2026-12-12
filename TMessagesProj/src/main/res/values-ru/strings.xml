@@ -565,4 +565,8 @@
     <string name="OxQueueReply">Ответ на отправляемые сообщения</string>
     <string name="OxQueueReplyBadge">Ответить (очередь отправки)</string>
     <string name="OxQuickRow">Быстрый ряд действий в меню сообщения</string>
+    <string name="OxStickerTime">Время на стикерах</string>
+    <string name="OxStickerTimeDefault">По умолчанию</string>
+    <string name="OxStickerTimeSide">Сбоку</string>
+    <string name="OxStickerTimeHiddenShort">Скрыто</string>
 </resources>

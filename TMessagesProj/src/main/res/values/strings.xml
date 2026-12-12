@@ -12475,4 +12475,8 @@
     <string name="OxQueueReply">Reply to Messages Being Sent</string>
     <string name="OxQueueReplyBadge">Reply (send queue)</string>
     <string name="OxQuickRow">Quick Actions Row in the Message Menu</string>
+    <string name="OxStickerTime">Time on Stickers</string>
+    <string name="OxStickerTimeDefault">Default</string>
+    <string name="OxStickerTimeSide">Beside</string>
+    <string name="OxStickerTimeHiddenShort">Hidden</string>
 </resources>
