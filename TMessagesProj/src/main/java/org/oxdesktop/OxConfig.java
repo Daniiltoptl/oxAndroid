@@ -174,6 +174,11 @@ public final class OxConfig {
         DEFAULTS.put("streamer_channels_text", true);
         // Updates
         DEFAULTS.put("auto_update", 1);
+        // Plugins (desktop keys and defaults)
+        DEFAULTS.put("plugins_enabled", true);
+        DEFAULTS.put("plugins_safe_mode", false);
+        DEFAULTS.put("plugins_unknown_sources", false);
+        DEFAULTS.put("plugins_no_auto_safe", false);
     }
 
     private OxConfig() {

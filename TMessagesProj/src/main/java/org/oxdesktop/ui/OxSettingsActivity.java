@@ -146,6 +146,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_MD3_SWITCHES = 155;
     private static final int ID_MD3_SLIDERS = 156;
     private static final int ID_WS_PROXY_AUTO = 157;
+    private static final int ID_PLUGINS = 158;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -363,6 +364,10 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_AI_STREAMING, getString(R.string.OxAiStreaming)).setChecked(OxConfig.getBool("ai_chat_streaming")));
         items.add(UItem.asShadow(getString(R.string.OxAiAbout)));
 
+        items.add(UItem.asHeader(getString(R.string.OxPlugins)));
+        items.add(UItem.asButton(ID_PLUGINS, getString(R.string.OxPluginsOpen), getString(org.oxdesktop.plugins.OxPlugins.engineEnabled() ? (org.oxdesktop.plugins.OxPlugins.safeMode() ? R.string.OxPluginsSafeModeShort : R.string.OxPluginsOn) : R.string.OxPluginsOff)));
+        items.add(UItem.asShadow(getString(R.string.OxPluginsAbout)));
+
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
         items.add(UItem.asCheck(ID_GHOST, getString(R.string.OxGhostMode)).setChecked(ghost));
@@ -462,6 +467,9 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_DISABLE_AI:
                 OxConfig.toggle("disable_telegram_ai");
                 listView.adapter.update(true);
+                break;
+            case ID_PLUGINS:
+                presentFragment(new OxPluginsActivity());
                 break;
             case ID_FEED_OPEN:
                 presentFragment(new OxFeedActivity());

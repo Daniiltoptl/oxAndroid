@@ -421,6 +421,20 @@ public class ConnectionsManager extends BaseController {
     }
 
     private void sendRequestInternal(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
+        if (org.oxdesktop.plugins.OxPlugins.requestHooksActive()) {
+            // oxDesktop plugins: pre_request_hook / post_request_hook (add_hook)
+            final org.oxdesktop.plugins.OxPlugins.Request request = org.oxdesktop.plugins.OxPlugins.prepareRequest(currentAccount, object, onComplete, onCompleteTimestamp);
+            if (request == null) {
+                return;
+            }
+            object = request.object;
+            onComplete = request.onComplete;
+            onCompleteTimestamp = request.onCompleteTimestamp;
+        }
+        sendRequestInternalOx(object, onComplete, onCompleteTimestamp, onQuickAck, onWriteToSocket, flags, datacenterId, connectionType, immediate, requestToken);
+    }
+
+    private void sendRequestInternalOx(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("send request " + object + " with token = " + requestToken);
         }

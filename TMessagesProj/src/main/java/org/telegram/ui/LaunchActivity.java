@@ -6937,6 +6937,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         super.onPause();
         isResumed = false;
         oxPauseOnMinimize();
+        org.oxdesktop.plugins.OxPlugins.onAppPause(); // oxDesktop: plugins' on_app_event(PAUSE)
         WidgetMedia.onAppPaused(true);
         PipCoordinator.getInstance().onActivityPause(this);
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4096);
@@ -7256,6 +7257,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         org.oxdesktop.OxCrash.showIfNeeded(this); // oxDesktop: report of the previous crash
         org.oxdesktop.OxUpdate.checkAutomatically(this); // oxDesktop: GitHub releases, once a day
         org.oxdesktop.OxWelcome.showIfNeeded(this); // oxDesktop: one-time welcome
+        org.oxdesktop.plugins.OxPlugins.onAppResume(); // oxDesktop: Python plugins (first resume loads them)
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         PipCoordinator.getInstance().onActivityResume(this);

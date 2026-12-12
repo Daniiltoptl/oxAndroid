@@ -84,6 +84,51 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 - Честная модель безопасности: плагины исполняются в процессе приложения, это не песочница
   (см. `PLUGIN_ISOLATION_STATUS.md` на десктопе).
 
+Сделано (PR #1):
+- Chaquopy 17.2.0 (Python 3.12, только arm64-v8a) в `TMessagesProj`; minSdk поднят до 24 (Android 7.0):
+  Chaquopy 17 — единственная ветка с поддержкой AGP 9 — не работает на API 23. В CI ставится
+  Python 3.12 для компиляции `.pyc`; ключ кэша нативных библиотек теперь зависит только от
+  нативных строк `build.gradle`, так что правки Gradle не пересобирают CMake.
+- Хост `src/main/python/ox_plugin_host.py` (порт `extera_host.py`): метаданные `__id__`, `__name__`,
+  `__version__`, `__author__`, `__description__` … через `ast` без выполнения кода; поиск подкласса
+  `BasePlugin`; `on_plugin_load`/`on_plugin_unload`; ошибка загрузки выключает плагин и сохраняет
+  traceback; `.elyx` — `refmap`/`metainfo` (JSON или плоский YAML), распаковка в
+  `files/ox_plugins/elyx/<id>`, модули пакета импортируются.
+- API: `base_plugin` (`BasePlugin`, `HookResult`, `HookStrategy`, `MenuItemData`, логгер),
+  `on_send_message_hook` (настоящий `SendMessageParams`, как в exteraGram) в
+  `SendMessagesHelper.sendMessage`, `add_hook` + `pre_request_hook`/`post_request_hook` в
+  `ConnectionsManager.sendRequestInternal` (имя — простое имя класса, `TL_messages_…`; отмена,
+  замена запроса и ответа), `on_app_event` (RESUME/PAUSE), `client_utils` (контроллеры аккаунта,
+  `send_text`, `send_message`, `send_request` с Python-колбэком, `run_on_queue`, `get_last_fragment`),
+  `hook_utils` (`find_class`, приватные поля через рефлексию), `android_utils`, `ui.settings`
+  (Header, Switch, Input, EditText, Selector, Text, Divider), `ui.bulletin.BulletinHelper`,
+  настройки плагина (`get_setting`/`set_setting`, JSON на плагин).
+- Менеджер (`OxPluginsActivity`, «oxDesktop → Плагины»): движок вкл./выкл. (`plugins_enabled`),
+  безопасный режим (`plugins_safe_mode`; включается сам, если прошлый запуск упал во время загрузки
+  плагинов, — `plugins_no_auto_safe`), неизвестные источники (`plugins_unknown_sources`), установка
+  из файла (системный выбор файла) и из чата (нажатие на `.plugin`/`.elyx`), журнал плагинов.
+  Страница плагина: вкл./выкл., ошибка с копированием, его настройки, экспорт файла (поделиться),
+  удаление.
+- Доверие и review перед установкой (`OxPluginInstall`, как `extera_plugin_trust.cpp`):
+  метаданные, SHA-256, «проверен» — хэш в `trusted_hashes.json` oxDesktop (`OxBadges`) или файл из
+  доверенного канала, статический разбор возможностей кода (сеть, файлы, процессы, динамический
+  код, обфускация, отправка, перехват запросов, Java). Установка = доверие файлу (`_trusted.json`);
+  подменённый после установки файл блокируется (`UNKNOWN_SOURCE`), обфусцированный непроверенный —
+  тоже (`OBFUSCATED`).
+- Пример: `Tools/plugins/ox_suffix_example.plugin` (пишет в журнал при загрузке, добавляет суффикс к
+  исходящим сообщениям, настройки суффикса).
+
+Дальше:
+- Перехват Java-методов (`hook_method`, `hook_all_methods`, `MethodHook`/`MethodReplacement`,
+  Xposed-стиль) — отдельный шаг: LSPlant (или Pine) как нативная зависимость, мост из Python;
+  сейчас эти вызовы пишут в журнал и показываются на странице плагина как «пока недоступно».
+- Пункты меню плагинов (`add_menu_item`), `on_update_hook`/`on_updates_hook`, `markdown_utils`,
+  `file_utils`, pip-зависимости (`__requirements__`) и колёса из `.elyx`, иконки `.icons`.
+- Проверка доверенных каналов поиском файла по хэшу (как `extera_plugin_trust.cpp`), сейчас — только
+  по каналу, из которого открыт файл.
+- Release (R8): классы приложения, к которым плагины ходят рефлексией, обфусцируются — нужны
+  keep-правила (CI собирает debug без минификации).
+
 ## Этап 5 — MD3-оформление
 - Material 3 палитры (dynamic color на Android 12+, оранжевая oxDesktop-палитра по умолчанию),
   скругления, типографика; через систему тем Telegram (`Theme.java`, `.attheme`), а не форк UI.
@@ -151,9 +196,9 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 ### Плагины
 | Десктоп | Android | Примечание |
 |---|---|---|
-| Движок Python-плагинов (`plugins_*`) | ⬜ | этап 4, Chaquopy как в exteraGram; изоляция плагинов ОС (AppContainer/bwrap) ➖ на Android, вместо неё — отдельный процесс (`android:process`) как вариант |
-| Установка/доверие/review/безопасный режим/экспорт | ⬜ | порт `extera_plugin_*` |
-| Пакеты `.elyx`, иконки `.icons` | ⬜ | |
+| Движок Python-плагинов (`plugins_*`) | 🟡 | PR #1 (этап 4): Chaquopy 17.2 / Python 3.12, arm64-v8a, minSdk 24; `.plugin` с метаданными, `BasePlugin`, `on_plugin_load`/`on_plugin_unload`, `on_send_message_hook`, `add_hook` + `pre_request_hook`/`post_request_hook`, `on_app_event`, `client_utils`, `hook_utils` (рефлексия), настройки плагина (`ui.settings`), `BulletinHelper`; перехват Java-методов (Xposed/LSPlant), пункты меню, `on_update_hook` — дальше; изоляция ОС (AppContainer/bwrap) ➖ на Android, вариант — отдельный процесс (`android:process`) |
+| Установка/доверие/review/безопасный режим/экспорт | ✅ | PR #1: установка из файла и из чата (нажатие на `.plugin`/`.elyx`), экран review (метаданные, SHA-256, проверка по `trusted_hashes.json` и доверенному каналу, возможности кода), доверие файлу, блокировка подменённых и обфусцированных, безопасный режим (и автоматический после падения при загрузке, `plugins_no_auto_safe`), неизвестные источники, экспорт файла, удаление, журнал |
+| Пакеты `.elyx`, иконки `.icons` | 🟡 | PR #1: `.elyx` — refmap/metainfo (JSON и плоский YAML), распаковка и импорт модулей пакета; колёса (`wheels`), строки и ассеты пакета, `.icons` — дальше |
 
 ### Прочее
 | Десктоп | Android | Примечание |

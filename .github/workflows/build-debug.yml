@@ -62,8 +62,9 @@ jobs:
         id: native
         run: |
           JNI_TREE=$(git rev-parse HEAD:TMessagesProj/jni)
-          GRADLE_HASH=$(sha256sum TMessagesProj/build.gradle | cut -c1-16)
-          echo "key=ox-native-v1-${OX_ABIS//,/-}-${NDK_VERSION}-${JNI_TREE}-${GRADLE_HASH}" >> "$GITHUB_OUTPUT"
+          # Only the native-related lines of build.gradle (CMake, NDK, ABIs) invalidate the cache.
+          GRADLE_HASH=$(grep -E "cmake|ndk|ANDROID_|targets|abiFilters|jniLibs|externalNativeBuild|OX_NATIVE" TMessagesProj/build.gradle | sha256sum | cut -c1-16)
+          echo "key=ox-native-v2-${OX_ABIS//,/-}-${NDK_VERSION}-${JNI_TREE}-${GRADLE_HASH}" >> "$GITHUB_OUTPUT"
 
       - name: Restore native libraries
         id: native-cache
@@ -90,6 +91,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      # Chaquopy compiles the plugin host (.py -> .pyc) with the same Python version as the app's.
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5

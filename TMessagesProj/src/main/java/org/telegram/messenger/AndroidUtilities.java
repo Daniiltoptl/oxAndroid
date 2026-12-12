@@ -4442,6 +4442,9 @@ public class AndroidUtilities {
         if (f == null || !f.exists()) {
             f = FileLoader.getInstance(message.currentAccount).getPathToMessage(message.messageOwner);
         }
+        if (org.oxdesktop.plugins.OxPluginInstall.openFromChat(f, message.getFileName(), message.getDialogId(), activity)) {
+            return true; // oxDesktop plugins: .plugin/.elyx -> install review
+        }
         String mimeType = message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT ? message.getMimeType() : null;
         return openForView(f, message.getFileName(), mimeType, activity, resourcesProvider, restrict);
     }
