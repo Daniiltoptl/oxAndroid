@@ -97,6 +97,11 @@ public final class OxProfile {
         return mask(formatted);
     }
 
+    /** streamer_username: 0 spoiler (mask on Android), 1 hidden, 2 shown. */
+    public static boolean hideOwnUsername() {
+        return OxStreamer.active() && OxConfig.getInt("streamer_username") != 2;
+    }
+
     private static String mask(String formatted) {
         final int space = formatted.indexOf(' ');
         final int keep = space > 0 ? space : Math.min(2, formatted.length());

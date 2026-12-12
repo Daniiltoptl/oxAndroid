@@ -100,6 +100,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_MENU_CLEAN_LINK = 97;
     private static final int ID_PITCH = 98;
     private static final int ID_STREAMER_PHONE = 99;
+    private static final int ID_STREAMER_USERNAME = 112;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -181,6 +182,8 @@ public class OxSettingsActivity extends UniversalFragment {
             final int phoneMode = OxConfig.getInt("streamer_phone");
             items.add(UItem.asButton(ID_STREAMER_PHONE, getString(R.string.OxStreamerPhone),
                 getString(phoneMode == 0 ? R.string.OxStreamerUnknownNumber : phoneMode == 1 ? R.string.OxStreamerMasked : R.string.OxStreamerShown)));
+            items.add(UItem.asButton(ID_STREAMER_USERNAME, getString(R.string.OxStreamerUsername),
+                getString(OxConfig.getInt("streamer_username") == 2 ? R.string.OxStreamerShown : R.string.OxStreamerMasked)));
             final int[] kindTitles = {R.string.OxStreamerPrivate, R.string.OxStreamerBots, R.string.OxStreamerGroups, R.string.OxStreamerChannels};
             final int[] partTitles = {R.string.OxStreamerAvatar, R.string.OxStreamerName, R.string.OxStreamerText};
             for (int k = 0; k < org.oxdesktop.OxStreamer.KINDS.length; k++) {
@@ -600,6 +603,10 @@ public class OxSettingsActivity extends UniversalFragment {
                     break;
                 }
                 OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
+                listView.adapter.update(true);
+                break;
+            case ID_STREAMER_USERNAME:
+                OxConfig.setInt("streamer_username", OxConfig.getInt("streamer_username") == 2 ? 0 : 2);
                 listView.adapter.update(true);
                 break;
             case ID_STREAMER_PHONE:

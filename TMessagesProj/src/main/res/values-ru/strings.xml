@@ -456,4 +456,5 @@
     <string name="OxStreamerUnknownNumber">Неизвестный номер</string>
     <string name="OxStreamerMasked">Маска</string>
     <string name="OxStreamerShown">Показывать</string>
+    <string name="OxStreamerUsername">Ваш username</string>
 </resources>

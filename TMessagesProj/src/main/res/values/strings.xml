@@ -12368,4 +12368,5 @@
     <string name="OxStreamerUnknownNumber">Unknown Number</string>
     <string name="OxStreamerMasked">Masked</string>
     <string name="OxStreamerShown">Shown</string>
+    <string name="OxStreamerUsername">Your Username</string>
 </resources>

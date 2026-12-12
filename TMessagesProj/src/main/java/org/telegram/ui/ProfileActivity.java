@@ -14452,6 +14452,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             } else {
                                 text = "—";
                             }
+                            if (username != null && UserObject.isUserSelf(user) && org.oxdesktop.OxProfile.hideOwnUsername()) {
+                                text = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer_username
+                            }
                             containsQr = !myProfile;
                         } else if (currentChat != null) {
                             TLRPC.Chat chat = getMessagesController().getChat(chatId);
@@ -14521,6 +14524,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             } else {
                                 text = LocaleController.getString(R.string.UsernameEmpty);
                             }
+                        }
+                        if (username != null && !TextUtils.isEmpty(username) && org.oxdesktop.OxProfile.hideOwnUsername()) {
+                            text = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer_username
                         }
                         detailCell.setTextAndValue(text, value, true);
                         detailCell.setContentDescriptionValueFirst(true);
