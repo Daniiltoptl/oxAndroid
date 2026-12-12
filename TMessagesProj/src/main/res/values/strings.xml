@@ -12464,4 +12464,5 @@
     <string name="OxIpTimeZone">Time zone</string>
     <string name="OxIpFailed">Could not get GeoIP info.</string>
     <string name="OxDeletedMarkColor">Deleted Mark Color (#RRGGBB, empty = time color)</string>
+    <string name="OxBadge">Badge</string>
 </resources>

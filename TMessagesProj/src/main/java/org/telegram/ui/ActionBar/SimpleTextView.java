@@ -1332,8 +1332,40 @@ public class SimpleTextView extends View implements Drawable.Callback {
         rightDrawableOnClickListener = onClickListener;
     }
 
+    private OnClickListener oxLeftDrawableOnClickListener;
+    private boolean oxLeftMaybeClick;
+
+    /** oxDesktop: tap on the left drawable (badge window). */
+    public void setLeftDrawableOnClick(OnClickListener onClickListener) {
+        oxLeftDrawableOnClickListener = onClickListener;
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (oxLeftDrawableOnClickListener != null && leftDrawable != null) {
+            final android.graphics.Rect b = leftDrawable.getBounds();
+            final float x = event.getX();
+            if (event.getAction() == MotionEvent.ACTION_DOWN && x >= b.left - dp(8) && x <= b.right + dp(8)) {
+                oxLeftMaybeClick = true;
+                touchDownX = x;
+                touchDownY = event.getY();
+                getParent().requestDisallowInterceptTouchEvent(true);
+                return true;
+            } else if (event.getAction() == MotionEvent.ACTION_MOVE && oxLeftMaybeClick) {
+                if (Math.abs(x - touchDownX) >= AndroidUtilities.touchSlop || Math.abs(event.getY() - touchDownY) >= AndroidUtilities.touchSlop) {
+                    oxLeftMaybeClick = false;
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+                return true;
+            } else if ((event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) && oxLeftMaybeClick) {
+                if (event.getAction() == MotionEvent.ACTION_UP) {
+                    oxLeftDrawableOnClickListener.onClick(this);
+                }
+                oxLeftMaybeClick = false;
+                getParent().requestDisallowInterceptTouchEvent(false);
+                return true;
+            }
+        }
         if (rightDrawableOnClickListener != null && rightDrawable != null) {
             AndroidUtilities.rectTmp.set(rightDrawableX - dp(16), rightDrawableY - dp(16), rightDrawableX + dp(16), rightDrawableY + dp(16));
             if (event.getAction() == MotionEvent.ACTION_DOWN && AndroidUtilities.rectTmp.contains((int) event.getX(), (int) event.getY())) {

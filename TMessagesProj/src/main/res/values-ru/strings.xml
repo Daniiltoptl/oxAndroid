@@ -554,4 +554,5 @@
     <string name="OxIpTimeZone">Часовой пояс</string>
     <string name="OxIpFailed">Не удалось получить GeoIP информацию.</string>
     <string name="OxDeletedMarkColor">Цвет метки удалённых (#RRGGBB, пусто — цвет времени)</string>
+    <string name="OxBadge">Бейдж</string>
 </resources>

@@ -12519,6 +12519,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable(null);
                     nameTextViewRightDrawableContentDescription = null;
                 }
+                nameTextView.setLeftDrawableOnClick(null);
                 final long oxBadge = org.oxdesktop.OxBadges.getBadgeDocumentId(user.id, true);
                 if (leftIcon == null && currentEncryptedChat == null && user.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
@@ -12527,6 +12528,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     // oxDesktop badge, drawn in the same slot as a bot verification icon
                     nameTextView.setLeftDrawableOutside(true);
                     leftIcon = getBotVerificationDrawable(oxBadge, false);
+                    final String oxBadgeText = org.oxdesktop.OxBadges.getBadgeText(user.id).replace("**", "");
+                    nameTextView.setLeftDrawableOnClick(oxBadgeText.isEmpty() ? null : v -> showDialog(new AlertDialog.Builder(getParentActivity(), resourcesProvider)
+                        .setTitle(LocaleController.getString(R.string.OxBadge))
+                        .setMessage(oxBadgeText)
+                        .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                        .create()));
                 } else {
                     nameTextView.setLeftDrawableOutside(false);
                 }
