@@ -1452,4 +1452,9 @@
     <string name="OxPitchPreserved">Cambio de velocidad de alta calidad</string>
     <string name="OxStreamerShown">Visible</string>
     <string name="OxStreamerUnknownNumber">Número desconocido</string>
+    <string name="OxFeed">Feed de canales</string>
+    <string name="OxLyrics">Letras</string>
+    <string name="OxStreamerAlwaysHide">Siempre ocultar</string>
+    <string name="OxStreamerAlwaysShow">Siempre mostrar</string>
+    <string name="OxStreamerByType">Por tipo de chat</string>
 </resources>
