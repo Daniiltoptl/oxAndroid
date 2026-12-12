@@ -487,4 +487,6 @@
     <string name="OxFeedArchived">Включать каналы из архива</string>
     <string name="OxFeedAbout">Последние посты ваших каналов одним списком, новые сверху. Нажмите на пост, чтобы открыть его в канале.</string>
     <string name="OxFeedEmpty">В ваших каналах пока нет постов.</string>
+    <string name="OxLyrics">Текст песни</string>
+    <string name="OxLyricsNotFound">Текст этой песни не найден на lrclib.net.</string>
 </resources>

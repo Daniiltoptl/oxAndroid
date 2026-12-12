@@ -12399,4 +12399,6 @@
     <string name="OxFeedArchived">Include Archived Channels</string>
     <string name="OxFeedAbout">Latest posts of your channels in one list, newest first. Tap a post to open it in its channel.</string>
     <string name="OxFeedEmpty">No posts from your channels yet.</string>
+    <string name="OxLyrics">Lyrics</string>
+    <string name="OxLyricsNotFound">Lyrics for this track were not found on lrclib.net.</string>
 </resources>

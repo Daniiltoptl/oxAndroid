@@ -2854,6 +2854,10 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             o.dismiss();
             onSubItemClick(2);
         });
+        o.addIf(messageObject.isMusic(), R.drawable.msg_text_outlined, getString(R.string.OxLyrics), () -> { // oxDesktop extera_lyrics
+            o.dismiss();
+            org.oxdesktop.OxLyrics.show(getContext(), messageObject.getMusicAuthor(), messageObject.getMusicTitle(), (int) messageObject.getDuration(), resourcesProvider);
+        });
         o.addIf(messageObject.getId() > 0, R.drawable.msg_message, getString(R.string.ShowInChat), () -> {
             o.dismiss();
             onSubItemClick(4);
