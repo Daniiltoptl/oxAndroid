@@ -80,6 +80,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_NAME_ACCENT = 76;
     private static final int ID_UNLIMITED_STICKERS = 77;
     private static final int ID_DELETED_MARK = 78;
+    private static final int ID_CHECK_UPDATES = 79;
+    private static final int ID_AUTO_UPDATE = 80;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -203,6 +205,11 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_BADGES, getString(R.string.OxBadgesShow)).setChecked(badges));
         items.add(UItem.asCheck(ID_EXTERA_BADGES, getString(R.string.OxBadgesExtera)).setChecked(OxConfig.exteraBadgesEnabled()).setEnabled(badges));
         items.add(UItem.asShadow(getString(R.string.OxBadgesInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxUpdates)));
+        items.add(UItem.asButton(ID_CHECK_UPDATES, getString(R.string.OxCheckUpdates), BuildVars.BUILD_VERSION_STRING));
+        items.add(UItem.asCheck(ID_AUTO_UPDATE, getString(R.string.OxAutoUpdate)).setChecked(org.oxdesktop.OxUpdate.autoEnabled()));
+        items.add(UItem.asShadow(getString(R.string.OxUpdatesInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxBackupHeader)));
         items.add(UItem.asButton(ID_EXPORT, getString(R.string.OxExport)));
@@ -343,6 +350,13 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_CHECK_UPDATES:
+                org.oxdesktop.OxUpdate.check(getParentActivity(), true);
+                break;
+            case ID_AUTO_UPDATE:
+                OxConfig.setInt(org.oxdesktop.OxUpdate.KEY_AUTO, org.oxdesktop.OxUpdate.autoEnabled() ? 2 : 0);
+                listView.adapter.update(true);
+                break;
             case ID_DELETED_MARK:
                 showDeletedMarkDialog();
                 break;

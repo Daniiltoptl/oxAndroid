@@ -7235,6 +7235,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     protected void onResume() {
         super.onResume();
         org.oxdesktop.OxCrash.showIfNeeded(this); // oxDesktop: report of the previous crash
+        org.oxdesktop.OxUpdate.checkAutomatically(this); // oxDesktop: GitHub releases, once a day
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         PipCoordinator.getInstance().onActivityResume(this);

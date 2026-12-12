@@ -393,4 +393,13 @@
     <string name="OxUnlimitedStickers">Неограниченные недавние стикеры</string>
     <string name="OxDeletedMark">Текст пометки удалённого</string>
     <string name="OxDeletedMarkDefault">Удалено</string>
+    <string name="OxUpdates">Обновления</string>
+    <string name="OxCheckUpdates">Проверить обновления</string>
+    <string name="OxUpdatesLatest">Установлена последняя версия.</string>
+    <string name="OxUpdatesFailed">Не удалось проверить обновления.</string>
+    <string name="OxUpdate">Обновить oxDesktop</string>
+    <string name="OxUpdateAvailable">Доступна версия %1$s.</string>
+    <string name="OxUpdateOpen">Открыть релиз</string>
+    <string name="OxAutoUpdate">Проверять автоматически</string>
+    <string name="OxUpdatesInfo">Релизы github.com/Daniiltoptl/oxAndroid. APK открывается на GitHub и устанавливается системой.</string>
 </resources>

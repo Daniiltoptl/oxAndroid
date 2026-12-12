@@ -520,7 +520,7 @@ public final class OxBadges {
     }
 
     /** GET with optional ETag; returns null on error or 304. */
-    private static String fetch(String url, String[] etag, int[] codeOut) {
+    static String fetch(String url, String[] etag, int[] codeOut) {
         HttpURLConnection connection = null;
         try {
             connection = (HttpURLConnection) new URL(url).openConnection();
