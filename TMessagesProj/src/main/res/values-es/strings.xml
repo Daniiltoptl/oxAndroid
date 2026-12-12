@@ -1391,4 +1391,26 @@
     <string name="OxQuoteReplyInfo">Una respuesta cita el texto del mensaje original.</string>
     <string name="OxRemoveTail">Eliminar la cola del mensaje</string>
     <string name="OxSendHd">Enviar siempre en HD</string>
+    <string name="OxChangelog">Registro de cambios</string>
+    <string name="OxChannel">Canal</string>
+    <string name="OxCheckUpdates">Buscar actualizaciones</string>
+    <string name="OxDeletedMark">Texto de la marca de mensaje eliminado</string>
+    <string name="OxDeletedMarkDefault">Eliminado</string>
+    <string name="OxDeveloper">Desarrollador</string>
+    <string name="OxOcrCopied">Texto copiado</string>
+    <string name="OxOcrCopy">Copiar</string>
+    <string name="OxOcrEmpty">No se encontró texto en la imagen</string>
+    <string name="OxOcrEnabled">Activar reconocimiento de texto (OCR)</string>
+    <string name="OxOcrExtract">Extraer texto</string>
+    <string name="OxOcrNoImage">Falta la imagen</string>
+    <string name="OxOcrShowButton">Mostrar Extraer textos en los menús de imágenes</string>
+    <string name="OxOcrTitle">Reconocimiento de texto</string>
+    <string name="OxPauseMinimize">Pausar al minimizar</string>
+    <string name="OxPauseRound">Videomensajes</string>
+    <string name="OxPauseVoice">Mensajes de voz</string>
+    <string name="OxUnlimitedStickers">Stickers recientes ilimitados</string>
+    <string name="OxUpdate">Actualizar oxDesktop</string>
+    <string name="OxUpdates">Actualizaciones</string>
+    <string name="OxUpdatesFailed">Error al comprobar actualizaciones.</string>
+    <string name="OxUpdatesLatest">La última versión está instalada.</string>
 </resources>
