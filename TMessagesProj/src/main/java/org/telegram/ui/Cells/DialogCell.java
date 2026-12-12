@@ -3791,7 +3791,10 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 avatarRadius = 1;
             } else if (drawCommunityAvatar) {
                 avatarRadius = dp(12);
-            } else if (chat != null && chat.forum && currentDialogFolderId == 0 && !useFromUserAsAvatar || !isSavedDialog && user != null && user.self && MessagesController.getInstance(currentAccount).savedViewAsChats) {
+            } else if (chat != null && chat.forum && currentDialogFolderId == 0 && !useFromUserAsAvatar) {
+                // oxDesktop single_corner_radius: forums get the same avatar shape as chats
+                avatarRadius = org.oxdesktop.OxConfig.getBool("single_corner_radius") ? org.oxdesktop.OxConfig.avatarRadius(56) : dp(16);
+            } else if (!isSavedDialog && user != null && user.self && MessagesController.getInstance(currentAccount).savedViewAsChats) {
                 avatarRadius = dp(16);
             } else {
                 avatarRadius = org.oxdesktop.OxConfig.avatarRadius(56);

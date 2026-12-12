@@ -522,4 +522,5 @@
     <string name="OxFeedUnread_few">%1$d непрочитанных поста</string>
     <string name="OxFeedUnread_many">%1$d непрочитанных постов</string>
     <string name="OxFeedUnread_other">%1$d непрочитанных поста</string>
+    <string name="OxSingleCorner">Единое скругление</string>
 </resources>

@@ -128,6 +128,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STREAMER_FULL = 137;
     private static final int ID_STREAMER_PROFILE = 138;
     private static final int ID_FEED_COUNTER = 139;
+    private static final int ID_SINGLE_CORNER = 140;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -200,6 +201,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
 
         items.add(UItem.asButton(ID_AVATAR_CORNERS, getString(R.string.OxAvatarCorners), String.valueOf(OxConfig.getInt("avatar_corners"))));
+        items.add(UItem.asCheck(ID_SINGLE_CORNER, getString(R.string.OxSingleCorner)).setChecked(OxConfig.getBool("single_corner_radius")));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.OxStreamer)));
@@ -427,6 +429,11 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_FEED_RESET_HIDDEN:
                 OxConfig.setString("feed_hidden", "");
+                listView.adapter.update(true);
+                break;
+            case ID_SINGLE_CORNER:
+                OxConfig.toggle("single_corner_radius");
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
                 listView.adapter.update(true);
                 break;
             case ID_FEED_COUNTER:
