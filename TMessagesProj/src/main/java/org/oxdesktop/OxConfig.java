@@ -96,6 +96,7 @@ public final class OxConfig {
         DEFAULTS.put("deleted_mark_color", "#e53935");
         DEFAULTS.put("deleted_opacity", 30);
         DEFAULTS.put("avatar_corners", 28);
+        DEFAULTS.put("welcome_shown", false);
         DEFAULTS.put("streamer_mode", false);
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_private_avatar", true);

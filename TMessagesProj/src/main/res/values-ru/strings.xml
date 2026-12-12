@@ -435,4 +435,8 @@
     <string name="OxShot">Снимок</string>
     <string name="OxShotSaved">Снимок сохранён в галерею</string>
     <string name="OxShotNothing">Прокрутите так, чтобы выделенные сообщения были на экране</string>
+    <string name="OxWelcomeSupported">Клиент поддерживается и обновляется.</string>
+    <string name="OxWelcomeFeatures">В клиенте много собственных функций, работа над новыми продолжается.</string>
+    <string name="OxWelcomeHelp">Проекту нужны разработчики.</string>
+    <string name="OxWelcomeContinue">Продолжить</string>
 </resources>

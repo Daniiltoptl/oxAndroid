@@ -12347,4 +12347,8 @@
     <string name="OxShot">Snapshot</string>
     <string name="OxShotSaved">Snapshot saved to the gallery</string>
     <string name="OxShotNothing">Scroll so the selected messages are on screen</string>
+    <string name="OxWelcomeSupported">The client is maintained and kept up to date.</string>
+    <string name="OxWelcomeFeatures">The client includes a wide range of custom features. More improvements are in progress.</string>
+    <string name="OxWelcomeHelp">The project is looking for developers.</string>
+    <string name="OxWelcomeContinue">Continue</string>
 </resources>
