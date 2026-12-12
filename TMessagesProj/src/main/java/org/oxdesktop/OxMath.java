@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 /**
  * Inline math in the message field (desktop inline_math): typing "expression=" and a space puts the
  * result after "=". Supports + - * / ^ %, parentheses, × ÷, hex(N), dec(N, radix) and "N% of M".
- * Time zones, currencies and units of the desktop are not ported.
+ * Also the desktop's unit conversions; its time zones and currencies are not ported.
  */
 public final class OxMath {
 
@@ -84,6 +84,10 @@ public final class OxMath {
                 return null;
             }
         }
+        final String unit = units(query);
+        if (unit != null) {
+            return unit;
+        }
         m = PCT_OF.matcher(query);
         if (m.matches()) {
             try {
@@ -115,6 +119,65 @@ public final class OxMath {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    private static final Pattern CONV = Pattern.compile("^([0-9.,]+)\\s*([a-z\u0430-\u044f\u00b0/]+)\\s*(?:to|\u0432)\\s*([a-z\u0430-\u044f\u00b0/]+)$");
+    private static final Pattern SINGLE = Pattern.compile("^([0-9.,]+)\\s*(miles|mile|\u043c\u0438\u043b\u044c|\u043c\u0438\u043b\u0438|\u043c\u0438\u043b\u044f|\u00b0?f|\u00b0?c|min|mins|\u043c\u0438\u043d|\u043c\u0438\u043d\u0443\u0442)$");
+    private static final Pattern TIME_SUM = Pattern.compile("^(\\d+)\\s*(?:h|hr|\u0447|\u0447\u0430\u0441[a-z\u0430-\u044f]*)\\s*\\+\\s*(\\d+)\\s*(?:min|mins|\u043c\u0438\u043d|\u043c\u0438\u043d\u0443\u0442[a-z\u0430-\u044f]*)$");
+
+    private static String fixed(double value, int digits) {
+        return String.format(Locale.ROOT, "%." + digits + "f", value);
+    }
+
+    /** Unit conversions of the desktop: km/mi, kg/lb, km/h to mph, C/F, minutes, "Nh + Mmin". */
+    private static String units(String text) {
+        final String lower = text.toLowerCase(Locale.ROOT).trim();
+        try {
+            Matcher m = CONV.matcher(lower);
+            if (m.matches()) {
+                final double val = Double.parseDouble(m.group(1).replace(',', '.'));
+                final String from = m.group(2);
+                final String to = m.group(3);
+                if ((from.equals("km") || from.equals("\u043a\u043c")) && (to.equals("mi") || to.equals("miles") || to.equals("\u043c\u0438\u043b\u044f\u0445"))) {
+                    return fixed(val * 0.621371, 2) + " mi";
+                } else if ((from.equals("mi") || from.equals("miles") || from.equals("\u043c\u0438\u043b\u044c")) && (to.equals("km") || to.equals("\u043a\u043c"))) {
+                    return fixed(val * 1.60934, 2) + " km";
+                } else if ((from.equals("kg") || from.equals("\u043a\u0433")) && (to.equals("lb") || to.equals("lbs") || to.startsWith("\u0444\u0443\u043d\u0442"))) {
+                    return fixed(val * 2.20462, 2) + " lb";
+                } else if ((from.equals("lb") || from.equals("lbs")) && (to.equals("kg") || to.equals("\u043a\u0433"))) {
+                    return fixed(val * 0.453592, 2) + " kg";
+                } else if ((from.equals("km/h") || from.equals("\u043a\u043c/\u0447") || from.equals("kmh")) && (to.equals("mph") || to.startsWith("\u043c\u0438\u043b"))) {
+                    return fixed(val * 0.621371, 2) + " mph";
+                } else if (from.equals("c") && to.equals("f")) {
+                    return fixed(val * 9.0 / 5.0 + 32.0, 1) + " \u00b0F";
+                } else if (from.equals("f") && to.equals("c")) {
+                    return fixed((val - 32.0) * 5.0 / 9.0, 1) + " \u00b0C";
+                }
+            }
+            m = SINGLE.matcher(lower);
+            if (m.matches()) {
+                final double val = Double.parseDouble(m.group(1).replace(',', '.'));
+                final String unit = m.group(2);
+                if (unit.startsWith("mil") || unit.startsWith("\u043c\u0438\u043b")) {
+                    return fixed(val * 1.60934, 2) + " km";
+                } else if (unit.endsWith("f")) {
+                    return fixed((val - 32.0) * 5.0 / 9.0, 1) + " \u00b0C";
+                } else if (unit.endsWith("c")) {
+                    return fixed(val * 9.0 / 5.0 + 32.0, 1) + " \u00b0F";
+                } else if (unit.startsWith("min") || unit.startsWith("\u043c\u0438\u043d")) {
+                    final int total = (int) val;
+                    final int h = total / 60;
+                    return h > 0 ? h + "h " + (total % 60) + "m" : total + " min";
+                }
+            }
+            m = TIME_SUM.matcher(lower);
+            if (m.matches()) {
+                final int total = Integer.parseInt(m.group(1)) * 60 + Integer.parseInt(m.group(2));
+                return total + " min (" + fixed(total / 60.0, 2) + " h)";
+            }
+        } catch (NumberFormatException ignore) {
+        }
+        return null;
     }
 
     private static String format(double value) {
