@@ -12331,4 +12331,5 @@
     <string name="OxOcrNoImage">Image is missing.</string>
     <string name="OxOcrCopy">Copy</string>
     <string name="OxOcrCopied">Text copied</string>
+    <string name="OxDeletedOpacity">Dim deleted messages</string>
 </resources>

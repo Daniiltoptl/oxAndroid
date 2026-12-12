@@ -17630,7 +17630,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
 
-        if (alphaInternal != 1.0f) {
+        // oxDesktop deleted_opacity: kept deleted messages are dimmed
+        final float oxLayerAlpha = alphaInternal * (org.oxdesktop.OxAntiDelete.isDeleted(currentMessageObject)
+            ? 1f - Math.max(0, Math.min(80, org.oxdesktop.OxConfig.getInt("deleted_opacity"))) / 100f : 1f);
+        if (oxLayerAlpha != 1.0f) {
             int top = 0;
             int left = 0;
             int bottom = getMeasuredHeight();
@@ -17657,7 +17660,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 bottom = (int) (parentHeight - getY());
             }
             rect.set(left, top, right, bottom);
-            canvas.saveLayerAlpha(rect, (int) (255 * alphaInternal), Canvas.ALL_SAVE_FLAG);
+            canvas.saveLayerAlpha(rect, (int) (255 * oxLayerAlpha), Canvas.ALL_SAVE_FLAG);
         }
         boolean clipContent = false;
         if (transitionParams.animateBackgroundBoundsInner && currentBackgroundDrawable != null && (!isRoundVideo || isCompactLayout()) && (currentMessageObject == null || !currentMessageObject.sendPreview)) {

@@ -90,6 +90,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_PAUSE_ROUND = 86;
     private static final int ID_OCR_ENABLED = 87;
     private static final int ID_OCR_BUTTON = 88;
+    private static final int ID_DELETED_OPACITY = 89;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -217,6 +218,7 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_ANTI_DELETE, getString(R.string.OxAntiDelete)).setChecked(OxAntiDelete.enabled()));
         items.add(UItem.asButton(ID_DELETED_MARK, getString(R.string.OxDeletedMark), deletedMarkLabel()));
+        items.add(UItem.asButton(ID_DELETED_OPACITY, getString(R.string.OxDeletedOpacity), OxConfig.getInt("deleted_opacity") + "%"));
         items.add(UItem.asShadow(getString(R.string.OxAntiDeleteInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxBadgesHeader)));
@@ -377,6 +379,11 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AUTO_UPDATE:
                 OxConfig.setInt(org.oxdesktop.OxUpdate.KEY_AUTO, org.oxdesktop.OxUpdate.autoEnabled() ? 2 : 0);
+                listView.adapter.update(true);
+                break;
+            case ID_DELETED_OPACITY:
+                OxConfig.setInt("deleted_opacity", (OxConfig.getInt("deleted_opacity") + 10) % 90);
+                getNotificationCenter().postNotificationName(NotificationCenter.oxMessagesDeleted);
                 listView.adapter.update(true);
                 break;
             case ID_DELETED_MARK:

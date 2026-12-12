@@ -419,4 +419,5 @@
     <string name="OxOcrNoImage">Изображение отсутствует.</string>
     <string name="OxOcrCopy">Копировать</string>
     <string name="OxOcrCopied">Текст скопирован</string>
+    <string name="OxDeletedOpacity">Затемнение удалённых сообщений</string>
 </resources>
