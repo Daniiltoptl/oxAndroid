@@ -12470,4 +12470,6 @@
     <string name="OxWizardSettings">Basic Settings</string>
     <string name="OxWizardSettingsAbout">All options are in the oxDesktop settings.</string>
     <string name="OxWizardFinish">Finish</string>
+    <string name="OxAiImageAttached">Image attached</string>
+    <string name="OxAiImageFailed">Could not read the image</string>
 </resources>

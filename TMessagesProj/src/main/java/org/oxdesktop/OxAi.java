@@ -48,6 +48,8 @@ public final class OxAi {
         public final boolean user;
         public final String text;
         public final boolean error;
+        /** Attached image as base64 JPEG (user messages only), or null. */
+        public String image;
 
         Message(boolean user, String text, boolean error) {
             this.user = user;
@@ -148,11 +150,20 @@ public final class OxAi {
         }
     }
 
+    /** Image picked for the next message (base64 JPEG), or null. */
+    public static String pendingImage;
+
     public static void send(String text, Callback callback) {
-        if (waiting || text == null || text.trim().isEmpty()) {
+        if (text == null) {
+            text = "";
+        }
+        if (waiting || text.trim().isEmpty() && pendingImage == null) {
             return;
         }
-        history.add(new Message(true, text.trim(), false));
+        final Message outgoing = new Message(true, text.trim(), false);
+        outgoing.image = pendingImage;
+        pendingImage = null;
+        history.add(outgoing);
         waiting = true;
         partial = "";
         final boolean streaming = OxConfig.getBool("ai_chat_streaming");
@@ -178,9 +189,16 @@ public final class OxAi {
                         + (streaming ? ":streamGenerateContent?alt=sse" : ":generateContent");
                     final JSONArray contents = new JSONArray();
                     for (Message m : ctx) {
+                        final JSONArray parts = new JSONArray();
+                        if (!m.text.isEmpty()) {
+                            parts.put(new JSONObject().put("text", m.text));
+                        }
+                        if (m.image != null) {
+                            parts.put(new JSONObject().put("inline_data", new JSONObject().put("mime_type", "image/jpeg").put("data", m.image)));
+                        }
                         contents.put(new JSONObject()
                             .put("role", m.user ? "user" : "model")
-                            .put("parts", new JSONArray().put(new JSONObject().put("text", m.text))));
+                            .put("parts", parts));
                     }
                     body.put("contents", contents);
                     body.put("systemInstruction", new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", prompt))));
@@ -192,7 +210,16 @@ public final class OxAi {
                     final JSONArray messages = new JSONArray();
                     messages.put(new JSONObject().put("role", "system").put("content", prompt));
                     for (Message m : ctx) {
-                        messages.put(new JSONObject().put("role", m.user ? "user" : "assistant").put("content", m.text));
+                        if (m.image != null) {
+                            final JSONArray content = new JSONArray();
+                            if (!m.text.isEmpty()) {
+                                content.put(new JSONObject().put("type", "text").put("text", m.text));
+                            }
+                            content.put(new JSONObject().put("type", "image_url").put("image_url", new JSONObject().put("url", "data:image/jpeg;base64," + m.image)));
+                            messages.put(new JSONObject().put("role", "user").put("content", content));
+                        } else {
+                            messages.put(new JSONObject().put("role", m.user ? "user" : "assistant").put("content", m.text));
+                        }
                     }
                     body.put("model", model);
                     body.put("messages", messages);

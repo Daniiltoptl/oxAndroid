@@ -35,6 +35,7 @@ import org.telegram.ui.Components.LayoutHelper;
 public class OxAiChatActivity extends BaseFragment {
 
     private static final int MENU_CLEAR = 1;
+    private static final int MENU_ATTACH = 2;
 
     private ScrollView scrollView;
     private LinearLayout messagesLayout;
@@ -47,12 +48,15 @@ public class OxAiChatActivity extends BaseFragment {
         actionBar.setAllowOverlayTitle(true);
         actionBar.setTitle(getString(R.string.OxAiChat));
         actionBar.setSubtitle(OxAi.PROVIDERS[OxAi.provider()] + " · " + OxAi.modelName());
+        actionBar.createMenu().addItem(MENU_ATTACH, R.drawable.msg_photos);
         actionBar.createMenu().addItem(MENU_CLEAR, R.drawable.msg_delete);
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
                 if (id == -1) {
                     finishFragment();
+                } else if (id == MENU_ATTACH) {
+                    pickImage();
                 } else if (id == MENU_CLEAR) {
                     OxAi.clear();
                     rebuild();
@@ -109,10 +113,11 @@ public class OxAiChatActivity extends BaseFragment {
             return;
         }
         final String text = input.getText() == null ? "" : input.getText().toString().trim();
-        if (text.isEmpty()) {
+        if (text.isEmpty() && OxAi.pendingImage == null) {
             return;
         }
         input.setText("");
+        input.setHint(getString(R.string.OxAiPlaceholder));
         OxAi.send(text, new OxAi.Callback() {
             @Override
             public void onDone() {
@@ -131,6 +136,53 @@ public class OxAiChatActivity extends BaseFragment {
         rebuild();
     }
 
+    private static final int REQUEST_IMAGE = 7741;
+
+    private void pickImage() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        try {
+            final android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
+            intent.setType("image/*");
+            getParentActivity().startActivityForResult(intent, REQUEST_IMAGE);
+        } catch (Exception e) {
+            BulletinFactory.of(this).createErrorBulletin(e.getMessage() == null ? "" : e.getMessage()).show();
+        }
+    }
+
+    @Override
+    public void onActivityResultFragment(int requestCode, int resultCode, android.content.Intent data) {
+        if (requestCode != REQUEST_IMAGE || resultCode != android.app.Activity.RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        final android.net.Uri uri = data.getData();
+        org.telegram.messenger.Utilities.globalQueue.postRunnable(() -> {
+            String encoded = null;
+            try {
+                final android.graphics.Bitmap bitmap = org.telegram.messenger.ImageLoader.loadBitmap(null, uri, 1280, 1280, true);
+                if (bitmap != null) {
+                    final java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out);
+                    encoded = android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
+                }
+            } catch (Throwable ignore) {
+            }
+            final String result = encoded;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (result == null) {
+                    BulletinFactory.of(this).createErrorBulletin(getString(R.string.OxAiImageFailed)).show();
+                    return;
+                }
+                OxAi.pendingImage = result;
+                if (input != null) {
+                    input.setHint(getString(R.string.OxAiImageAttached));
+                }
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.done, getString(R.string.OxAiImageAttached)).show();
+            });
+        });
+    }
+
     private void rebuild() {
         if (messagesLayout == null) {
             return;
@@ -146,7 +198,7 @@ public class OxAiChatActivity extends BaseFragment {
             messagesLayout.addView(empty, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 40, 0, 0));
         }
         for (OxAi.Message m : OxAi.history) {
-            messagesLayout.addView(bubble(context, m.text, m.user, m.error));
+            messagesLayout.addView(bubble(context, m.image != null ? "\uD83D\uDDBC " + m.text : m.text, m.user, m.error));
         }
         if (OxAi.waiting) {
             messagesLayout.addView(bubble(context, OxAi.partial.isEmpty() ? getString(R.string.OxAiThinking) : OxAi.partial, false, false));

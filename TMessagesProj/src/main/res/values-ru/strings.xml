@@ -560,4 +560,6 @@
     <string name="OxWizardSettings">Основные настройки</string>
     <string name="OxWizardSettingsAbout">Все параметры доступны в настройках oxDesktop.</string>
     <string name="OxWizardFinish">Завершить</string>
+    <string name="OxAiImageAttached">Изображение прикреплено</string>
+    <string name="OxAiImageFailed">Не удалось прочитать изображение</string>
 </resources>
