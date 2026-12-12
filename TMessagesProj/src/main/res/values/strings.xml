@@ -12428,4 +12428,5 @@
     <string name="OxQuoteDeletedAuthor">Add the Author\'s Name</string>
     <string name="OxQuoteDeletedQuoted">The deleted message\'s text was added as a quote; no link to the original was sent.</string>
     <string name="OxStreamerFull">Hide Everything</string>
+    <string name="OxStreamerProfile">Hide Your Profile Details</string>
 </resources>

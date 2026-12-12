@@ -11683,7 +11683,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 numberSectionRow = rowCount++;
                 numberRow = rowCount++;
                 setUsernameRow = rowCount++;
-                bioRow = rowCount++;
+                if (!org.oxdesktop.OxStreamer.hideOwnProfile(user)) {
+                    bioRow = rowCount++;
+                }
 
                 settingsSectionRow = rowCount++;
 
@@ -11758,7 +11760,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     unofficialSecurityRiskDividerRow = rowCount++;
                 }
 
-                if (userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
+                final boolean oxHideProfile = org.oxdesktop.OxStreamer.hideOwnProfile(user); // oxDesktop streamer_profile
+                if (!oxHideProfile && userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
                     final TLRPC.Chat channel = getMessagesController().getChat(userInfo.personal_channel_id);
                     if (channel != null && (ChatObject.isPublic(channel) || !ChatObject.isNotInChat(channel))) {
                         channelRow = rowCount++;
@@ -11769,7 +11772,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (!isBot && (hasPhone || !hasInfo)) {
                     phoneRow = rowCount++;
                 }
-                if (userInfo != null && !TextUtils.isEmpty(userInfo.about)) {
+                if (!oxHideProfile && userInfo != null && !TextUtils.isEmpty(userInfo.about)) {
                     userInfoRow = rowCount++;
                 }
                 if (user != null && username != null) {
@@ -11778,7 +11781,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (user != null && org.oxdesktop.OxProfile.showIdRow()) {
                     oxIdRow = rowCount++;
                 }
-                if (userInfo != null) {
+                if (!oxHideProfile && userInfo != null) {
                     if (userInfo.birthday != null) {
                         birthdayRow = rowCount++;
                     }

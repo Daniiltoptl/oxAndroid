@@ -90,6 +90,11 @@ public final class OxStreamer {
         setListed("streamer_hidden", dialogId, mode == 2);
     }
 
+    /** Desktop streamer_profile: your bio, birthday, business hours/location and personal channel are hidden. */
+    public static boolean hideOwnProfile(TLRPC.User user) {
+        return user != null && UserObject.isUserSelf(user) && active() && OxConfig.getBool("streamer_profile");
+    }
+
     /** part: avatar / name / text */
     public static boolean hide(TLRPC.User user, TLRPC.Chat chat, String part) {
         if (!active()) {

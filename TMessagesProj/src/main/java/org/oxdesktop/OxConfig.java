@@ -123,6 +123,7 @@ public final class OxConfig {
         DEFAULTS.put("translate_provider", 0);
         DEFAULTS.put("quote_deleted_text", true);
         DEFAULTS.put("streamer_full", false);
+        DEFAULTS.put("streamer_profile", true);
         DEFAULTS.put("quote_deleted_author", true);
         DEFAULTS.put("static_reactions_list", "\u2764\ufe0f,\ud83d\udc4d,\ud83d\udd25,\ud83c\udf89,\ud83d\udc4f,\u26a1,\ud83e\udd70,\ud83d\ude02,\ud83e\udd29,\ud83d\ude4f");
         DEFAULTS.put("ai_chat_provider", 0);
