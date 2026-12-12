@@ -432,4 +432,7 @@
     <string name="OxStreamerName">Скрывать имя</string>
     <string name="OxStreamerText">Скрывать сообщения</string>
     <string name="OxAvatarCorners">Скругление аватаров</string>
+    <string name="OxShot">Снимок</string>
+    <string name="OxShotSaved">Снимок сохранён в галерею</string>
+    <string name="OxShotNothing">Прокрутите так, чтобы выделенные сообщения были на экране</string>
 </resources>

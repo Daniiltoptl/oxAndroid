@@ -12344,4 +12344,7 @@
     <string name="OxStreamerName">Hide Name</string>
     <string name="OxStreamerText">Hide Messages</string>
     <string name="OxAvatarCorners">Avatar Corners</string>
+    <string name="OxShot">Snapshot</string>
+    <string name="OxShotSaved">Snapshot saved to the gallery</string>
+    <string name="OxShotNothing">Scroll so the selected messages are on screen</string>
 </resources>

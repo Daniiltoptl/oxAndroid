@@ -162,7 +162,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | ИИ-чат (`ai_chat_*`) | ⬜ | ключ API пользователь вводит сам в приложении, в CI ключей нет |
 | Лента каналов (`feed_*`) | ⬜ | `extera_feed` |
 | Тексты песен, полноэкранный плеер, локальный аудиоплеер (`extera_lyrics`, `extera_full_player`, `local_audio_player`) | ⬜ | |
-| «Снимок» сообщений (`extera_shot`) | ⬜ | рендер выделенных сообщений в PNG |
+| «Снимок» сообщений (`extera_shot`) | 🟡 | PR #1: кнопка «Снимок» в режиме выделения: видимые выделенные сообщения на фоне обоев → PNG в галерею; без запрета пересылки |
 | Кружки, PDF, cross-send, IP-инфо, навигация, меню (`extera_round_video`, `extera_pdf_viewer`, `extera_cross_send`, `extera_ip_info`, `extera_navigation`, `extera_menu`) | ⬜ / 🟡 | PDF и кружки частично есть в базе |
 | Аккаунт бота (`extera_bot_account`) | ⬜ | вход по токену бота (`auth.importBotAuthorization`) |
 | Обновления (`auto_update`, `extera_update`) | 🟡 | PR #1: проверка последнего релиза Daniiltoptl/oxAndroid (раз в сутки при запуске и кнопкой в настройках), окно с описанием и ссылкой на релиз; тег релиза должен быть больше versionName (например `13.4.6-ox2`); скачивание APK внутри приложения — дальше |

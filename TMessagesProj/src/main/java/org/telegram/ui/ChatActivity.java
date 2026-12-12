@@ -1733,6 +1733,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int chat_menu_topic_create = 73;
     private final static int chat_menu_topics_panel = 75;
     private final static int ox_send_as = 76;
+    private final static int ox_shot = 77;
 
     private final static int id_chat_compose_panel = 1000;
 
@@ -3868,6 +3869,8 @@ public class ChatActivity extends BaseFragment implements
                         getMessagesController().getTopicsController().toggleViewForumAsMessages(-dialog_id, false);
                         TopicsFragment.prepareToSwitchAnimation(ChatActivity.this);
                     }
+                } else if (id == ox_shot) {
+                    oxShotSelected();
                 } else if (id == copy) {
                     SpannableStringBuilder str = new SpannableStringBuilder();
                     long previousUid = 0;
@@ -11051,6 +11054,7 @@ public class ChatActivity extends BaseFragment implements
                 actionModeViews.add(actionMode.addItemWithWidth(forward, R.drawable.msg_forward, dp(48), LocaleController.getString(R.string.Forward)));
             }
             actionModeViews.add(actionMode.addItemWithWidth(share, R.drawable.msg_shareout, dp(48), LocaleController.getString(R.string.ShareFile)));
+            actionModeViews.add(actionMode.addItemWithWidth(ox_shot, R.drawable.msg_photos, dp(48), LocaleController.getString(R.string.OxShot)));
             actionModeViews.add(actionMode.addItemWithWidth(delete, R.drawable.msg_delete, dp(48), LocaleController.getString(R.string.Delete)));
         } else {
             actionModeViews.add(actionMode.addItemWithWidth(edit, R.drawable.msg_edit, dp(48), LocaleController.getString(R.string.Edit)));
@@ -11064,6 +11068,95 @@ public class ChatActivity extends BaseFragment implements
         actionMode.setItemVisibility(delete, cantDeleteMessagesCount == 0 ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(tag_message, getUserConfig().isPremium() ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(share, View.GONE);
+        if (currentEncryptedChat == null) {
+            actionMode.setItemVisibility(ox_shot, !isPeerNoForwards() ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    /** oxDesktop extera_shot: render the selected messages into one PNG and save it to the gallery. */
+    private void oxShotSelected() {
+        if (chatListView == null || getParentActivity() == null) {
+            return;
+        }
+        final ArrayList<ChatMessageCell> cells = new ArrayList<>();
+        for (int i = 0; i < chatListView.getChildCount(); i++) {
+            final View child = chatListView.getChildAt(i);
+            if (!(child instanceof ChatMessageCell)) {
+                continue;
+            }
+            final MessageObject mo = ((ChatMessageCell) child).getMessageObject();
+            if (mo == null) {
+                continue;
+            }
+            final int idx = mo.getDialogId() == dialog_id ? 0 : 1;
+            if (selectedMessagesIds[idx].indexOfKey(mo.getId()) >= 0) {
+                cells.add((ChatMessageCell) child);
+            }
+        }
+        if (cells.isEmpty()) {
+            BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.OxShotNothing)).show();
+            return;
+        }
+        java.util.Collections.sort(cells, (a, b) -> Float.compare(a.getY(), b.getY()));
+        clearSelectionMode();
+        AndroidUtilities.runOnUIThread(() -> {
+            final Activity activity = getParentActivity();
+            if (activity == null || chatListView == null) {
+                return;
+            }
+            final int pad = dp(8);
+            int width = chatListView.getWidth();
+            int height = pad;
+            final ArrayList<ChatMessageCell> live = new ArrayList<>();
+            for (ChatMessageCell cell : cells) {
+                if (cell.getParent() != chatListView || cell.getMessageObject() == null || cell.getHeight() <= 0) {
+                    continue;
+                }
+                if (height + cell.getHeight() > 8192) {
+                    break;
+                }
+                live.add(cell);
+                height += cell.getHeight();
+            }
+            height += pad;
+            if (live.isEmpty() || width <= 0) {
+                BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.OxShotNothing)).show();
+                return;
+            }
+            try {
+                final Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                final Canvas canvas = new Canvas(bitmap);
+                canvas.drawColor(getThemedColor(Theme.key_windowBackgroundWhite));
+                final Drawable wallpaper = Theme.getCachedWallpaper();
+                if (wallpaper != null) {
+                    try {
+                        final android.graphics.Rect old = new android.graphics.Rect(wallpaper.getBounds());
+                        wallpaper.setBounds(0, 0, width, height);
+                        wallpaper.draw(canvas);
+                        wallpaper.setBounds(old);
+                    } catch (Throwable ignore) {
+                    }
+                }
+                int y = pad;
+                for (ChatMessageCell cell : live) {
+                    canvas.save();
+                    canvas.translate(0, y);
+                    cell.draw(canvas);
+                    canvas.restore();
+                    y += cell.getHeight();
+                }
+                final File file = new File(AndroidUtilities.getCacheDir(), "ox_shot_" + System.currentTimeMillis() + ".png");
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                }
+                bitmap.recycle();
+                MediaController.saveFile(file.getAbsolutePath(), activity, 0, file.getName(), "image/png", uri -> AndroidUtilities.runOnUIThread(() ->
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.OxShotSaved)).show()));
+            } catch (Throwable e) {
+                FileLog.e(e);
+                BulletinFactory.of(this).createErrorBulletin(LocaleController.getString(R.string.OxShotNothing)).show();
+            }
+        }, 350);
     }
 
     private void hideTagSelector() {
