@@ -46,6 +46,24 @@ public final class OxProfile {
         return (ChatObject.isChannel(chat) ? "-100" : "-") + chat.id;
     }
 
+    /** idText for display: in streamer mode your own ID is masked (streamer_id: 0 middle, 1 full, 2 shown). */
+    public static String displayIdText(TLRPC.User user, TLRPC.Chat chat) {
+        final String id = idText(user, chat);
+        if (user == null || !UserObject.isUserSelf(user) || !OxStreamer.active()) {
+            return id;
+        }
+        final int mode = OxConfig.getInt("streamer_id");
+        if (mode == 2 || id.length() < 3) {
+            return id;
+        }
+        final StringBuilder sb = new StringBuilder(id.length());
+        for (int i = 0; i < id.length(); i++) {
+            final boolean keep = mode == 0 && (i < 2 || i >= id.length() - 2);
+            sb.append(keep ? id.charAt(i) : '\u2022');
+        }
+        return sb.toString();
+    }
+
     /** DC of the peer: the profile photo location, or the current DC for yourself. 0 if unknown. */
     public static int dcId(int account, TLRPC.User user, TLRPC.Chat chat) {
         if (user != null) {

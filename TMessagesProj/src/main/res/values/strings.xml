@@ -12410,4 +12410,7 @@
     <string name="OxFeedInMenu">Show in Settings</string>
     <string name="OxStreamerOwnName">Hide Your Name</string>
     <string name="OxStreamerOwnAvatar">Hide Your Avatar</string>
+    <string name="OxStreamerId">Your ID</string>
+    <string name="OxStreamerIdMiddle">Hide Middle</string>
+    <string name="OxStreamerIdFull">Hide Fully</string>
 </resources>

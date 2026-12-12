@@ -115,6 +115,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FEED_IN_MENU = 124;
     private static final int ID_STREAMER_OWN_NAME = 125;
     private static final int ID_STREAMER_OWN_AVATAR = 126;
+    private static final int ID_STREAMER_ID = 127;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -200,6 +201,9 @@ public class OxSettingsActivity extends UniversalFragment {
                 getString(phoneMode == 0 ? R.string.OxStreamerUnknownNumber : phoneMode == 1 ? R.string.OxStreamerMasked : R.string.OxStreamerShown)));
             items.add(UItem.asButton(ID_STREAMER_USERNAME, getString(R.string.OxStreamerUsername),
                 getString(OxConfig.getInt("streamer_username") == 2 ? R.string.OxStreamerShown : R.string.OxStreamerMasked)));
+            final int idMode = OxConfig.getInt("streamer_id");
+            items.add(UItem.asButton(ID_STREAMER_ID, getString(R.string.OxStreamerId),
+                getString(idMode == 0 ? R.string.OxStreamerIdMiddle : idMode == 1 ? R.string.OxStreamerIdFull : R.string.OxStreamerShown)));
             final int[] kindTitles = {R.string.OxStreamerPrivate, R.string.OxStreamerBots, R.string.OxStreamerGroups, R.string.OxStreamerChannels};
             final int[] partTitles = {R.string.OxStreamerAvatar, R.string.OxStreamerName, R.string.OxStreamerText};
             for (int k = 0; k < org.oxdesktop.OxStreamer.KINDS.length; k++) {
@@ -695,6 +699,10 @@ public class OxSettingsActivity extends UniversalFragment {
                     break;
                 }
                 OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
+                listView.adapter.update(true);
+                break;
+            case ID_STREAMER_ID:
+                OxConfig.setInt("streamer_id", (OxConfig.getInt("streamer_id") + 1) % 3);
                 listView.adapter.update(true);
                 break;
             case ID_STREAMER_OWN_NAME:

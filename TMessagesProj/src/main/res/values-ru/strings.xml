@@ -498,4 +498,7 @@
     <string name="OxFeedInMenu">Показывать в настройках</string>
     <string name="OxStreamerOwnName">Скрывать ваше имя</string>
     <string name="OxStreamerOwnAvatar">Скрывать ваш аватар</string>
+    <string name="OxStreamerId">Ваш ID</string>
+    <string name="OxStreamerIdMiddle">Скрыть середину</string>
+    <string name="OxStreamerIdFull">Скрыть полностью</string>
 </resources>

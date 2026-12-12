@@ -14479,7 +14479,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     } else if (position == oxIdRow) {
                         final TLRPC.User oxUser = userId != 0 ? getMessagesController().getUser(userId) : null;
                         final TLRPC.Chat oxChat = userId == 0 ? getMessagesController().getChat(chatId) : null;
-                        detailCell.setTextAndValue(org.oxdesktop.OxProfile.idText(oxUser, oxChat), org.oxdesktop.OxProfile.caption(currentAccount, oxUser, oxChat), false);
+                        detailCell.setTextAndValue(org.oxdesktop.OxProfile.displayIdText(oxUser, oxChat), org.oxdesktop.OxProfile.caption(currentAccount, oxUser, oxChat), false);
                     } else if (position == locationRow) {
                         if (chatInfo != null && chatInfo.location instanceof TLRPC.TL_channelLocation) {
                             TLRPC.TL_channelLocation location = (TLRPC.TL_channelLocation) chatInfo.location;
