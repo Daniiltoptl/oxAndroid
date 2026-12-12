@@ -95,6 +95,7 @@ public final class OxConfig {
         DEFAULTS.put("deleted_mark_text", "Удалено");
         DEFAULTS.put("deleted_mark_color", "#e53935");
         DEFAULTS.put("deleted_opacity", 30);
+        DEFAULTS.put("avatar_corners", 28);
         DEFAULTS.put("streamer_mode", false);
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_private_avatar", true);
@@ -118,6 +119,12 @@ public final class OxConfig {
 
     public static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    /** oxDesktop avatar_corners: 0 (square) .. 28 (circle), scaled to an avatar of sizeDp. */
+    public static int avatarRadius(int sizeDp) {
+        final int corners = Math.max(0, Math.min(28, getInt("avatar_corners")));
+        return org.telegram.messenger.AndroidUtilities.dp(sizeDp / 2f * corners / 28f);
     }
 
     public static boolean getBool(String key) {

@@ -12343,4 +12343,5 @@
     <string name="OxStreamerAvatar">Hide Avatar</string>
     <string name="OxStreamerName">Hide Name</string>
     <string name="OxStreamerText">Hide Messages</string>
+    <string name="OxAvatarCorners">Avatar Corners</string>
 </resources>

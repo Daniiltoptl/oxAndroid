@@ -431,4 +431,5 @@
     <string name="OxStreamerAvatar">Скрывать аватар</string>
     <string name="OxStreamerName">Скрывать имя</string>
     <string name="OxStreamerText">Скрывать сообщения</string>
+    <string name="OxAvatarCorners">Скругление аватаров</string>
 </resources>

@@ -92,6 +92,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_OCR_BUTTON = 88;
     private static final int ID_DELETED_OPACITY = 89;
     private static final int ID_STREAMER = 90;
+    private static final int ID_AVATAR_CORNERS = 92;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -162,6 +163,9 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
+
+        items.add(UItem.asButton(ID_AVATAR_CORNERS, getString(R.string.OxAvatarCorners), String.valueOf(OxConfig.getInt("avatar_corners"))));
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.OxStreamer)));
         items.add(UItem.asCheck(ID_STREAMER, getString(R.string.OxStreamerEnable)).setChecked(OxConfig.getBool("streamer_mode")));
@@ -407,6 +411,14 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.setInt(org.oxdesktop.OxUpdate.KEY_AUTO, org.oxdesktop.OxUpdate.autoEnabled() ? 2 : 0);
                 listView.adapter.update(true);
                 break;
+            case ID_AVATAR_CORNERS: {
+                final int v = OxConfig.getInt("avatar_corners");
+                OxConfig.setInt("avatar_corners", v >= 28 ? 0 : Math.min(28, v + 4));
+                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                getParentLayout().rebuildAllFragmentViews(false, false);
+                listView.adapter.update(true);
+                break;
+            }
             case ID_STREAMER:
             case ID_STREAMER_CAPTURE:
                 if (item.id == ID_STREAMER) {
