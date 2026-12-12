@@ -117,6 +117,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STREAMER_OWN_AVATAR = 126;
     private static final int ID_STREAMER_ID = 127;
     private static final int ID_BUG_HELPER = 128;
+    private static final int ID_STATIC_REACTIONS = 129;
+    private static final int ID_STATIC_REACTIONS_LIST = 130;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -256,6 +258,10 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_EDITED_ICON, getString(R.string.OxEditedIcon)).setChecked(OxConfig.getBool("edited_icon")));
         items.add(UItem.asCheck(ID_FORWARD_COUNT, getString(R.string.OxForwardCount)).setChecked(OxConfig.getBool("forward_count")));
         items.add(UItem.asCheck(ID_MENU_REPORT, getString(R.string.OxMenuReport)).setChecked(OxConfig.getBool("show_report_button")));
+        items.add(UItem.asCheck(ID_STATIC_REACTIONS, getString(R.string.OxStaticReactions)).setChecked(OxConfig.getBool("static_reactions_enabled")));
+        if (OxConfig.getBool("static_reactions_enabled")) {
+            items.add(UItem.asButton(ID_STATIC_REACTIONS_LIST, getString(R.string.OxStaticReactionsList), OxConfig.getString("static_reactions_list").replace(",", "")));
+        }
         items.add(UItem.asCheck(ID_BUG_HELPER, getString(R.string.OxBugHelperSetting)).setChecked(OxConfig.getBool("smart_bug_report_helper")));
         items.add(UItem.asCheck(ID_MENU_REPEAT, getString(R.string.OxMenuRepeat)).setChecked(OxConfig.getBool("menu_repeat")));
         items.add(UItem.asCheck(ID_MENU_DETAILS, getString(R.string.OxMenuDetails)).setChecked(OxConfig.getBool("menu_details")));
@@ -502,6 +508,13 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_HIDE_REACT_CHANNELS:
                 OxConfig.toggle(item.id == ID_HIDE_REACT_PM ? "hide_reactions_private" : item.id == ID_HIDE_REACT_GROUPS ? "hide_reactions_groups" : "hide_reactions_channels");
                 listView.adapter.update(true);
+                break;
+            case ID_STATIC_REACTIONS:
+                OxConfig.toggle("static_reactions_enabled");
+                listView.adapter.update(true);
+                break;
+            case ID_STATIC_REACTIONS_LIST:
+                showTextDialog(R.string.OxStaticReactionsList, "static_reactions_list", 200, false);
                 break;
             case ID_BUG_HELPER:
                 OxConfig.toggle("smart_bug_report_helper");

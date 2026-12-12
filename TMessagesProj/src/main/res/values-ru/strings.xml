@@ -506,4 +506,6 @@
     <string name="OxBugHelperClient">Клиент</string>
     <string name="OxBugHelperOs">ОС</string>
     <string name="OxBugHelperSetting">Помощник отчёта об ошибке</string>
+    <string name="OxStaticReactions">Фиксированное меню реакций</string>
+    <string name="OxStaticReactionsList">Реакции (через запятую)</string>
 </resources>

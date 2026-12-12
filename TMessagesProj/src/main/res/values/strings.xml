@@ -12418,4 +12418,6 @@
     <string name="OxBugHelperClient">Client</string>
     <string name="OxBugHelperOs">OS</string>
     <string name="OxBugHelperSetting">Bug Report Helper</string>
+    <string name="OxStaticReactions">Fixed Reactions Menu</string>
+    <string name="OxStaticReactionsList">Reactions (comma-separated)</string>
 </resources>

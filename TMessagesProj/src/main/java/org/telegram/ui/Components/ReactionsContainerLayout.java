@@ -1367,6 +1367,25 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
     }
 
     private void filterReactions(List<ReactionsLayoutInBubble.VisibleReaction> visibleReactions) {
+        if (type == TYPE_DEFAULT && org.oxdesktop.OxConfig.getBool("static_reactions_enabled")) {
+            // oxDesktop static_reactions: a fixed list goes first instead of the recent ones
+            final ArrayList<ReactionsLayoutInBubble.VisibleReaction> fixed = new ArrayList<>();
+            for (String emoji : org.oxdesktop.OxConfig.getString("static_reactions_list").split(",")) {
+                final String e = emoji.trim();
+                if (e.isEmpty()) {
+                    continue;
+                }
+                final ReactionsLayoutInBubble.VisibleReaction reaction = ReactionsLayoutInBubble.VisibleReaction.fromEmojicon(e);
+                if ((allReactionsAvailable || visibleReactions.contains(reaction)) && !fixed.contains(reaction)) {
+                    fixed.add(reaction);
+                }
+            }
+            if (!fixed.isEmpty()) {
+                visibleReactions.removeAll(fixed);
+                int insertAt = !visibleReactions.isEmpty() && visibleReactions.get(0).isStar ? 1 : 0;
+                visibleReactions.addAll(insertAt, fixed);
+            }
+        }
         HashSet<ReactionsLayoutInBubble.VisibleReaction> set = new HashSet<>();
         for (int i = 0; i < visibleReactions.size(); i++) {
             if (set.contains(visibleReactions.get(i))) {
