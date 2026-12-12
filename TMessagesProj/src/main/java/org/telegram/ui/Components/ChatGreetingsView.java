@@ -237,12 +237,21 @@ public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
         } else {
             addView(titleView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 20, 6, 20, 6));
             addView(descriptionView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 20, 6, 20, 6));
-            addView(stickerContainer, LayoutHelper.createLinear(112, 112, Gravity.CENTER_HORIZONTAL, 16, 10, 16, 16));
+            if (org.oxdesktop.OxConfig.getBool("disable_greeting_sticker")) {
+                // oxDesktop disable_greeting_sticker: a 👋 emoji instead of the sticker
+                final TextView oxWave = new TextView(getContext());
+                oxWave.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 64);
+                oxWave.setText(org.telegram.messenger.Emoji.replaceEmoji("\uD83D\uDC4B", oxWave.getPaint().getFontMetricsInt(), false));
+                oxWave.setGravity(Gravity.CENTER);
+                addView(oxWave, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 16, 6, 16, 16));
+            } else {
+                addView(stickerContainer, LayoutHelper.createLinear(112, 112, Gravity.CENTER_HORIZONTAL, 16, 10, 16, 16));
+            }
         }
     }
 
     public void setSticker(TLRPC.Document sticker) {
-        if (sticker == null) {
+        if (sticker == null || org.oxdesktop.OxConfig.getBool("disable_greeting_sticker")) {
             return;
         }
         wasDraw = true;

@@ -2854,6 +2854,17 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             o.dismiss();
             onSubItemClick(2);
         });
+        if (messageObject.isMusic() && org.oxdesktop.OxConfig.getBool("audio_looper_enabled")) { // oxDesktop audio looper
+            final int loopState = org.oxdesktop.OxAudioLoop.state(messageObject);
+            o.add(R.drawable.menu_video_loop, getString(loopState == 0 ? R.string.OxLoopSetA : loopState == 1 ? R.string.OxLoopSetB : R.string.OxLoopOff), () -> {
+                o.dismiss();
+                org.oxdesktop.OxAudioLoop.next(messageObject);
+            });
+        }
+        o.addIf(messageObject.isMusic(), R.drawable.msg_text_outlined, getString(R.string.OxLyrics), () -> { // oxDesktop extera_lyrics
+            o.dismiss();
+            org.oxdesktop.OxLyrics.show(getContext(), messageObject.getMusicAuthor(), messageObject.getMusicTitle(), (int) messageObject.getDuration(), resourcesProvider);
+        });
         o.addIf(messageObject.getId() > 0, R.drawable.msg_message, getString(R.string.ShowInChat), () -> {
             o.dismiss();
             onSubItemClick(4);

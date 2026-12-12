@@ -1,6 +1,8 @@
 import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
 
 apply plugin: 'com.android.library'
+// oxDesktop: Python runtime for plugins (org.oxdesktop.plugins, src/main/python).
+apply plugin: 'com.chaquo.python'
 apply plugin: 'org.telegram.build-plugin'
 apply plugin: 'idea'
 
@@ -142,6 +144,9 @@ def oxCredential(String name, String fallback, String pattern) {
 }
 def oxAppId = oxCredential('OX_APP_ID', '0', /[0-9]{1,12}/)
 def oxAppHash = oxCredential('OX_APP_HASH', '', /[0-9a-fA-F]{32}/)
+// oxDesktop CI: OX_NATIVE_PREBUILT=<dir with <abi>/*.so> packs native libraries built by an
+// earlier run instead of running CMake (used when the native code did not change).
+def oxNativePrebuilt = project.findProperty('OX_NATIVE_PREBUILT')
 
 android {
     compileSdk 36
@@ -149,9 +154,13 @@ android {
     ndkVersion "27.2.12479018"
 
 
-    externalNativeBuild {
-        cmake {
-            path 'jni/CMakeLists.txt'
+    if (oxNativePrebuilt) {
+        sourceSets.main.jniLibs.srcDirs += [oxNativePrebuilt.toString()]
+    } else {
+        externalNativeBuild {
+            cmake {
+                path 'jni/CMakeLists.txt'
+            }
         }
     }
 
@@ -173,16 +182,16 @@ android {
     }
 
     defaultConfig {
-        minSdk 23
+        // Chaquopy 17 (Python plugins) needs API 24+.
+        minSdk 24
 
         buildConfigField "int", "OX_APP_ID", oxAppId
         buildConfigField "String", "OX_APP_HASH", "\"" + oxAppHash + "\""
 
         // oxDesktop: OX_ABIS=arm64-v8a (comma-separated) limits the native (CMake) build, e.g. in CI.
-        if (project.findProperty('OX_ABIS')) {
-            ndk {
-                abiFilters.addAll(project.findProperty('OX_ABIS').toString().split(',').collect { it.trim() })
-            }
+        // Chaquopy needs an explicit ABI list; without OX_ABIS it is arm64-v8a only.
+        ndk {
+            abiFilters.addAll((project.findProperty('OX_ABIS') ?: 'arm64-v8a').toString().split(',').collect { it.trim() })
         }
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
@@ -279,6 +288,14 @@ android {
     }
 
     namespace 'org.telegram.messenger'
+}
+
+// oxDesktop: Python plugin engine. Only the host modules in src/main/python are packed (no pip
+// packages); the build machine's python3.12 compiles them to .pyc (CI: actions/setup-python).
+chaquopy {
+    defaultConfig {
+        version = "3.12"
+    }
 }
 
 

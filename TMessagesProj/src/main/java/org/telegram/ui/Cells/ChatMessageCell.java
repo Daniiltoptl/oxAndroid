@@ -1867,7 +1867,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         backgroundDrawable = new MessageBackgroundDrawable(this);
         avatarImage = new ImageReceiver();
         avatarImage.setAllowLoadingOnAttachedOnly(true);
-        avatarImage.setRoundRadius(dp(21));
+        avatarImage.setRoundRadius(org.oxdesktop.OxConfig.avatarRadius(42));
         avatarDrawable = new AvatarDrawable();
         replyImageReceiver = new ImageReceiver(this);
         replyImageReceiver.setAllowLoadingOnAttachedOnly(true);
@@ -6492,6 +6492,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 drawSummarizeButton = false;
             }
+            if (drawSideButton == 1 && org.oxdesktop.OxConfig.getBool("hide_share_button")) {
+                drawSideButton = 0; // oxDesktop: hide the side "Share" button
+            }
             hasReplyQuote = false;
             isReplyQuote = false;
             isReplyTaskOrPollOption = false;
@@ -6751,7 +6754,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (messageIdChanged || messageObject.reactionsChanged || wasPlayingRound != isPlayingRound) {
                 messageObject.reactionsChanged = false;
                 boolean isTag = messageObject.messageOwner != null && messageObject.messageOwner.reactions != null && messageObject.messageOwner.reactions.reactions_as_tags;
-                if (messageObject.shouldDrawReactions() && !messageObject.isExpiredStory() && (currentPosition == null || ((currentPosition.flags & MessageObject.POSITION_FLAG_BOTTOM) != 0))) {
+                if (messageObject.shouldDrawReactions() && !messageObject.isExpiredStory() && (isTag || !oxReactionsHidden(messageObject)) && (currentPosition == null || ((currentPosition.flags & MessageObject.POSITION_FLAG_BOTTOM) != 0))) {
                     boolean isSmall = !messageObject.shouldDrawReactionsInLayout();
                     if (currentPosition != null) {
                         MessageObject primaryMessage = groupedMessages.findPrimaryMessageObject();
@@ -9022,6 +9025,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     } else {
                         maxHeight = maxWidth = (int) (Math.min(getParentWidth(), AndroidUtilities.displaySize.y) * 0.5f);
                     }
+                    final int oxStickerSize = org.oxdesktop.OxConfig.getInt("sticker_size"); // oxDesktop sticker_size: 14 is the default size
+                    if (oxStickerSize > 0 && oxStickerSize != 14 && !messageObject.isAnimatedEmoji() && !messageObject.isDice()) {
+                        maxHeight = maxWidth = Math.max(dp(50), Math.min((int) (getParentWidth() * 0.8f), maxWidth * oxStickerSize / 14));
+                    }
                     String filter;
                     if (messageObject.isAnimatedEmoji() || messageObject.isDice()) {
                         float zoom = MessagesController.getInstance(currentAccount).config.animatedEmojisZoom.get();
@@ -9167,7 +9174,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                                     messageObject.type == MessageObject.TYPE_EXTENDED_MEDIA_PREVIEW ||
                                     messageObject.type == MessageObject.TYPE_VIDEO ||
                                     messageObject.type == MessageObject.TYPE_GIF
-                                ) && currentPhotoObject.w >= currentPhotoObject.h
+                                ) && (currentPhotoObject.w >= currentPhotoObject.h || oxWidePost(messageObject))
                             ) {
                                 photoWidth = Math.min(getParentWidth(), AndroidUtilities.displaySize.y) - dp(64 + (checkNeedDrawShareButton(messageObject) ? 10 : 0));
                                 useFullWidth = true;
@@ -12261,6 +12268,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         MessageObject messageObject = messageObjectToSet != null ? messageObjectToSet : currentMessageObject;
         currentMessageObject = null;
         setMessageObject(messageObject, currentMessagesGroup, pinnedBottom, pinnedTop, firstInChat);
+    }
+
+    /** oxDesktop wide_posts: channel posts (not own) use the full chat width for portrait media too. */
+    private static boolean oxWidePost(MessageObject messageObject) {
+        return org.oxdesktop.OxConfig.getBool("wide_posts") && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.post && !messageObject.isOutOwner()
+            && messageObject.messageOwner != null && messageObject.messageOwner.peer_id != null && messageObject.messageOwner.peer_id.channel_id != 0;
     }
 
     private int getGroupPhotosWidth() {
@@ -15633,6 +15646,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public static String timeString(MessageObject current, MessageObject message, boolean edited, int editDate) {
         if (current.notime || current.isSponsored() || current.isQuickReply() || current.isWelcomeMessage()) {
             return "";
+        } else if (current.isAnyKindOfSticker() && !current.isAnimatedEmoji() && org.oxdesktop.OxConfig.getInt("sticker_time") == 2) {
+            return ""; // oxDesktop sticker_time: hidden
         } else if (current.scheduled && current.messageOwner.date == 0x7FFFFFFE) {
             return "";
         } else if (current.realDate != 0) {
@@ -15646,7 +15661,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 return LocaleController.formatPmEditedDate(editDate);
             }
-            return getString(R.string.EditedMessage) + " " + LocaleController.getInstance().getFormatterDay().format((long) (message.messageOwner.date) * 1000);
+            // oxDesktop: edited_icon shows a pencil instead of "edited"; time_with_seconds applies here too
+            final String oxTime = (org.oxdesktop.OxConfig.getBool("time_with_seconds") ? LocaleController.getInstance().getFormatterDayWithSeconds() : LocaleController.getInstance().getFormatterDay()).format((long) (message.messageOwner.date) * 1000);
+            return (org.oxdesktop.OxConfig.getBool("edited_icon") ? "\u270E" : getString(R.string.EditedMessage)) + " " + oxTime;
         } else if (current.isSaved && current.messageOwner.fwd_from != null && (current.messageOwner.fwd_from.date != 0 || current.messageOwner.fwd_from.saved_date != 0)
                 // A widget keeps its time alone in Saved Messages: the pill over its corner stays short.
                 && !(MessageObject.getMedia(current.messageOwner) instanceof TLRPC.TL_messageMediaWidget)) {
@@ -15655,6 +15672,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 date = current.messageOwner.fwd_from.date;
             }
             return LocaleController.formatSeenDate(date);
+        }
+        if (org.oxdesktop.OxConfig.getBool("time_with_seconds")) {
+            // oxDesktop: message time with seconds
+            return LocaleController.getInstance().getFormatterDayWithSeconds().format((long) (message.messageOwner.date) * 1000);
         }
         return LocaleController.getInstance().getFormatterDay().format((long) (message.messageOwner.date) * 1000);
     }
@@ -15726,6 +15747,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         timeString = timeString(currentMessageObject, messageObject, edited, currentMessagesGroup != null ? currentMessagesGroup.getMaxEditDate() : messageObject.messageOwner.edit_date);
+        if (org.oxdesktop.OxAntiDelete.isDeleted(messageObject)) {
+            timeString = org.oxdesktop.OxAntiDelete.markText() + " " + timeString; // oxDesktop anti-delete mark
+        }
         if (currentMessageObject.messageOwner.video_processing_pending) {
             timeString = formatString(R.string.ScheduledTimeApprox, timeString);
         }
@@ -15739,6 +15763,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         } else {
             currentTimeString = timeString;
+        }
+        if (org.oxdesktop.OxAntiDelete.isDeleted(messageObject)) {
+            currentTimeString = org.oxdesktop.OxAntiDelete.colorMark(currentTimeString); // oxDesktop deleted_mark_color
         }
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString);
@@ -15777,6 +15804,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         final boolean isInWelcomeMessages = delegate != null && delegate.getChatMode() == ChatActivity.MODE_WELCOME_MESSAGES;
         if ((messageObject.messageOwner.flags & TLRPC.MESSAGE_FLAG_HAS_VIEWS) != 0 && !isInWelcomeMessages) {
             currentViewsString = String.format("%s", LocaleController.formatShortNumber(Math.max(1, messageObject.messageOwner.views), null));
+            if (messageObject.messageOwner.forwards > 0 && org.oxdesktop.OxConfig.getBool("forward_count")) {
+                currentViewsString += "  \u21AA " + LocaleController.formatShortNumber(messageObject.messageOwner.forwards, null); // oxDesktop forward_count
+            }
             viewsTextWidth = (int) Math.ceil(Theme.chat_timePaint.measureText(currentViewsString));
             float drawableWidth = Theme.chat_msgInViewsDrawable.getIntrinsicWidth() * (Theme.chat_timePaint.getTextSize() - dp(2)) / Theme.chat_msgInViewsDrawable.getIntrinsicHeight();
             timeWidth += viewsTextWidth + drawableWidth + dp(10);
@@ -17213,6 +17243,18 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return null;
     }
 
+    /** oxDesktop hide_reactions_private / _groups / _channels (saved message tags stay). */
+    private boolean oxReactionsHidden(MessageObject messageObject) {
+        final long dialogId = messageObject.getDialogId();
+        if (dialogId >= 0) {
+            return org.oxdesktop.OxConfig.getBool("hide_reactions_private");
+        }
+        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+        return ChatObject.isChannelAndNotMegaGroup(chat)
+            ? org.oxdesktop.OxConfig.getBool("hide_reactions_channels")
+            : org.oxdesktop.OxConfig.getBool("hide_reactions_groups");
+    }
+
     private long getAuthorBotVerificationId() {
         if (currentUser != null) {
             return DialogObject.getBotVerificationIcon(currentUser);
@@ -17597,7 +17639,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
 
-        if (alphaInternal != 1.0f) {
+        // oxDesktop deleted_opacity: kept deleted messages are dimmed
+        final float oxLayerAlpha = alphaInternal * (org.oxdesktop.OxAntiDelete.isDeleted(currentMessageObject)
+            ? 1f - Math.max(0, Math.min(80, org.oxdesktop.OxConfig.getInt("deleted_opacity"))) / 100f : 1f);
+        if (oxLayerAlpha != 1.0f) {
             int top = 0;
             int left = 0;
             int bottom = getMeasuredHeight();
@@ -17624,7 +17669,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 bottom = (int) (parentHeight - getY());
             }
             rect.set(left, top, right, bottom);
-            canvas.saveLayerAlpha(rect, (int) (255 * alphaInternal), Canvas.ALL_SAVE_FLAG);
+            canvas.saveLayerAlpha(rect, (int) (255 * oxLayerAlpha), Canvas.ALL_SAVE_FLAG);
         }
         boolean clipContent = false;
         if (transitionParams.animateBackgroundBoundsInner && currentBackgroundDrawable != null && (!isRoundVideo || isCompactLayout()) && (currentMessageObject == null || !currentMessageObject.sendPreview)) {
@@ -19535,7 +19580,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     } else {
                         colorId = ChatObject.getColorId(currentChat);
                     }
-                    if (colorId < 7) {
+                    if (org.oxdesktop.OxConfig.getBool("name_accent")) {
+                        Theme.chat_namePaint.setColor(getThemedColor(Theme.key_chat_inForwardedNameText)); // oxDesktop name_accent
+                    } else if (colorId < 7) {
                         Theme.chat_namePaint.setColor(getThemedColor(Theme.keys_avatar_nameInMessage[colorId]));
                     } else {
                         MessagesController.PeerColors peerColors = MessagesController.getInstance(currentAccount).peerColors;
@@ -21709,6 +21756,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 } else {
                     timeX = this.timeX + transitionParams.deltaRight;
                     timeWidth = this.timeWidth;
+                }
+                if (org.oxdesktop.OxConfig.getInt("sticker_time") == 1 && currentMessageObject != null && currentMessageObject.isAnyKindOfSticker()
+                        && !currentMessageObject.isAnimatedEmoji() && currentMessagesGroup == null) {
+                    // oxDesktop sticker_time: beside the sticker instead of over its corner
+                    timeX = currentMessageObject.isOutOwner()
+                        ? Math.max(0, photoImage.getImageX() - timeWidth - dp(30))
+                        : Math.min(getMeasuredWidth() - timeWidth - dp(12), photoImage.getImageX2() + dp(6));
                 }
                 drawTimeInternal(canvas, currentAlpha, fromParent, timeX, timeLayout, timeWidth, drawSelectionBackground);
             }

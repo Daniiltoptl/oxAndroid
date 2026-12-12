@@ -2632,6 +2632,21 @@ public class LocaleController {
     }
 
     public static String formatDateOnline(long date, boolean[] madeShorter) {
+        if (org.oxdesktop.OxConfig.getBool("relative_last_seen")) {
+            // oxDesktop relative_last_seen: "last seen 5 minutes / 3 hours / 2 days ago" up to 30 days
+            final long diff = System.currentTimeMillis() / 1000 - date;
+            final long minutes = diff / 60;
+            final long hours = diff / 3600;
+            if (minutes < 1) {
+                return getString(R.string.OxLastSeenNow);
+            } else if (minutes < 60) {
+                return formatPluralString("OxLastSeenMinutes", (int) minutes);
+            } else if (hours < 24) {
+                return formatPluralString("OxLastSeenHours", (int) hours);
+            } else if (hours < 24 * 30) {
+                return formatPluralString("OxLastSeenDays", (int) (hours / 24));
+            }
+        }
         try {
             date *= 1000;
             Calendar rightNow = Calendar.getInstance();
@@ -2890,6 +2905,13 @@ public class LocaleController {
     }
 
     public static String formatShortNumber(int number, int[] rounded) {
+        if (org.oxdesktop.OxConfig.getBool("disable_number_rounding")) {
+            // oxDesktop: show exact counters (views, members, …)
+            if (rounded != null) {
+                rounded[0] = number;
+            }
+            return formatNumber(number, ' ');
+        }
         StringBuilder K = new StringBuilder();
         int lastDec = 0;
         int KCount = 0;
@@ -2973,6 +2995,10 @@ public class LocaleController {
             }
         }
         if (user == null || user.status == null || user.status.expires == 0 || UserObject.isDeleted(user) || user instanceof TLRPC.TL_userEmpty) {
+            final int oxObserved = org.oxdesktop.OxLastSeen.observed(currentAccount, user);
+            if (oxObserved > 0) {
+                return formatDateOnline(oxObserved, madeShorter); // oxDesktop lastseen_local
+            }
             return getString("ALongTimeAgo", R.string.ALongTimeAgo);
         } else {
             int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
@@ -2980,8 +3006,13 @@ public class LocaleController {
                 if (isOnline != null) {
                     isOnline[0] = true;
                 }
+                org.oxdesktop.OxLastSeen.observe(currentAccount, user, currentTime); // oxDesktop lastseen_local
                 return getString("Online", R.string.Online);
             } else {
+                final int oxObserved = user.status.expires < 0 ? org.oxdesktop.OxLastSeen.observed(currentAccount, user) : 0;
+                if (oxObserved > 0) {
+                    return formatDateOnline(oxObserved, madeShorter); // oxDesktop lastseen_local: status hidden by the server
+                }
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {

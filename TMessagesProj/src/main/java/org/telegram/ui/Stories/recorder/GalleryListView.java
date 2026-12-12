@@ -1963,7 +1963,7 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
 
             final MessagesController messagesController = MessagesController.getInstance(currentAccount);
 
-            final String botUsername = type == SEARCH_TYPE_GIFS ? messagesController.gifSearchBot : messagesController.imageSearchBot;
+            final String botUsername = type == SEARCH_TYPE_GIFS ? org.oxdesktop.OxConfig.gifBot(messagesController.gifSearchBot) : messagesController.imageSearchBot;
             if (bot == null) {
                 TLObject c = messagesController.getUserOrChat(botUsername);
                 if (c instanceof TLRPC.User) {

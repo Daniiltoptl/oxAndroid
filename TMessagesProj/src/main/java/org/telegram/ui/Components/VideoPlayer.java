@@ -451,7 +451,14 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     public static Quality getSavedQuality(ArrayList<Quality> qualities, long did, int mid) {
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("media_saved_pos", Activity.MODE_PRIVATE);
         final String setting = preferences.getString(did + "_" + mid + "q2", "");
-        if (TextUtils.isEmpty(setting)) return null;
+        if (TextUtils.isEmpty(setting)) {
+            if (org.oxdesktop.OxConfig.getBool("prefer_original_quality") && qualities != null) {
+                for (Quality q : qualities) { // oxDesktop prefer_original_quality
+                    if (q.original) return q;
+                }
+            }
+            return null;
+        }
         for (Quality q : qualities) {
             final String idx = q.width + "x" + q.height + (q.original ? "s" : "");
             if (TextUtils.equals(setting, idx)) return q;
@@ -1483,7 +1490,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     public void setPlaybackSpeed(float speed) {
         try {
             if (player != null) {
-                player.setPlaybackParameters(new PlaybackParameters(speed, speed > 1.0f ? 0.98f : 1.0f));
+                player.setPlaybackParameters(new PlaybackParameters(speed, org.oxdesktop.OxConfig.getBool("pitch_preserved_speed") ? (speed > 1.0f ? 0.98f : 1.0f) : speed));
             }
         } catch (Exception ignore) {}
     }

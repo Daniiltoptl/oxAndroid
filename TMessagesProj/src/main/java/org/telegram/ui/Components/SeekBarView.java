@@ -468,7 +468,9 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
 
         float centerY = getMeasuredHeight() / 2f;
         float left = selectorWidth / 2f, right = getMeasuredWidth() - selectorWidth / 2;
-        float top = centerY - AndroidUtilities.dp(lineWidthDp) / 2f, bottom = centerY + AndroidUtilities.dp(lineWidthDp) / 2f;
+        final boolean oxMd3 = org.oxdesktop.OxConfig.getBool("md3_sliders") && (timestamps == null || timestamps.isEmpty());
+        final float oxLine = oxMd3 ? Math.max(lineWidthDp, 6) : lineWidthDp; // oxDesktop md3_sliders: a thicker track
+        float top = centerY - AndroidUtilities.dp(oxLine) / 2f, bottom = centerY + AndroidUtilities.dp(oxLine) / 2f;
 
         rect.set(left, top, right, bottom);
         drawProgressBar(canvas, rect, innerPaint1);
@@ -542,6 +544,12 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
                 canvas.drawCircle(transitionThumbX + selectorWidth / 2, y + thumbSize / 2, currentRadius * oldCircleProgress, outerPaint1);
             }
             canvas.drawCircle(thumbX + selectorWidth / 2, y + thumbSize / 2, currentRadius * newCircleProgress, outerPaint1);
+        } else if (oxMd3) {
+            // Material 3 handle: a vertical pill
+            final float cx = thumbX + selectorWidth / 2f, cy = y + thumbSize / 2f;
+            final float hw = AndroidUtilities.dp(pressed ? 1.5f : 2), hh = AndroidUtilities.dp(11);
+            AndroidUtilities.rectTmp.set(cx - hw, cy - hh, cx + hw, cy + hh);
+            canvas.drawRoundRect(AndroidUtilities.rectTmp, hw, hw, outerPaint1);
         } else {
             canvas.drawCircle(thumbX + selectorWidth / 2, y + thumbSize / 2, currentRadius, outerPaint1);
         }
@@ -674,7 +682,7 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
     }
 
     private void drawProgressBar(Canvas canvas, RectF rect, Paint paint) {
-        float radius = AndroidUtilities.dp(2);
+        float radius = Math.max(AndroidUtilities.dp(2), (rect.bottom - rect.top) / 2f);
         if (timestamps == null || timestamps.isEmpty()) {
             canvas.drawRoundRect(rect, radius, radius, paint);
         } else {

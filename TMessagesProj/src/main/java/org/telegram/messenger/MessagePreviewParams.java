@@ -200,6 +200,10 @@ public class MessagePreviewParams {
         this.isSecret = secret;
         this.noforwards = secret || noforwards;
         this.monoforum = monoforum;
+        // oxDesktop default_forward_mode: 1 = without author, 2 = without author and caption
+        final int oxMode = org.oxdesktop.OxConfig.getInt("default_forward_mode");
+        this.hideForwardSendersName = oxMode >= 1;
+        this.hideCaption = oxMode == 2;
     }
 
     public void updateReply(MessageObject replyMessageObject, MessageObject.GroupedMessages group, long dialogId, ChatActivity.ReplyQuote replyQuote) {

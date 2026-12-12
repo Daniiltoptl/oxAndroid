@@ -1,0 +1,38 @@
+# Example plugin for oxDesktop for Android (exteraGram plugin API).
+# Install: Settings -> oxDesktop -> Plugin Manager -> Install from File, or send this file to
+# any chat and tap it. It writes to the plugin log on load and appends a suffix to the text of
+# outgoing messages; the suffix and an on/off switch are in its settings.
+
+from base_plugin import BasePlugin, HookResult, HookStrategy
+from ui.settings import Header, Input, Switch
+
+__id__ = "ox_suffix_example"
+__name__ = "Suffix example"
+__description__ = "Appends a suffix to outgoing messages"
+__author__ = "oxDesktop"
+__version__ = "1.0"
+__min_version__ = "13.4.6"
+
+
+class SuffixPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.log("Suffix example loaded")
+        self.add_on_send_message_hook()
+
+    def on_plugin_unload(self):
+        self.log("Suffix example unloaded")
+
+    def create_settings(self):
+        return [
+            Header(text="Suffix"),
+            Switch(key="enabled", text="Append suffix", default=True),
+            Input(key="suffix", text="Suffix text", default=" — sent from oxDesktop"),
+        ]
+
+    def on_send_message_hook(self, account, params):
+        if not self.get_setting("enabled", True):
+            return HookResult()
+        if not isinstance(params.message, str) or not params.message:
+            return HookResult()
+        params.message += self.get_setting("suffix", " — sent from oxDesktop")
+        return HookResult(strategy=HookStrategy.MODIFY, params=params)

@@ -521,7 +521,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         public Boolean highQuality;
         public boolean isHighQuality() {
             if (highQuality == null)
-                return SharedConfig.photoHighQualityDefault;
+                return SharedConfig.photoHighQualityDefault || org.oxdesktop.OxConfig.getBool("always_send_hd"); // oxDesktop always_send_hd
             return highQuality;
         }
 
@@ -1664,6 +1664,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                                         if (duration == C.TIME_UNSET || progress < 0 || seekToProgressPending != 0) {
                                             return;
                                         }
+                                    }
+                                    if (videoPlayer == null && org.oxdesktop.OxAudioLoop.shouldJump(currentPlayingMessageObject, progress)) {
+                                        audioPlayer.seekTo(org.oxdesktop.OxAudioLoop.startMs()); // oxDesktop audio looper: B -> A
+                                        return;
                                     }
                                     lastProgress = progress;
                                     currentPlayingMessageObject.audioPlayerDuration = (int) (duration / 1000);

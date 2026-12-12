@@ -8945,7 +8945,7 @@ public class EmojiView extends FrameLayout implements
             }
             searchingUser = true;
             TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
-            req.username = MessagesController.getInstance(currentAccount).gifSearchBot;
+            req.username = org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot);
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
                 if (response != null) {
                     AndroidUtilities.runOnUIThread(() -> {
@@ -9034,7 +9034,7 @@ public class EmojiView extends FrameLayout implements
                 progressEmptyView.setLoadingState(isEmoji);
             }
 
-            TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(MessagesController.getInstance(currentAccount).gifSearchBot);
+            TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot));
             if (!(object instanceof TLRPC.User)) {
                 if (searchUser) {
                     searchBotUser();
@@ -9188,7 +9188,7 @@ public class EmojiView extends FrameLayout implements
                 MessagesStorage.getInstance(currentAccount).getBotCache(key, requestDelegate);
             } else {
                 final MessagesController messagesController = MessagesController.getInstance(currentAccount);
-                final TLObject gifSearchBot = messagesController.getUserOrChat(messagesController.gifSearchBot);
+                final TLObject gifSearchBot = messagesController.getUserOrChat(org.oxdesktop.OxConfig.gifBot(messagesController.gifSearchBot));
                 if (!(gifSearchBot instanceof TLRPC.User)) {
                     return;
                 }

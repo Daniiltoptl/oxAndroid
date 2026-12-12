@@ -276,4 +276,14 @@
     <string name="RemindTodayAt">\'Нагадати сьогодні,\' HH:mm</string>
     <string name="RemindDayAt">\'Нагадати\' d MMM\',\' HH:mm</string>
     <string name="RemindDayYearAt">\'Нагадати\' d MMM yyyy\',\' HH:mm</string>
+    <string name="OxOcrCopied">Текст скопійовано</string>
+    <string name="OxOcrEmpty">Текст на зображенні не знайдено</string>
+    <string name="OxOcrExtract">Розпізнати текст</string>
+    <string name="OxOcrNoImage">Зображення відсутнє.</string>
+    <string name="OxOcrTitle">Розпізнавання тексту</string>
+    <string name="OxExport">Експорт налаштувань</string>
+    <string name="OxImport">Імпорт налаштувань</string>
+    <string name="OxImported">Налаштування імпортовано.</string>
+    <string name="OxReset">Скинути налаштування</string>
+    <string name="OxResetSure">Усі налаштування oxDesktop повернуться до початкових значень.</string>
 </resources>

@@ -7843,7 +7843,8 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                 plainTextEnabled = ChatObject.canSendPlain(chat);
                 documentsEnabled = ChatObject.canSendDocument(chat);
             } else {
-                pollsEnabled = UserObject.isBot(user) || UserObject.isUserSelf(user);
+                pollsEnabled = UserObject.isBot(user) || UserObject.isUserSelf(user)
+                    || org.oxdesktop.OxConfig.getBool("polls_in_pm") && !(baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getCurrentEncryptedChat() != null); // oxDesktop polls_in_pm
                 todoEnabled = !(baseFragment instanceof ChatActivity) || ((ChatActivity) baseFragment).getCurrentEncryptedChat() == null;
             }
         }

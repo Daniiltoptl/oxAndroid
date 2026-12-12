@@ -4439,6 +4439,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
+        if (!org.oxdesktop.plugins.OxPlugins.onSendMessage(currentAccount, sendMessageParams)) {
+            return; // oxDesktop plugins: cancelled by on_send_message_hook
+        }
+        if (org.oxdesktop.OxQueueReply.defer(currentAccount, sendMessageParams)) {
+            return; // oxDesktop queue_reply: waits for the replied message's server id
+        }
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;
@@ -12335,6 +12341,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public static class SendMessageParams {
+        public boolean oxPluginsHandled; // oxDesktop plugins: send hook already ran (queue_reply resends)
         public String message;
         public String caption;
         public TLRPC.MessageMedia location;

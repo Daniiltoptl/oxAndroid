@@ -97,3 +97,8 @@
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
 #-dontobfuscate
+# oxDesktop Python plugins: the host calls these from Python (Chaquopy) by name, and plugins
+# use SendMessageParams fields. Other app classes plugins reach by reflection are obfuscated in
+# minified builds (CI builds debug, which is not minified).
+-keep class org.oxdesktop.plugins.** { *; }
+-keep class org.telegram.messenger.SendMessagesHelper$SendMessageParams { *; }

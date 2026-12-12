@@ -525,15 +525,21 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (avatarUploadingRequest != -1) return;
 
         avatarDrawable.setInfo(user);
-        avatarView.setForUserOrChat(user, avatarDrawable);
-        titleView.setText(UserObject.getUserName(user));
+        final boolean oxStreamer = org.oxdesktop.OxStreamer.active();
+        if (oxStreamer && org.oxdesktop.OxConfig.getBool("streamer_avatar")) {
+            avatarDrawable.setAvatarType(org.telegram.ui.Components.AvatarDrawable.AVATAR_TYPE_ANONYMOUS); // oxDesktop streamer mode
+            avatarView.setImage(null, null, avatarDrawable, user);
+        } else {
+            avatarView.setForUserOrChat(user, avatarDrawable);
+        }
+        titleView.setText(oxStreamer && org.oxdesktop.OxConfig.getBool("streamer_name") ? org.oxdesktop.OxStreamer.MASK : UserObject.getUserName(user));
         final StringBuilder sb = new StringBuilder();
         if (user != null) {
-            sb.append(PhoneFormat.getInstance().format("+" + user.phone));
+            sb.append(org.oxdesktop.OxProfile.ownPhone(PhoneFormat.getInstance().format("+" + user.phone)));
         }
         final String username = UserObject.getPublicUsername(user);
         if (username != null) {
-            sb.append(" • @").append(username);
+            sb.append(" • ").append(org.oxdesktop.OxProfile.hideOwnUsername() ? org.oxdesktop.OxStreamer.MASK : "@" + username);
         }
         subtitleView.setText(sb);
 
@@ -794,6 +800,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
+        // oxDesktop section
+        items.add(SettingCell.Factory.of(100, 0xFFF96A2A, 0xFFDC3319, R.drawable.ox_settings_glyph, getString(R.string.OxSettings), getString(R.string.OxSettingsInfo)));
+        if (org.oxdesktop.OxConfig.getBool("feed_in_menu")) {
+            final int oxFeedUnread = org.oxdesktop.ui.OxFeedActivity.unreadCount(currentAccount);
+            items.add(SettingCell.Factory.of(101, 0xFF5BB0F5, 0xFF3A87DF, R.drawable.msg_channel, getString(R.string.OxFeed),
+                oxFeedUnread > 0 ? LocaleController.formatPluralString("OxFeedUnread", oxFeedUnread) : getString(R.string.OxFeedInfo)));
+        }
+        items.add(UItem.asShadow(null));
+
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
         items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));
         items.add(SettingCell.Factory.of(3, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_privacy, getString(R.string.SettingsPrivacySecurity), getString(R.string.SettingsPrivacySecurityInfo)));
@@ -907,6 +922,12 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             return;
         }
         switch (item.id) {
+            case 100:
+                presentSettingFragment(new org.oxdesktop.ui.OxSettingsActivity());
+                break;
+            case 101:
+                presentFragment(new org.oxdesktop.ui.OxFeedActivity());
+                break;
             case 1:
                 presentSettingFragment(new UserInfoActivity());
                 break;
@@ -1190,7 +1211,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             final Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
             emojiStatusDrawable.setColor(Theme.getColor(Theme.key_profile_verifiedBackground, resourcesProvider));
-            if (emojiStatusId != null) {
+            if (org.oxdesktop.OxConfig.getBool("hide_status")) {
+                emojiStatusDrawable.set((Drawable) null, false); // oxDesktop hide_status
+            } else if (emojiStatusId != null) {
                 emojiStatusDrawable.set(emojiStatusId, false);
             } else if (user != null && user.premium) {
                 emojiStatusDrawable.set(getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate(), false);
