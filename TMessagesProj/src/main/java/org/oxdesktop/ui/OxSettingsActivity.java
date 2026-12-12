@@ -113,6 +113,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FEED_ARCHIVED = 122;
     private static final int ID_FEED_RESET_HIDDEN = 123;
     private static final int ID_FEED_IN_MENU = 124;
+    private static final int ID_STREAMER_OWN_NAME = 125;
+    private static final int ID_STREAMER_OWN_AVATAR = 126;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -191,6 +193,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_STREAMER, getString(R.string.OxStreamerEnable)).setChecked(OxConfig.getBool("streamer_mode")));
         items.add(UItem.asCheck(ID_STREAMER_CAPTURE, getString(R.string.OxStreamerCapture)).setChecked(OxConfig.getInt("streamer_capture") != 0));
         if (OxConfig.getBool("streamer_mode")) {
+            items.add(UItem.asCheck(ID_STREAMER_OWN_NAME, getString(R.string.OxStreamerOwnName)).setChecked(OxConfig.getBool("streamer_name")));
+            items.add(UItem.asCheck(ID_STREAMER_OWN_AVATAR, getString(R.string.OxStreamerOwnAvatar)).setChecked(OxConfig.getBool("streamer_avatar")));
             final int phoneMode = OxConfig.getInt("streamer_phone");
             items.add(UItem.asButton(ID_STREAMER_PHONE, getString(R.string.OxStreamerPhone),
                 getString(phoneMode == 0 ? R.string.OxStreamerUnknownNumber : phoneMode == 1 ? R.string.OxStreamerMasked : R.string.OxStreamerShown)));
@@ -691,6 +695,11 @@ public class OxSettingsActivity extends UniversalFragment {
                     break;
                 }
                 OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
+                listView.adapter.update(true);
+                break;
+            case ID_STREAMER_OWN_NAME:
+            case ID_STREAMER_OWN_AVATAR:
+                OxConfig.toggle(item.id == ID_STREAMER_OWN_NAME ? "streamer_name" : "streamer_avatar");
                 listView.adapter.update(true);
                 break;
             case ID_STREAMER_USERNAME:

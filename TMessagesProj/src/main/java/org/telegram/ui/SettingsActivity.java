@@ -525,15 +525,21 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (avatarUploadingRequest != -1) return;
 
         avatarDrawable.setInfo(user);
-        avatarView.setForUserOrChat(user, avatarDrawable);
-        titleView.setText(UserObject.getUserName(user));
+        final boolean oxStreamer = org.oxdesktop.OxStreamer.active();
+        if (oxStreamer && org.oxdesktop.OxConfig.getBool("streamer_avatar")) {
+            avatarDrawable.setAvatarType(org.telegram.ui.Components.AvatarDrawable.AVATAR_TYPE_ANONYMOUS); // oxDesktop streamer mode
+            avatarView.setImage(null, null, avatarDrawable, user);
+        } else {
+            avatarView.setForUserOrChat(user, avatarDrawable);
+        }
+        titleView.setText(oxStreamer && org.oxdesktop.OxConfig.getBool("streamer_name") ? org.oxdesktop.OxStreamer.MASK : UserObject.getUserName(user));
         final StringBuilder sb = new StringBuilder();
         if (user != null) {
             sb.append(org.oxdesktop.OxProfile.ownPhone(PhoneFormat.getInstance().format("+" + user.phone)));
         }
         final String username = UserObject.getPublicUsername(user);
         if (username != null) {
-            sb.append(" • @").append(username);
+            sb.append(" • ").append(org.oxdesktop.OxProfile.hideOwnUsername() ? org.oxdesktop.OxStreamer.MASK : "@" + username);
         }
         subtitleView.setText(sb);
 

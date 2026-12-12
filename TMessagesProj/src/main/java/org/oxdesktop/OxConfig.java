@@ -107,6 +107,8 @@ public final class OxConfig {
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_phone", 0);
         DEFAULTS.put("streamer_username", 0);
+        DEFAULTS.put("streamer_name", true);
+        DEFAULTS.put("streamer_avatar", true);
         DEFAULTS.put("streamer_shown", "");
         DEFAULTS.put("streamer_hidden", "");
         DEFAULTS.put("feed_include_archived", true);

@@ -12408,4 +12408,6 @@
     <string name="OxFeedShowHidden">Show Hidden Channels Again</string>
     <string name="OxFeedInfo">Latest posts of your channels</string>
     <string name="OxFeedInMenu">Show in Settings</string>
+    <string name="OxStreamerOwnName">Hide Your Name</string>
+    <string name="OxStreamerOwnAvatar">Hide Your Avatar</string>
 </resources>

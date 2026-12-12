@@ -496,4 +496,6 @@
     <string name="OxFeedShowHidden">Вернуть скрытые каналы</string>
     <string name="OxFeedInfo">Последние посты ваших каналов</string>
     <string name="OxFeedInMenu">Показывать в настройках</string>
+    <string name="OxStreamerOwnName">Скрывать ваше имя</string>
+    <string name="OxStreamerOwnAvatar">Скрывать ваш аватар</string>
 </resources>
