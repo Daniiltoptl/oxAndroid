@@ -85,6 +85,9 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_LINK_DEVELOPER = 81;
     private static final int ID_LINK_CHANNEL = 82;
     private static final int ID_LINK_CHANGELOG = 83;
+    private static final int ID_PAUSE_VIDEO = 84;
+    private static final int ID_PAUSE_VOICE = 85;
+    private static final int ID_PAUSE_ROUND = 86;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -153,6 +156,12 @@ public class OxSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
+
+        items.add(UItem.asHeader(getString(R.string.OxPauseMinimize)));
+        items.add(UItem.asCheck(ID_PAUSE_VIDEO, getString(R.string.OxPauseVideo)).setChecked(OxConfig.getBool("pause_on_minimize_video")));
+        items.add(UItem.asCheck(ID_PAUSE_VOICE, getString(R.string.OxPauseVoice)).setChecked(OxConfig.getBool("pause_on_minimize_voice")));
+        items.add(UItem.asCheck(ID_PAUSE_ROUND, getString(R.string.OxPauseRound)).setChecked(OxConfig.getBool("pause_on_minimize_round")));
+        items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.OxHideReactions)));
         items.add(UItem.asCheck(ID_HIDE_REACT_PM, getString(R.string.OxHideReactionsPrivate)).setChecked(OxConfig.getBool("hide_reactions_private")));
@@ -486,6 +495,12 @@ public class OxSettingsActivity extends UniversalFragment {
                 }
                 OxConfig.toggle(OxConfig.KEY_EXTERA_BADGES);
                 OxBadges.onSettingsChanged();
+                listView.adapter.update(true);
+                break;
+            case ID_PAUSE_VIDEO:
+            case ID_PAUSE_VOICE:
+            case ID_PAUSE_ROUND:
+                OxConfig.toggle(item.id == ID_PAUSE_VIDEO ? "pause_on_minimize_video" : item.id == ID_PAUSE_VOICE ? "pause_on_minimize_voice" : "pause_on_minimize_round");
                 listView.adapter.update(true);
                 break;
             case ID_LINK_DEVELOPER:

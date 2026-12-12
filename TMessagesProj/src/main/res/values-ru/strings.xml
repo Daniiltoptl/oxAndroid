@@ -405,4 +405,8 @@
     <string name="OxDeveloper">Разработчик</string>
     <string name="OxChannel">Канал</string>
     <string name="OxChangelog">Список изменений</string>
+    <string name="OxPauseMinimize">Пауза при сворачивании</string>
+    <string name="OxPauseVideo">Видео</string>
+    <string name="OxPauseVoice">Голосовые сообщения</string>
+    <string name="OxPauseRound">Видеосообщения</string>
 </resources>
