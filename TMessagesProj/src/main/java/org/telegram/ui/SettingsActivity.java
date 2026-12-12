@@ -1209,7 +1209,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             final Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
             emojiStatusDrawable.setColor(Theme.getColor(Theme.key_profile_verifiedBackground, resourcesProvider));
-            if (emojiStatusId != null) {
+            if (org.oxdesktop.OxConfig.getBool("hide_status")) {
+                emojiStatusDrawable.set((Drawable) null, false); // oxDesktop hide_status
+            } else if (emojiStatusId != null) {
                 emojiStatusDrawable.set(emojiStatusId, false);
             } else if (user != null && user.premium) {
                 emojiStatusDrawable.set(getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate(), false);

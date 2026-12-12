@@ -509,4 +509,5 @@
     <string name="OxStaticReactions">Фиксированное меню реакций</string>
     <string name="OxStaticReactionsList">Реакции (через запятую)</string>
     <string name="OxGifBot">Бот для поиска GIF</string>
+    <string name="OxHideStatus">Скрывать свой статус в аккаунтах</string>
 </resources>
