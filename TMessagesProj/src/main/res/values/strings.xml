@@ -12474,4 +12474,5 @@
     <string name="OxAiImageFailed">Could not read the image</string>
     <string name="OxQueueReply">Reply to Messages Being Sent</string>
     <string name="OxQueueReplyBadge">Reply (send queue)</string>
+    <string name="OxQuickRow">Quick Actions Row in the Message Menu</string>
 </resources>

@@ -11142,6 +11142,65 @@ public class ChatActivity extends BaseFragment implements
     }
 
     /** oxDesktop menu_details: ids, dates and file info of a message. */
+    /**
+     * oxDesktop menu_quick_row / menu_quick_items: the chosen actions (up to 5) as a row of icons at the top of the
+     * message menu. Returns the indexes of the items moved there.
+     */
+    private java.util.HashSet<Integer> oxAddQuickRow(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, ArrayList<Integer> options, ArrayList<Integer> icons, ArrayList<CharSequence> items) {
+        final java.util.HashSet<Integer> used = new java.util.HashSet<>();
+        if (!org.oxdesktop.OxConfig.getBool("menu_quick_row") || getParentActivity() == null) {
+            return used;
+        }
+        final android.widget.LinearLayout row = new android.widget.LinearLayout(getParentActivity());
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        for (String id : org.oxdesktop.OxConfig.getString("menu_quick_items").split(",")) {
+            if (used.size() >= 5) {
+                break;
+            }
+            final int[] wanted;
+            switch (id.trim()) {
+                case "reply": wanted = new int[]{OPTION_REPLY}; break;
+                case "delete": wanted = new int[]{OPTION_DELETE}; break;
+                case "copy": wanted = new int[]{OPTION_COPY}; break;
+                case "forward": wanted = new int[]{OPTION_FORWARD}; break;
+                case "pin": wanted = new int[]{OPTION_PIN, OPTION_UNPIN}; break;
+                case "edit": wanted = new int[]{OPTION_EDIT}; break;
+                default: continue;
+            }
+            int index = -1;
+            for (int i = 0; i < options.size() && index < 0; i++) {
+                for (int w : wanted) {
+                    if (options.get(i) == w && !used.contains(i)) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+            if (index < 0) {
+                continue;
+            }
+            used.add(index);
+            final int option = options.get(index);
+            final android.widget.ImageView button = new android.widget.ImageView(getParentActivity());
+            button.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+            button.setImageResource(icons.get(index));
+            button.setColorFilter(new android.graphics.PorterDuffColorFilter(getThemedColor(option == OPTION_DELETE ? Theme.key_text_RedRegular : Theme.key_actionBarDefaultSubmenuItemIcon), android.graphics.PorterDuff.Mode.SRC_IN));
+            button.setBackground(Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector), Theme.RIPPLE_MASK_CIRCLE_20DP));
+            button.setContentDescription(items.get(index));
+            button.setOnClickListener(v -> {
+                if (selectedObject != null) {
+                    processSelectedOption(option);
+                }
+            });
+            row.addView(button, LayoutHelper.createLinear(0, 44, 1f));
+        }
+        if (!used.isEmpty()) {
+            popupLayout.addView(row, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 44));
+            popupLayout.addView(new ActionBarPopupWindow.GapView(getParentActivity(), themeDelegate), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
+        }
+        return used;
+    }
+
     private void oxShowMessageDetails(MessageObject mo) {
         if (mo == null || mo.messageOwner == null || getParentActivity() == null) {
             return;
@@ -33802,9 +33861,13 @@ public class ChatActivity extends BaseFragment implements
                 }
                 scrimPopupWindowItems = new ActionBarMenuSubItem[items.size()];
                 scrimPopupRedItem = null;
+                final java.util.HashSet<Integer> oxQuick = oxAddQuickRow(popupLayout, options, icons, items); // oxDesktop menu_quick_row
                 for (int a = 0, N = items.size(); a < N; a++) {
                     final Integer option = options.get(a);
                     if (option == OPTION_DELETE && showWelcomeMessageRevertOption(selectedObject)) {
+                        continue;
+                    }
+                    if (oxQuick.contains(a)) {
                         continue;
                     }
 

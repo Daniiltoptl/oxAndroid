@@ -131,6 +131,8 @@ public final class OxConfig {
         DEFAULTS.put("menu_history", true);
         DEFAULTS.put("menu_ip_info", true);
         DEFAULTS.put("queue_reply", true);
+        DEFAULTS.put("menu_quick_row", false);
+        DEFAULTS.put("menu_quick_items", "reply,delete,copy,forward,pin");
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");
