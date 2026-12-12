@@ -98,6 +98,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_MENU_DETAILS = 95;
     private static final int ID_MENU_COPY_PHOTO = 96;
     private static final int ID_MENU_CLEAN_LINK = 97;
+    private static final int ID_PITCH = 98;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -199,6 +200,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_PAUSE_VOICE, getString(R.string.OxPauseVoice)).setChecked(OxConfig.getBool("pause_on_minimize_voice")));
         items.add(UItem.asCheck(ID_PAUSE_ROUND, getString(R.string.OxPauseRound)).setChecked(OxConfig.getBool("pause_on_minimize_round")));
         items.add(UItem.asShadow(null));
+        items.add(UItem.asCheck(ID_PITCH, getString(R.string.OxPitchPreserved)).setChecked(OxConfig.getBool("pitch_preserved_speed")));
+        items.add(UItem.asShadow(getString(R.string.OxPitchPreservedInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxHideReactions)));
         items.add(UItem.asCheck(ID_HIDE_REACT_PM, getString(R.string.OxHideReactionsPrivate)).setChecked(OxConfig.getBool("hide_reactions_private")));
@@ -593,6 +596,10 @@ public class OxSettingsActivity extends UniversalFragment {
                     break;
                 }
                 OxConfig.toggle(item.id == ID_OCR_ENABLED ? "ocr_enabled" : "ocr_show_button");
+                listView.adapter.update(true);
+                break;
+            case ID_PITCH:
+                OxConfig.toggle("pitch_preserved_speed");
                 listView.adapter.update(true);
                 break;
             case ID_PAUSE_VIDEO:

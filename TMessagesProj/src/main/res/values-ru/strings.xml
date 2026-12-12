@@ -450,4 +450,6 @@
     <string name="OxMenuCopyPhoto">«Копировать фото» в меню сообщения</string>
     <string name="OxCopyCleanLink">Копировать чистую ссылку</string>
     <string name="OxMenuCleanLink">«Копировать чистую ссылку» для ссылок</string>
+    <string name="OxPitchPreserved">Качественное ускорение звука</string>
+    <string name="OxPitchPreservedInfo">Сохраняет естественную тональность голоса при ускорении аудио и голосовых. Если выключить, при ускорении тон тоже повышается.</string>
 </resources>

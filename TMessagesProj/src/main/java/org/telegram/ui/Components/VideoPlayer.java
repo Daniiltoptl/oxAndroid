@@ -1483,7 +1483,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     public void setPlaybackSpeed(float speed) {
         try {
             if (player != null) {
-                player.setPlaybackParameters(new PlaybackParameters(speed, speed > 1.0f ? 0.98f : 1.0f));
+                player.setPlaybackParameters(new PlaybackParameters(speed, org.oxdesktop.OxConfig.getBool("pitch_preserved_speed") ? (speed > 1.0f ? 0.98f : 1.0f) : speed));
             }
         } catch (Exception ignore) {}
     }

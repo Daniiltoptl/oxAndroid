@@ -12362,4 +12362,6 @@
     <string name="OxMenuCopyPhoto">\"Copy Photo\" in message menu</string>
     <string name="OxCopyCleanLink">Copy Clean Link</string>
     <string name="OxMenuCleanLink">\"Copy Clean Link\" for links</string>
+    <string name="OxPitchPreserved">High-Quality Time-Stretch</string>
+    <string name="OxPitchPreservedInfo">Preserves natural voice pitch when speeding up audio and voice messages. When off, faster playback also raises the pitch.</string>
 </resources>
