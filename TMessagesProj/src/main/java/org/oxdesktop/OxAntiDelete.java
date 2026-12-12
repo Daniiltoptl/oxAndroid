@@ -90,6 +90,40 @@ public final class OxAntiDelete {
         return true;
     }
 
+    /**
+     * Quote of a deleted message for a reply (desktop quote_deleted_text / quote_deleted_author): the server
+     * no longer has the original, so the reply carries up to 128 characters of the kept text instead.
+     * Returns null when nothing should be quoted.
+     */
+    public static String replyQuote(MessageObject message) {
+        if (!OxConfig.getBool("quote_deleted_text") || message == null || message.messageOwner == null) {
+            return null;
+        }
+        String text = message.messageOwner.message;
+        if (TextUtils.isEmpty(text)) {
+            return null;
+        }
+        text = text.trim();
+        if (text.length() > 128) {
+            text = text.substring(0, 127) + "\u2026";
+        }
+        if (OxConfig.getBool("quote_deleted_author")) {
+            final org.telegram.messenger.MessagesController controller = org.telegram.messenger.MessagesController.getInstance(message.currentAccount);
+            final long fromId = message.getFromChatId();
+            String author = null;
+            if (fromId > 0) {
+                author = org.telegram.messenger.UserObject.getUserName(controller.getUser(fromId));
+            } else if (fromId < 0) {
+                final org.telegram.tgnet.TLRPC.Chat chat = controller.getChat(-fromId);
+                author = chat != null ? chat.title : null;
+            }
+            if (!TextUtils.isEmpty(author)) {
+                text = author + ": " + text;
+            }
+        }
+        return text;
+    }
+
     public static boolean isDeleted(MessageObject message) {
         if (message == null || message.messageOwner == null || message.getId() <= 0) {
             return false;

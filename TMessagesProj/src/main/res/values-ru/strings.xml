@@ -512,4 +512,7 @@
     <string name="OxHideStatus">Скрывать свой статус в аккаунтах</string>
     <string name="OxOriginalQuality">Видео в исходном качестве</string>
     <string name="OxTranslateProvider">Сервис перевода</string>
+    <string name="OxQuoteDeletedText">Цитировать текст удалённого сообщения</string>
+    <string name="OxQuoteDeletedAuthor">Добавлять имя автора</string>
+    <string name="OxQuoteDeletedQuoted">Текст удалённого сообщения добавлен как цитата; ссылка на оригинал не отправлена.</string>
 </resources>

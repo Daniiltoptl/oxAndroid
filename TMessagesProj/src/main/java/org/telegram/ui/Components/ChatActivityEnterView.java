@@ -12354,7 +12354,30 @@ public class ChatActivityEnterView extends FrameLayout implements
                 if (replyToTopMsg == null && replyingTopMessage != null) {
                     replyToTopMsg = replyingTopMessage;
                 }
-                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message[0].toString(), dialog_id, replyingMessageObject, replyToTopMsg, messageWebPage, messageWebPageSearch, entities, null, null, notify, scheduleDate, scheduleRepeatPeriod, sendAnimationData, updateStickersOrder);
+                MessageObject oxReplyTo = replyingMessageObject;
+                if (oxReplyTo != null && oxReplyTo != replyToTopMsg && org.oxdesktop.OxAntiDelete.isDeleted(oxReplyTo)) {
+                    // oxDesktop quote_deleted: the original is gone on the server, quote its kept text instead
+                    oxReplyTo = replyToTopMsg;
+                    final String quote = start == 0 ? org.oxdesktop.OxAntiDelete.replyQuote(replyingMessageObject) : null;
+                    if (quote != null) {
+                        final int shift = quote.length() + 1;
+                        if (entities == null) {
+                            entities = new ArrayList<>();
+                        }
+                        for (TLRPC.MessageEntity entity : entities) {
+                            entity.offset += shift;
+                        }
+                        final TLRPC.TL_messageEntityBlockquote blockquote = new TLRPC.TL_messageEntityBlockquote();
+                        blockquote.offset = 0;
+                        blockquote.length = quote.length();
+                        entities.add(0, blockquote);
+                        message[0] = quote + "\n" + message[0];
+                        if (parentFragment != null) {
+                            BulletinFactory.of(parentFragment).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.OxQuoteDeletedQuoted)).show();
+                        }
+                    }
+                }
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message[0].toString(), dialog_id, oxReplyTo, replyToTopMsg, messageWebPage, messageWebPageSearch, entities, null, null, notify, scheduleDate, scheduleRepeatPeriod, sendAnimationData, updateStickersOrder);
                 params.sendMessageChatArguments = parentFragment != null ? parentFragment.getMessageChatSendParams() : null;
                 params.effect_id = effectId;
                 params.payStars = payStars;
