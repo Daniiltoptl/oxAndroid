@@ -1457,4 +1457,5 @@
     <string name="OxStreamerAlwaysHide">Siempre ocultar</string>
     <string name="OxStreamerAlwaysShow">Siempre mostrar</string>
     <string name="OxStreamerByType">Por tipo de chat</string>
+    <string name="OxBugHelperSetting">Ayudante de reportes de bugs</string>
 </resources>
