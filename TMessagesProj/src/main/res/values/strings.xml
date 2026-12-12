@@ -12429,4 +12429,7 @@
     <string name="OxQuoteDeletedQuoted">The deleted message\'s text was added as a quote; no link to the original was sent.</string>
     <string name="OxStreamerFull">Hide Everything</string>
     <string name="OxStreamerProfile">Hide Your Profile Details</string>
+    <string name="OxFeedCounter">Unread Counter</string>
+    <string name="OxFeedUnread_one">%1$d unread post</string>
+    <string name="OxFeedUnread_other">%1$d unread posts</string>
 </resources>

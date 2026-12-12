@@ -517,4 +517,9 @@
     <string name="OxQuoteDeletedQuoted">Текст удалённого сообщения добавлен как цитата; ссылка на оригинал не отправлена.</string>
     <string name="OxStreamerFull">Скрывать всё</string>
     <string name="OxStreamerProfile">Скрывать данные профиля</string>
+    <string name="OxFeedCounter">Счётчик непрочитанного</string>
+    <string name="OxFeedUnread_one">%1$d непрочитанный пост</string>
+    <string name="OxFeedUnread_few">%1$d непрочитанных поста</string>
+    <string name="OxFeedUnread_many">%1$d непрочитанных постов</string>
+    <string name="OxFeedUnread_other">%1$d непрочитанных поста</string>
 </resources>

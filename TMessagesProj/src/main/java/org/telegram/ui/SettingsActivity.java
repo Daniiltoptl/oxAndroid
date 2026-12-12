@@ -803,7 +803,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         // oxDesktop section
         items.add(SettingCell.Factory.of(100, 0xFFF96A2A, 0xFFDC3319, R.drawable.ox_settings_glyph, getString(R.string.OxSettings), getString(R.string.OxSettingsInfo)));
         if (org.oxdesktop.OxConfig.getBool("feed_in_menu")) {
-            items.add(SettingCell.Factory.of(101, 0xFF5BB0F5, 0xFF3A87DF, R.drawable.msg_channel, getString(R.string.OxFeed), getString(R.string.OxFeedInfo)));
+            final int oxFeedUnread = org.oxdesktop.ui.OxFeedActivity.unreadCount(currentAccount);
+            items.add(SettingCell.Factory.of(101, 0xFF5BB0F5, 0xFF3A87DF, R.drawable.msg_channel, getString(R.string.OxFeed),
+                oxFeedUnread > 0 ? LocaleController.formatPluralString("OxFeedUnread", oxFeedUnread) : getString(R.string.OxFeedInfo)));
         }
         items.add(UItem.asShadow(null));
 

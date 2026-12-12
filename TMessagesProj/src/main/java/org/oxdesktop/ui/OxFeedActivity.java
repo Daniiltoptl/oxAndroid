@@ -148,6 +148,31 @@ public class OxFeedActivity extends BaseFragment {
         OxConfig.setString("feed_hidden", sb.toString());
     }
 
+    /** Desktop feed_unread_counter: unread posts in the feed's channels, 0 when the counter is off. */
+    public static int unreadCount(int account) {
+        if (!OxConfig.getBool("feed_unread_counter")) {
+            return 0;
+        }
+        final boolean archived = OxConfig.getBool("feed_include_archived");
+        final org.telegram.messenger.MessagesController controller = org.telegram.messenger.MessagesController.getInstance(account);
+        int count = 0;
+        int channels = 0;
+        for (TLRPC.Dialog d : new ArrayList<>(controller.getAllDialogs())) {
+            if (d == null || d.id >= 0 || (!archived && d.folder_id == 1)) {
+                continue;
+            }
+            final TLRPC.Chat chat = controller.getChat(-d.id);
+            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id)) {
+                continue;
+            }
+            count += Math.max(0, d.unread_count);
+            if (++channels >= MAX_CHANNELS) {
+                break;
+            }
+        }
+        return count;
+    }
+
     private ArrayList<TLRPC.Chat> channels() {
         final boolean archived = OxConfig.getBool("feed_include_archived");
         final ArrayList<TLRPC.Chat> result = new ArrayList<>();

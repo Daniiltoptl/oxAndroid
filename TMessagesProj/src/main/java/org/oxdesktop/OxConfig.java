@@ -115,6 +115,7 @@ public final class OxConfig {
         DEFAULTS.put("feed_include_archived", true);
         DEFAULTS.put("feed_hidden", "");
         DEFAULTS.put("feed_in_menu", true);
+        DEFAULTS.put("feed_unread_counter", true);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");
