@@ -12404,4 +12404,6 @@
     <string name="OxStreamerByType">By Chat Type</string>
     <string name="OxStreamerAlwaysShow">Always Show</string>
     <string name="OxStreamerAlwaysHide">Always Hide</string>
+    <string name="OxFeedHideChannel">Hide Channel from Feed</string>
+    <string name="OxFeedShowHidden">Show Hidden Channels Again</string>
 </resources>

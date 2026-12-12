@@ -110,6 +110,7 @@ public final class OxConfig {
         DEFAULTS.put("streamer_shown", "");
         DEFAULTS.put("streamer_hidden", "");
         DEFAULTS.put("feed_include_archived", true);
+        DEFAULTS.put("feed_hidden", "");
         DEFAULTS.put("ai_chat_provider", 0);
         DEFAULTS.put("ai_chat_key", "");
         DEFAULTS.put("ai_chat_model", 0);

@@ -492,4 +492,6 @@
     <string name="OxStreamerByType">По типу чата</string>
     <string name="OxStreamerAlwaysShow">Всегда показывать</string>
     <string name="OxStreamerAlwaysHide">Всегда скрывать</string>
+    <string name="OxFeedHideChannel">Скрыть канал из ленты</string>
+    <string name="OxFeedShowHidden">Вернуть скрытые каналы</string>
 </resources>

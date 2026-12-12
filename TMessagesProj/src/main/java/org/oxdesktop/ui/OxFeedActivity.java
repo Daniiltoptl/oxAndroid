@@ -87,6 +87,24 @@ public class OxFeedActivity extends BaseFragment {
             args.putInt("message_id", mo.getId());
             presentFragment(new ChatActivity(args));
         });
+        listView.setOnItemLongClickListener((view, position) -> {
+            if (position < 0 || position >= posts.size() || getParentActivity() == null) {
+                return false;
+            }
+            final long channelId = -posts.get(position).getDialogId();
+            showDialog(new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                .setItems(new CharSequence[]{getString(R.string.OxFeedHideChannel)}, (d, which) -> {
+                    setHidden(channelId, true);
+                    for (int i = posts.size() - 1; i >= 0; i--) {
+                        if (-posts.get(i).getDialogId() == channelId) {
+                            posts.remove(i);
+                        }
+                    }
+                    updateViews(false);
+                })
+                .create());
+            return true;
+        });
         root.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         emptyView = new TextView(context);
@@ -105,6 +123,31 @@ public class OxFeedActivity extends BaseFragment {
         return fragmentView;
     }
 
+    /** feed_hidden: comma-separated channel ids left out of the feed. */
+    static boolean isHidden(long channelId) {
+        for (String item : OxConfig.getString("feed_hidden").split(",")) {
+            if (item.trim().equals(String.valueOf(channelId))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static void setHidden(long channelId, boolean hidden) {
+        final StringBuilder sb = new StringBuilder();
+        for (String item : OxConfig.getString("feed_hidden").split(",")) {
+            final String t = item.trim();
+            if (t.isEmpty() || t.equals(String.valueOf(channelId))) {
+                continue;
+            }
+            sb.append(sb.length() > 0 ? "," : "").append(t);
+        }
+        if (hidden) {
+            sb.append(sb.length() > 0 ? "," : "").append(channelId);
+        }
+        OxConfig.setString("feed_hidden", sb.toString());
+    }
+
     private ArrayList<TLRPC.Chat> channels() {
         final boolean archived = OxConfig.getBool("feed_include_archived");
         final ArrayList<TLRPC.Chat> result = new ArrayList<>();
@@ -114,7 +157,7 @@ public class OxFeedActivity extends BaseFragment {
                 continue;
             }
             final TLRPC.Chat chat = getMessagesController().getChat(-d.id);
-            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat)) {
+            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id)) {
                 continue;
             }
             result.add(chat);
