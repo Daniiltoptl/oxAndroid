@@ -126,6 +126,8 @@ public final class OxConfig {
         DEFAULTS.put("poll_results_before_voting", false);
         DEFAULTS.put("sender_mini_avatars", false);
         DEFAULTS.put("inline_math", true);
+        DEFAULTS.put("feed_categories", "");
+        DEFAULTS.put("feed_category", 0);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");

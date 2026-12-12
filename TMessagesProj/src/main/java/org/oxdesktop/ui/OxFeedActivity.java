@@ -48,6 +48,7 @@ public class OxFeedActivity extends BaseFragment {
     private static final int PER_CHANNEL = 10;
     private static final int MAX_POSTS = 300;
     private static final int MENU_REFRESH = 1;
+    private static final int MENU_CATEGORIES = 2;
 
     private final ArrayList<MessageObject> posts = new ArrayList<>();
     private RecyclerListView listView;
@@ -60,7 +61,9 @@ public class OxFeedActivity extends BaseFragment {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         actionBar.setAllowOverlayTitle(true);
         actionBar.setTitle(getString(R.string.OxFeed));
+        actionBar.createMenu().addItem(MENU_CATEGORIES, R.drawable.msg_folders);
         actionBar.createMenu().addItem(MENU_REFRESH, R.drawable.msg_retry);
+        updateSubtitle();
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -68,6 +71,11 @@ public class OxFeedActivity extends BaseFragment {
                     finishFragment();
                 } else if (id == MENU_REFRESH) {
                     load();
+                } else if (id == MENU_CATEGORIES) {
+                    OxFeedCategories.showMenu(OxFeedActivity.this, () -> {
+                        updateSubtitle();
+                        load();
+                    });
                 }
             }
         });
@@ -123,6 +131,11 @@ public class OxFeedActivity extends BaseFragment {
         return fragmentView;
     }
 
+    private void updateSubtitle() {
+        final OxFeedCategories.Category category = OxFeedCategories.current();
+        actionBar.setSubtitle(category != null ? OxFeedCategories.title(category) : null);
+    }
+
     /** feed_hidden: comma-separated channel ids left out of the feed. */
     static boolean isHidden(long channelId) {
         for (String item : OxConfig.getString("feed_hidden").split(",")) {
@@ -162,7 +175,7 @@ public class OxFeedActivity extends BaseFragment {
                 continue;
             }
             final TLRPC.Chat chat = controller.getChat(-d.id);
-            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id)) {
+            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id) || !OxFeedCategories.allows(chat.id)) {
                 continue;
             }
             count += Math.max(0, d.unread_count);
@@ -182,7 +195,7 @@ public class OxFeedActivity extends BaseFragment {
                 continue;
             }
             final TLRPC.Chat chat = getMessagesController().getChat(-d.id);
-            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id)) {
+            if (chat == null || !ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.isNotInChat(chat) || isHidden(chat.id) || !OxFeedCategories.allows(chat.id)) {
                 continue;
             }
             result.add(chat);

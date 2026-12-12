@@ -538,4 +538,10 @@
     <string name="OxPollResultsBeforeVoting">Результаты опросов до голосования</string>
     <string name="OxSenderMiniAvatars">Мини-аватары отправителя</string>
     <string name="OxInlineMath">Вычисления в поле ввода</string>
+    <string name="OxFeedCategories">Категории</string>
+    <string name="OxFeedAllChannels">Все каналы</string>
+    <string name="OxFeedCategoryNew">Новая категория</string>
+    <string name="OxFeedCategoryEdit">Изменение категории</string>
+    <string name="OxFeedCategoryDelete">Удалить категорию</string>
+    <string name="OxFeedCategoryName">Название категории</string>
 </resources>

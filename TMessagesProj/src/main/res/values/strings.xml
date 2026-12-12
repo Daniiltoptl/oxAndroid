@@ -12448,4 +12448,10 @@
     <string name="OxPollResultsBeforeVoting">Poll Results Before Voting</string>
     <string name="OxSenderMiniAvatars">Sender Avatars in the Chat List</string>
     <string name="OxInlineMath">Calculations in the Message Field</string>
+    <string name="OxFeedCategories">Categories</string>
+    <string name="OxFeedAllChannels">All Channels</string>
+    <string name="OxFeedCategoryNew">New Category</string>
+    <string name="OxFeedCategoryEdit">Edit Category</string>
+    <string name="OxFeedCategoryDelete">Delete Category</string>
+    <string name="OxFeedCategoryName">Category name</string>
 </resources>
