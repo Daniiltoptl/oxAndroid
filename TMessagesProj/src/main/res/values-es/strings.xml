@@ -1460,4 +1460,12 @@
     <string name="OxBugHelperSetting">Ayudante de reportes de bugs</string>
     <string name="OxStreamerFull">Ocultar todo</string>
     <string name="OxSystemEmoji">Usar emojis del sistema</string>
+    <string name="OxFeedAllChannels">Todos los canales</string>
+    <string name="OxFeedCategories">Categorías</string>
+    <string name="OxFeedCategoryEdit">Editar categoría</string>
+    <string name="OxFeedCategoryName">Nombre de la categoría</string>
+    <string name="OxFeedCategoryNew">Nueva categoría</string>
+    <string name="OxUpdateInstall">Descargar e instalar</string>
+    <string name="OxWizardFinish">Finalizar</string>
+    <string name="OxWizardSetup">Configurar</string>
 </resources>
