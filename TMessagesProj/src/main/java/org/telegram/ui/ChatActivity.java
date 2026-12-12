@@ -29719,6 +29719,10 @@ public class ChatActivity extends BaseFragment implements
                     }
                     showBottomOverlayProgress(false, bottomOverlayProgress.getTag() != null);
                     if (channelMembershipRequest) showBottomOverlayProgress(true, false);
+                    if (org.oxdesktop.OxConfig.getInt("bottom_button") == 2 && !isNewsChannel() && ChatObject.isChannelAndNotMegaGroup(currentChat)) {
+                        bottomOverlayChatText.setVisibility(View.INVISIBLE); // oxDesktop bottom_button: hidden
+                        bottomOverlayChatText.setEnabled(false);
+                    }
                     showGiftButton = chatInfo != null && chatInfo.stargifts_available;
                     showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                 } else if (forumTopic != null && forumTopic.closed) {

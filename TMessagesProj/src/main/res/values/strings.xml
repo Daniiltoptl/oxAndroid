@@ -12479,4 +12479,5 @@
     <string name="OxStickerTimeDefault">Default</string>
     <string name="OxStickerTimeSide">Beside</string>
     <string name="OxStickerTimeHiddenShort">Hidden</string>
+    <string name="OxBottomHidden">Hidden</string>
 </resources>

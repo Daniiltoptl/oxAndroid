@@ -184,7 +184,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxFilterZalgoInfo)));
         items.add(UItem.asCheck(ID_NO_NOTIFY_DELAY, getString(R.string.OxNoNotifyDelay)).setChecked(OxConfig.getBool("disable_notification_delay")));
         items.add(UItem.asCheck(ID_REMOVE_TAIL, getString(R.string.OxRemoveTail)).setChecked(OxConfig.getBool("remove_message_tail")));
-        items.add(UItem.asButton(ID_BOTTOM_BUTTON, getString(R.string.OxBottomButton), getString(OxConfig.getInt("bottom_button") == 1 ? R.string.OxBottomDiscuss : R.string.OxBottomMute)));
+        items.add(UItem.asButton(ID_BOTTOM_BUTTON, getString(R.string.OxBottomButton), getString(OxConfig.getInt("bottom_button") == 2 ? R.string.OxBottomHidden : OxConfig.getInt("bottom_button") == 1 ? R.string.OxBottomDiscuss : R.string.OxBottomMute)));
         items.add(UItem.asCheck(ID_ONLINE_DOT, getString(R.string.OxOnlineIndicator)).setChecked(OxConfig.getBool("online_indicator")));
         items.add(UItem.asButton(ID_FOLDER_COUNTER, getString(R.string.OxFolderCounter), getString(OxConfig.getInt("folder_counter") == 1 ? R.string.OxCounterUnmuted : R.string.OxCounterAll)));
         items.add(UItem.asCheck(ID_HIDE_ALL_CHATS, getString(R.string.OxHideAllChats)).setChecked(OxConfig.getBool("hide_all_chats")));
@@ -744,7 +744,7 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             case ID_BOTTOM_BUTTON:
-                OxConfig.setInt("bottom_button", OxConfig.getInt("bottom_button") == 1 ? 0 : 1);
+                OxConfig.setInt("bottom_button", (OxConfig.getInt("bottom_button") + 1) % 3);
                 listView.adapter.update(true);
                 break;
             case ID_FOLDER_COUNTER:
