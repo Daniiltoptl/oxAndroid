@@ -1737,6 +1737,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int chat_menu_topics_panel = 75;
     private final static int ox_send_as = 76;
     private final static int ox_shot = 77;
+    private final static int ox_streamer = 78;
 
     private final static int id_chat_compose_panel = 1000;
 
@@ -3972,6 +3973,25 @@ public class ChatActivity extends BaseFragment implements
                             BulletinFactory.of(ChatActivity.this).createDownloadBulletin(isMusic ? BulletinFactory.FileType.AUDIOS : BulletinFactory.FileType.UNKNOWNS, count, themeDelegate).show();
                         }
                     });
+                } else if (id == ox_streamer) {
+                    final long did = getDialogId();
+                    final int current = org.oxdesktop.OxStreamer.exception(did);
+                    final CharSequence[] labels = {
+                        (current == 0 ? "✓ " : "") + LocaleController.getString(R.string.OxStreamerByType),
+                        (current == 1 ? "✓ " : "") + LocaleController.getString(R.string.OxStreamerAlwaysShow),
+                        (current == 2 ? "✓ " : "") + LocaleController.getString(R.string.OxStreamerAlwaysHide),
+                    };
+                    showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                        .setTitle(LocaleController.getString(R.string.OxStreamer))
+                        .setItems(labels, (d, which) -> {
+                            org.oxdesktop.OxStreamer.setException(did, which);
+                            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                            if (avatarContainer != null) {
+                                avatarContainer.checkAndUpdateAvatar();
+                            }
+                            updateTitle(false);
+                        })
+                        .create());
                 } else if (id == ox_send_as) {
                     if (chatActivityEnterView != null && !chatActivityEnterView.oxOpenSendAs()) {
                         BulletinFactory.of(ChatActivity.this).createErrorBulletin(LocaleController.getString(R.string.OxSendAsUnavailable)).show();
@@ -4529,6 +4549,9 @@ public class ChatActivity extends BaseFragment implements
 
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+            }
+            if (org.oxdesktop.OxStreamer.active() && chatMode == 0 && (currentChat != null || currentUser != null && !UserObject.isUserSelf(currentUser))) {
+                headerItem.lazilyAddSubItem(ox_streamer, R.drawable.msg_views, LocaleController.getString(R.string.OxStreamer));
             }
             if (currentChat != null && org.oxdesktop.OxConfig.getBool("hide_send_as") && !ChatObject.isMonoForum(currentChat)
                     && (!ChatObject.isChannelAndNotMegaGroup(currentChat) || ChatObject.canSendAsPeers(currentChat))) {

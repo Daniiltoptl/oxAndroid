@@ -12401,4 +12401,7 @@
     <string name="OxFeedEmpty">No posts from your channels yet.</string>
     <string name="OxLyrics">Lyrics</string>
     <string name="OxLyricsNotFound">Lyrics for this track were not found on lrclib.net.</string>
+    <string name="OxStreamerByType">By Chat Type</string>
+    <string name="OxStreamerAlwaysShow">Always Show</string>
+    <string name="OxStreamerAlwaysHide">Always Hide</string>
 </resources>

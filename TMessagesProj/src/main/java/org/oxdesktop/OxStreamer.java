@@ -44,10 +44,63 @@ public final class OxStreamer {
         return null;
     }
 
+    private static boolean listed(String key, long dialogId) {
+        final String list = OxConfig.getString(key);
+        if (list.isEmpty()) {
+            return false;
+        }
+        final String id = String.valueOf(dialogId);
+        for (String item : list.split(",")) {
+            if (id.equals(item.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void setListed(String key, long dialogId, boolean value) {
+        final StringBuilder sb = new StringBuilder();
+        final String id = String.valueOf(dialogId);
+        for (String item : OxConfig.getString(key).split(",")) {
+            final String t = item.trim();
+            if (t.isEmpty() || t.equals(id)) {
+                continue;
+            }
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(t);
+        }
+        if (value) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(id);
+        }
+        OxConfig.setString(key, sb.toString());
+    }
+
+    /** Per-chat exception (desktop streamer_shown / streamer_hidden): 0 by chat type, 1 always shown, 2 always hidden. */
+    public static int exception(long dialogId) {
+        return listed("streamer_shown", dialogId) ? 1 : listed("streamer_hidden", dialogId) ? 2 : 0;
+    }
+
+    public static void setException(long dialogId, int mode) {
+        setListed("streamer_shown", dialogId, mode == 1);
+        setListed("streamer_hidden", dialogId, mode == 2);
+    }
+
     /** part: avatar / name / text */
     public static boolean hide(TLRPC.User user, TLRPC.Chat chat, String part) {
         if (!active()) {
             return false;
+        }
+        final long dialogId = user != null ? user.id : chat != null ? -chat.id : 0;
+        if (dialogId != 0 && (user == null || !UserObject.isUserSelf(user))) {
+            final int exception = exception(dialogId);
+            if (exception != 0) {
+                return exception == 2;
+            }
         }
         final String kind = kind(user, chat);
         return kind != null && OxConfig.getBool("streamer_" + kind + "_" + part);

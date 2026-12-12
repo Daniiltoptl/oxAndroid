@@ -489,4 +489,7 @@
     <string name="OxFeedEmpty">В ваших каналах пока нет постов.</string>
     <string name="OxLyrics">Текст песни</string>
     <string name="OxLyricsNotFound">Текст этой песни не найден на lrclib.net.</string>
+    <string name="OxStreamerByType">По типу чата</string>
+    <string name="OxStreamerAlwaysShow">Всегда показывать</string>
+    <string name="OxStreamerAlwaysHide">Всегда скрывать</string>
 </resources>
