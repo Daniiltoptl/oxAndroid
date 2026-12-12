@@ -15758,6 +15758,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         } else {
             currentTimeString = timeString;
         }
+        if (org.oxdesktop.OxAntiDelete.isDeleted(messageObject)) {
+            currentTimeString = org.oxdesktop.OxAntiDelete.colorMark(currentTimeString); // oxDesktop deleted_mark_color
+        }
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString);
             currentTimeString = StarsIntroActivity.replaceDiamond(currentTimeString, 0.55f, null, 0, dp(-.33f), 1.05f);

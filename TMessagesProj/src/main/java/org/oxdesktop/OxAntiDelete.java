@@ -134,6 +134,26 @@ public final class OxAntiDelete {
         }
     }
 
+    /** deleted_mark_color: paints the mark in a time string; empty = the time color. */
+    public static CharSequence colorMark(CharSequence time) {
+        final String mark = markText();
+        final String color = OxConfig.getString("deleted_mark_color").trim();
+        if (mark.isEmpty() || color.isEmpty() || time == null) {
+            return time;
+        }
+        final int start = time.toString().indexOf(mark);
+        if (start < 0) {
+            return time;
+        }
+        try {
+            final android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(time);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(android.graphics.Color.parseColor(color)), start, start + mark.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return sb;
+        } catch (IllegalArgumentException e) {
+            return time;
+        }
+    }
+
     public static String markText() {
         return OxConfig.getString(KEY_MARK_TEXT);
     }
