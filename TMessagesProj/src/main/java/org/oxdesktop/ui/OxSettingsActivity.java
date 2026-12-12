@@ -101,6 +101,13 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_PITCH = 98;
     private static final int ID_STREAMER_PHONE = 99;
     private static final int ID_STREAMER_USERNAME = 112;
+    private static final int ID_AI_OPEN = 113;
+    private static final int ID_AI_PROVIDER = 114;
+    private static final int ID_AI_KEY = 115;
+    private static final int ID_AI_MODEL = 116;
+    private static final int ID_AI_ROLE = 117;
+    private static final int ID_AI_HISTORY = 118;
+    private static final int ID_AI_URL = 119;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -249,6 +256,21 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_AI_SUMMARIES, getString(R.string.OxAiSummaries)).setChecked(OxConfig.getBool("telegram_ai_summaries")).setEnabled(ai));
         items.add(UItem.asShadow(null));
 
+        items.add(UItem.asHeader(getString(R.string.OxAiChat)));
+        items.add(UItem.asButton(ID_AI_OPEN, getString(R.string.OxAiOpen)));
+        items.add(UItem.asButton(ID_AI_PROVIDER, getString(R.string.OxAiService), org.oxdesktop.OxAi.PROVIDERS[org.oxdesktop.OxAi.provider()]));
+        items.add(UItem.asButton(ID_AI_KEY, getString(R.string.OxAiKey), getString(org.oxdesktop.OxAi.hasKey() ? R.string.OxAiKeySet : R.string.OxAiKeyMissing)));
+        items.add(UItem.asButton(ID_AI_MODEL, getString(R.string.OxAiModel), org.oxdesktop.OxAi.modelName()));
+        if (org.oxdesktop.OxAi.provider() == 5) {
+            final String url = OxConfig.getString(org.oxdesktop.OxAi.KEY_CUSTOM_URL);
+            items.add(UItem.asButton(ID_AI_URL, getString(R.string.OxAiUrl), url.isEmpty() ? getString(R.string.OxAiKeyMissing) : url));
+        }
+        final int role = OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE);
+        items.add(UItem.asButton(ID_AI_ROLE, getString(R.string.OxAiRole), getString(role == 1 ? R.string.OxAiRoleTranslator : role == 2 ? R.string.OxAiRoleEditor : role == 3 ? R.string.OxAiRoleSummary : R.string.OxAiRoleAssistant)));
+        final int history = OxConfig.getInt(org.oxdesktop.OxAi.KEY_HISTORY);
+        items.add(UItem.asButton(ID_AI_HISTORY, getString(R.string.OxAiHistory), getString(history == 0 ? R.string.OxAiHistoryNone : history == 1 ? R.string.OxAiHistory10 : history == 2 ? R.string.OxAiHistory30 : R.string.OxAiHistoryAll)));
+        items.add(UItem.asShadow(getString(R.string.OxAiAbout)));
+
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
         final boolean ghost = OxGhost.enabled();
         items.add(UItem.asCheck(ID_GHOST, getString(R.string.OxGhostMode)).setChecked(ghost));
@@ -346,6 +368,35 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_DISABLE_AI:
                 OxConfig.toggle("disable_telegram_ai");
+                listView.adapter.update(true);
+                break;
+            case ID_AI_OPEN:
+                presentFragment(new OxAiChatActivity());
+                break;
+            case ID_AI_PROVIDER:
+                OxConfig.setInt(org.oxdesktop.OxAi.KEY_PROVIDER, (org.oxdesktop.OxAi.provider() + 1) % org.oxdesktop.OxAi.PROVIDERS.length);
+                listView.adapter.update(true);
+                break;
+            case ID_AI_KEY:
+                showTextDialog(R.string.OxAiKey, org.oxdesktop.OxAi.KEY_API_KEY, 256, true);
+                break;
+            case ID_AI_MODEL:
+                if (org.oxdesktop.OxAi.provider() == 0) {
+                    OxConfig.setInt(org.oxdesktop.OxAi.KEY_MODEL, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_MODEL) + 1) % org.oxdesktop.OxAi.GEMINI_MODELS.length);
+                    listView.adapter.update(true);
+                } else {
+                    showTextDialog(R.string.OxAiModel, org.oxdesktop.OxAi.KEY_CUSTOM_MODEL, 128, false);
+                }
+                break;
+            case ID_AI_URL:
+                showTextDialog(R.string.OxAiUrl, org.oxdesktop.OxAi.KEY_CUSTOM_URL, 512, false);
+                break;
+            case ID_AI_ROLE:
+                OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
+                listView.adapter.update(true);
+                break;
+            case ID_AI_HISTORY:
+                OxConfig.setInt(org.oxdesktop.OxAi.KEY_HISTORY, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_HISTORY) + 1) % 4);
                 listView.adapter.update(true);
                 break;
             case ID_AI_EDITOR:
@@ -644,6 +695,56 @@ public class OxSettingsActivity extends UniversalFragment {
     private static String deletedMarkLabel() {
         final String text = OxConfig.getString(OxAntiDelete.KEY_MARK_TEXT);
         return text.isEmpty() ? getString(R.string.OxDeletedMarkDefault) : text;
+    }
+
+    /** Text setting editor; secret = API key: not prefilled, hidden input, empty keeps the old value. */
+    private void showTextDialog(int title, String key, int maxLength, boolean secret) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final org.telegram.ui.Components.EditTextBoldCursor editText = new org.telegram.ui.Components.EditTextBoldCursor(context);
+        if (!secret) {
+            editText.setText(OxConfig.getString(key));
+        } else {
+            editText.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            editText.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
+            editText.setHint(getString(org.oxdesktop.OxAi.hasKey() ? R.string.OxAiKeySet : R.string.OxAiKeyMissing));
+        }
+        editText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
+        editText.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, getResourceProvider()));
+        editText.setHintTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText, getResourceProvider()));
+        editText.setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, getResourceProvider()));
+        editText.setLineColors(Theme.getColor(Theme.key_windowBackgroundWhiteInputField, getResourceProvider()), Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, getResourceProvider()), Theme.getColor(Theme.key_text_RedRegular, getResourceProvider()));
+        editText.setSingleLine(true);
+        editText.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(maxLength)});
+        editText.setPadding(0, AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8));
+        final android.widget.FrameLayout container = new android.widget.FrameLayout(context);
+        container.addView(editText, org.telegram.ui.Components.LayoutHelper.createFrame(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT, android.view.Gravity.TOP, 24, 8, 24, 8));
+        final AlertDialog.Builder builder = new AlertDialog.Builder(context, getResourceProvider())
+            .setTitle(getString(title))
+            .setView(container)
+            .setPositiveButton(getString(R.string.Save), (d, w) -> {
+                final String value = editText.getText() == null ? "" : editText.getText().toString().trim();
+                if (!secret || !value.isEmpty()) {
+                    OxConfig.setString(key, value);
+                }
+                listView.adapter.update(true);
+            })
+            .setNegativeButton(getString(R.string.Cancel), null);
+        if (secret) {
+            final int provider = org.oxdesktop.OxAi.provider();
+            if (org.oxdesktop.OxAi.KEY_PAGES[provider] != null) {
+                builder.setNeutralButton(getString(R.string.OxAiGetKey), (d, w) -> Browser.openUrl(getContext(), org.oxdesktop.OxAi.KEY_PAGES[provider]));
+            }
+            if (org.oxdesktop.OxAi.hasKey()) {
+                builder.setNegativeButton(getString(R.string.Delete), (d, w) -> {
+                    OxConfig.setString(key, "");
+                    listView.adapter.update(true);
+                });
+            }
+        }
+        builder.show();
     }
 
     private void showDeletedMarkDialog() {

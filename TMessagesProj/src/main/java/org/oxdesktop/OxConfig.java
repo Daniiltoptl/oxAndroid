@@ -107,6 +107,14 @@ public final class OxConfig {
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_phone", 0);
         DEFAULTS.put("streamer_username", 0);
+        DEFAULTS.put("ai_chat_provider", 0);
+        DEFAULTS.put("ai_chat_key", "");
+        DEFAULTS.put("ai_chat_model", 0);
+        DEFAULTS.put("ai_chat_custom_model", "");
+        DEFAULTS.put("ai_chat_custom_url", "");
+        DEFAULTS.put("ai_chat_role", 0);
+        DEFAULTS.put("ai_chat_history", 3);
+        DEFAULTS.put("ai_chat_temperature", 10);
         DEFAULTS.put("streamer_private_avatar", true);
         DEFAULTS.put("streamer_private_name", true);
         DEFAULTS.put("streamer_private_text", true);
@@ -174,6 +182,9 @@ public final class OxConfig {
             for (Map.Entry<String, Object> e : new TreeMap<>(DEFAULTS).entrySet()) {
                 final Object def = e.getValue();
                 final String key = e.getKey();
+                if ("ai_chat_key".equals(key)) {
+                    continue; // never put the user's API key into an export
+                }
                 if (def instanceof Boolean) {
                     json.put(key, getBool(key));
                 } else if (def instanceof Integer) {
