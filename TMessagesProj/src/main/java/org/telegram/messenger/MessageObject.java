@@ -2076,6 +2076,7 @@ public class MessageObject {
         this.searchType = searchType;
 
         currentAccount = accountNum;
+        org.oxdesktop.OxText.filterMessage(message); // oxDesktop filter_zalgo
         messageOwner = message;
         replyMessageObject = replyToMessage;
         eventId = eid;

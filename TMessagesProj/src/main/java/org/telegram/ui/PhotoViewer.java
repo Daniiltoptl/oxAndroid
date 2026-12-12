@@ -2152,6 +2152,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     private final static int gallery_menu_chromecast = 24;
     private final static int gallery_menu_create_sticker = 25;
     private final static int gallery_menu_live_captions = 126;
+    private final static int gallery_menu_ox_ocr = 127; // oxDesktop OCR
 
     // Live captions of the video being watched (VideoPlayerCaptions): their item in the player's menu, as in calls
     private org.telegram.ui.Components.VideoPlayerCaptions playerCaptions;
@@ -5238,6 +5239,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         ads.stop();
                         ads = null;
                     }
+                } else if (id == gallery_menu_ox_ocr) {
+                    org.oxdesktop.OxOcr.recognize(parentActivity, centerImage.getBitmap());
                 } else if (id == gallery_menu_create_sticker) {
                     if (parentFragment == null || placeProvider == null) return;
                     if (currentMessageObject == null || currentMessageObject.messageOwner == null) return;
@@ -6033,6 +6036,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         menuItem.addSubItem(gallery_menu_savegif, R.drawable.msg_gif, getString(R.string.SaveToGIFs)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_showinchat, R.drawable.msg_message, getString(R.string.ShowInChat)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_create_sticker, R.drawable.msg_sticker, getString(R.string.CreateSticker)).setColors(0xfffafafa, 0xfffafafa);
+        menuItem.addSubItem(gallery_menu_ox_ocr, R.drawable.msg_copy, getString(R.string.OxOcrExtract)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_reply, R.drawable.menu_reply, getString(R.string.Reply)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_report, R.drawable.msg_report, getString(R.string.ReportProfilePhoto)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_share, R.drawable.msg_shareout, getString(R.string.ShareFile)).setColors(0xfffafafa, 0xfffafafa);
@@ -14121,6 +14125,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         menuItem.hideSubItem(gallery_menu_showall);
         menuItem.hideSubItem(gallery_menu_showinchat);
         menuItem.hideSubItem(gallery_menu_create_sticker);
+        menuItem.hideSubItem(gallery_menu_ox_ocr);
         menuItem.hideSubItem(gallery_menu_reply);
         menuItem.hideSubItem(gallery_menu_report);
         menuItem.hideSubItem(gallery_menu_share);
@@ -14269,6 +14274,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             if (slideshowMessageId == 0) {
                 imagesArr.add(messageObject);
                 menuItem.setSubItemShown(gallery_menu_create_sticker, !noforwards && messageObject.isPhoto() && !messageObject.isLivePhoto());
+                menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (!noforwards && messageObject.isPhoto() && !messageObject.isLivePhoto()));
                 if (messageObject.eventId != 0) {
                     needSearchImageInArr = false;
                 } else if (currentAnimation != null) {
@@ -14362,6 +14368,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             }
             MessageObject openingObject = imagesArr.get(index);
             menuItem.setSubItemShown(gallery_menu_create_sticker, !noforwards && openingObject.isPhoto());
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (!noforwards && openingObject.isPhoto()));
             if (!openingObject.scheduled && !openingObject.isQuickReply() && !openingObject.isSponsored() && (parentChatActivity == null || !parentChatActivity.isThreadChat())) {
                 opennedFromMedia = parentChatActivity == null;
                 if (parentFragment instanceof ProfileActivity) {
@@ -14406,6 +14413,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             topCaptionEdit.setAddPhotoVisible(sendPhotoType != SELECT_TYPE_NO_SELECT && (sendPhotoType == 2 || sendPhotoType == 5) && placeProvider.canCaptureMorePhotos(), false);
             menuItem.setVisibility(View.GONE);
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
             if (photos instanceof SharedLocalsList) {
                 imagesArrLocals = photos;
             } else {
@@ -15849,12 +15857,14 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 videoItem.setVisibility(View.VISIBLE);
                 menuItem.showSubItem(gallery_menu_speed);
                 menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+                menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
                 speedGap.setVisibility(menuItem.getVisibleSubItemsCount() > 1 ? View.VISIBLE : View.GONE);
             } else {
                 speedItem.setVisibility(View.GONE);
                 videoItem.setVisibility(View.GONE);
                 speedGap.setVisibility(View.GONE);
                 menuItem.setSubItemShown(gallery_menu_create_sticker, !noforwards && currentMessageObject != null && currentMessageObject.isPhoto() && !currentMessageObject.isLivePhoto());
+                menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (!noforwards && currentMessageObject != null && currentMessageObject.isPhoto() && !currentMessageObject.isLivePhoto()));
                 menuItem.checkHideMenuItem();
             }
             updateQualityItems();
@@ -15865,6 +15875,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             }
             currentSecureDocument = secureDocuments.get(index);
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
         } else if (!imagesArrLocations.isEmpty()) {
             if (index < 0 || index >= imagesArrLocations.size()) {
                 closePhoto(false, false);
@@ -15878,6 +15889,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             currentFileLocation = imagesArrLocations.get(index);
             currentFileLocationVideo = imagesArrLocationsVideo.get(index);
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
         } else if (!imagesArrLocals.isEmpty()) {
             if (index < 0 || index >= imagesArrLocals.size()) {
                 closePhoto(false, false);
@@ -15979,6 +15991,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 cropTransform.setViewTransform(false, previousCropPx, previousCropPy, previousCropRotation, previousCropOrientation, previousCropScale, 1.0f, 1.0f, previousCropPw, previousCropPh, 0, 0, previousCropMirrored);
             }
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
         } else if (pageBlocksAdapter != null) {
             if (currentIndex < 0 || currentIndex >= pageBlocksAdapter.getItemsCount()) {
                 closePhoto(false, false);
@@ -15989,8 +16002,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             currentPageBlock = pageBlock;
             isVideo = pageBlocksAdapter.isVideo(currentIndex) || pageBlocksAdapter.isHardwarePlayer(currentIndex);
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
         } else {
             menuItem.setSubItemShown(gallery_menu_create_sticker, false);
+            menuItem.setSubItemShown(gallery_menu_ox_ocr, org.oxdesktop.OxOcr.enabled() && (false));
         }
         setMenuItemIcon(false, true);
 
@@ -21093,10 +21108,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         boolean forward = x >= width / 3 * 2;
         long current = getCurrentVideoPosition();
         long total = getVideoDuration();
-        return current != C.TIME_UNSET && total > 15 * 1000 && (!forward || total - current > 10000);
+        return current != C.TIME_UNSET && total > 15 * 1000 && (!forward || total - current > oxSeekStepMs());
     }
 
     long totalRewinding;
+
+    /** oxDesktop video_seek_step: double tap seek, in ms (5, 10, 15 or 30 s). */
+    private static long oxSeekStepMs() {
+        final int seconds = org.oxdesktop.OxConfig.getInt("video_seek_step");
+        return (seconds > 0 ? seconds : 10) * 1000L;
+    }
 
     @Override
     public boolean onDoubleTap(MotionEvent e) {
@@ -21108,17 +21129,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             boolean forward = x >= width / 3 * 2;
             if (canDoubleTapSeekVideo(e)) {
                 long old = current;
+                final long oxStep = oxSeekStepMs();
                 if (x >= width / 3 * 2) {
-                    current += 10000;
+                    current += oxStep;
                 } else if (x < width / 3) {
-                    current -= 10000;
+                    current -= oxStep;
                 }
                 if (old != current) {
                     boolean apply = true;
                     if (current > total) {
                         current = total;
                     } else if (current < 0) {
-                        if (current < -9000) {
+                        if (current < -(oxStep - 1000)) {
                             apply = false;
                         }
                         current = 0;
@@ -21126,7 +21148,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     if (apply) {
                         videoForwardDrawable.setOneShootAnimation(true);
                         videoForwardDrawable.setLeftSide(x < width / 3);
-                        videoForwardDrawable.addTime(10000);
+                        videoForwardDrawable.addTime(oxStep);
                         seekVideoOrWebTo(current);
                         containerView.invalidate();
                         videoPlayerSeekbar.setProgress(current / (float) total, true);

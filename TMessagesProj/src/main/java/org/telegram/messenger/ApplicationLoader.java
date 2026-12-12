@@ -305,6 +305,8 @@ public class ApplicationLoader extends Application {
             return;
         }
 
+        org.oxdesktop.OxCrash.install(); // oxDesktop crash handler
+
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 

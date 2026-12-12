@@ -3709,6 +3709,9 @@ public class AndroidUtilities {
     }
 
     public static boolean shouldShowClipboardToast() {
+        if (org.oxdesktop.OxConfig.getBool("hide_copy_toast")) {
+            return false; // oxDesktop: no "copied" notification
+        }
         return (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !OneUIUtilities.hasBuiltInClipboardToasts()) && Build.VERSION.SDK_INT < 32;
     }
 

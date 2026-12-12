@@ -4795,6 +4795,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (user == null) {
             return false;
         }
+        org.oxdesktop.OxText.filterUser(user); // oxDesktop filter_zalgo
         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
         TLRPC.User oldUser = users.get(user.id);
         if (oldUser == user && !force) {
@@ -4950,6 +4951,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (chat == null) {
             return;
         }
+        org.oxdesktop.OxText.filterChat(chat); // oxDesktop filter_zalgo
         TLRPC.Chat oldChat = chats.get(chat.id);
         if (oldChat == chat) {
             return;
@@ -7793,7 +7795,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean hasHiddenArchive() {
-        return SharedConfig.archiveHidden && dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null;
+        return SharedConfig.archiveHidden && dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null && !org.oxdesktop.OxConfig.getBool("hide_archive");
     }
 
 
@@ -8648,7 +8650,8 @@ public class MessagesController extends BaseController implements NotificationCe
         SimBindController.getInstance(currentAccount).onTimerTick();
 
         if (getUserConfig().isClientActivated()) {
-            if (!ignoreSetOnline && getConnectionsManager().getPauseTime() == 0 && ApplicationLoader.isScreenOn && !ApplicationLoader.mainInterfacePausedStageQueue) {
+            // oxDesktop ghost mode: never report "online"; the branch below then sends "offline" once
+            if (!ignoreSetOnline && !org.oxdesktop.OxGhost.hideOnline() && getConnectionsManager().getPauseTime() == 0 && ApplicationLoader.isScreenOn && !ApplicationLoader.mainInterfacePausedStageQueue) {
                 if (ApplicationLoader.mainInterfacePausedStageQueueTime != 0 && Math.abs(ApplicationLoader.mainInterfacePausedStageQueueTime - System.currentTimeMillis()) > 1000) {
                     if (statusSettingState != 1 && (lastStatusUpdateTime == 0 || Math.abs(System.currentTimeMillis() - lastStatusUpdateTime) >= 55000 || offlineSent)) {
                         statusSettingState = 1;
@@ -9521,6 +9524,9 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean sendTyping(long dialogId, long threadMsgId, int action, String emojicon, int classGuid) {
         if (action < 0 || action >= sendingTypings.length || dialogId == 0) {
             return false;
+        }
+        if (org.oxdesktop.OxGhost.hideTyping()) {
+            return false; // oxDesktop ghost mode
         }
         final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
         if (dialogId == selfId) {
@@ -12725,6 +12731,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     private void completeReadTask(ReadTask task) {
+        if (org.oxdesktop.OxGhost.hideReadFor(currentAccount, task.dialogId) && !DialogObject.isEncryptedDialog(task.dialogId)) {
+            // oxDesktop ghost mode: the chat is read locally, the server is not told
+            return;
+        }
         if (task.replyId != 0 && task.monoForumPeerId == 0) {
             TLRPC.TL_messages_readDiscussion req = new TLRPC.TL_messages_readDiscussion();
             req.msg_id = (int) task.replyId;
@@ -17037,6 +17047,9 @@ public class MessagesController extends BaseController implements NotificationCe
                     value = getMessagesStorage().getDialogReadMax(true, dialogId);
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
+            } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages
+                    && org.oxdesktop.OxAntiDelete.keep(currentAccount, 0, ((TL_update.TL_updateDeleteMessages) baseUpdate).messages)) {
+                // oxDesktop anti-delete: keep the messages, they are marked as deleted
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
                 if (deletedMessages == null) {
@@ -17564,6 +17577,9 @@ public class MessagesController extends BaseController implements NotificationCe
                     value = getMessagesStorage().getDialogReadMax(true, dialogId);
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
+            } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages
+                    && org.oxdesktop.OxAntiDelete.keep(currentAccount, ((TL_update.TL_updateDeleteChannelMessages) baseUpdate).channel_id, ((TL_update.TL_updateDeleteChannelMessages) baseUpdate).messages)) {
+                // oxDesktop anti-delete: keep the channel messages, they are marked as deleted
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteChannelMessages) {
                 TL_update.TL_updateDeleteChannelMessages update = (TL_update.TL_updateDeleteChannelMessages) baseUpdate;
                 if (BuildVars.LOGS_ENABLED) {
@@ -18176,6 +18192,9 @@ public class MessagesController extends BaseController implements NotificationCe
                         if (currentUser != null) {
                             currentUser.id = update.user_id;
                             currentUser.status = update.status;
+                            if (update.status instanceof TLRPC.TL_userStatusOnline) {
+                                org.oxdesktop.OxLastSeen.observe(currentAccount, currentUser, getConnectionsManager().getCurrentTime()); // oxDesktop lastseen_local
+                            }
                         }
                         TLRPC.User toDbUser = new TLRPC.TL_user();
                         toDbUser.id = update.user_id;
@@ -20910,6 +20929,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     private void addDialogToItsFolder(int index, TLRPC.Dialog dialog) {
         if (isNewsOnlyDialog(dialog.id)) return;
+        if (dialog instanceof TLRPC.TL_dialogFolder && org.oxdesktop.OxConfig.getBool("hide_archive")) return; // oxDesktop: archive is in the menu
         int folderId;
         if (dialog instanceof TLRPC.TL_dialogFolder) {
             folderId = 0;

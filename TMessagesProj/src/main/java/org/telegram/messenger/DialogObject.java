@@ -499,10 +499,13 @@ public class DialogObject {
     }
 
     public static long getBotVerificationIcon(TLObject object) {
+        // oxDesktop badges take the bot verification slot when the peer has none
         if (object instanceof TLRPC.User) {
-            return ((TLRPC.User) object).bot_verification_icon;
+            final TLRPC.User user = (TLRPC.User) object;
+            return user.bot_verification_icon != 0 ? user.bot_verification_icon : org.oxdesktop.OxBadges.getBadgeDocumentId(user.id, true, false);
         } else if (object instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) object).bot_verification_icon;
+            final TLRPC.Chat chat = (TLRPC.Chat) object;
+            return chat.bot_verification_icon != 0 ? chat.bot_verification_icon : org.oxdesktop.OxBadges.getBadgeDocumentId(chat.id, false, false);
         } else {
             return 0;
         }

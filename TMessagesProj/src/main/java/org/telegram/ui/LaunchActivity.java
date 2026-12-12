@@ -450,7 +450,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         getWindow().setBackgroundDrawable(new ActivityWindowEmptyBackgroundDrawable());
         getWindow().setFormat(PixelFormat.OPAQUE);
 
-        flagSecureReason = new FlagSecureReason(getWindow(), () -> SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture);
+        flagSecureReason = new FlagSecureReason(getWindow(), () -> SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture || org.oxdesktop.OxStreamer.blockCapture());
         flagSecureReason.attach();
 
         super.onCreate(savedInstanceState);
@@ -6914,10 +6914,29 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         voipLaunchedInBackground = false;
     }
 
+    /** oxDesktop pause_on_minimize_video / _voice / _round: pause playback when the app goes to background. */
+    private void oxPauseOnMinimize() {
+        if (isFinishing()) {
+            return;
+        }
+        final MediaController mc = MediaController.getInstance();
+        final MessageObject playing = mc.getPlayingMessageObject();
+        if (playing == null || mc.isMessagePaused()) {
+            return;
+        }
+        final boolean pause = playing.isRoundVideo() ? org.oxdesktop.OxConfig.getBool("pause_on_minimize_round")
+            : playing.isVoice() ? org.oxdesktop.OxConfig.getBool("pause_on_minimize_voice")
+            : playing.isVideo() && org.oxdesktop.OxConfig.getBool("pause_on_minimize_video");
+        if (pause) {
+            mc.pauseMessage(playing);
+        }
+    }
+
     @Override
     protected void onPause() {
         super.onPause();
         isResumed = false;
+        oxPauseOnMinimize();
         WidgetMedia.onAppPaused(true);
         PipCoordinator.getInstance().onActivityPause(this);
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4096);
@@ -7234,6 +7253,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     @Override
     protected void onResume() {
         super.onResume();
+        org.oxdesktop.OxCrash.showIfNeeded(this); // oxDesktop: report of the previous crash
+        org.oxdesktop.OxUpdate.checkAutomatically(this); // oxDesktop: GitHub releases, once a day
+        org.oxdesktop.OxWelcome.showIfNeeded(this); // oxDesktop: one-time welcome
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         PipCoordinator.getInstance().onActivityResume(this);

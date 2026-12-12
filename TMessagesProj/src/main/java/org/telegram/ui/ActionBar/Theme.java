@@ -8783,7 +8783,85 @@ public class Theme {
                 return animatingColors.valueAt(index);
             }
         }
+        if (oxAmoledBlack() && isOxAmoledKey(key) && currentTheme != null && currentTheme.isDark()) {
+            return 0xff000000; // oxDesktop amoled_pure_black
+        }
+        if (currentTheme != null && oxMonet()) {
+            final int monet = oxMonetColor(key, currentTheme.isDark());
+            if (monet != 0) {
+                return monet; // oxDesktop monet_colors
+            }
+        }
         return getColorFromTable(currentColors, key, isDefault);
+    }
+
+    private static Boolean oxAmoledBlack;
+
+    private static boolean oxAmoledBlack() {
+        if (oxAmoledBlack == null) {
+            oxAmoledBlack = org.oxdesktop.OxConfig.getBool("amoled_pure_black");
+        }
+        return oxAmoledBlack;
+    }
+
+    /** Called when the oxDesktop AMOLED option changes. */
+    public static void setOxAmoledBlack(boolean value) {
+        oxAmoledBlack = value;
+    }
+
+    private static Boolean oxMonet;
+
+    private static boolean oxMonet() {
+        if (oxMonet == null) {
+            oxMonet = Build.VERSION.SDK_INT >= 31 && org.oxdesktop.OxConfig.getBool("monet_colors");
+        }
+        return oxMonet;
+    }
+
+    public static void setOxMonet(boolean value) {
+        oxMonet = Build.VERSION.SDK_INT >= 31 && value;
+    }
+
+    /** Android 12+ dynamic accent (system_accent1) for the main accent keys; 0 = keep the theme color. */
+    private static int oxMonetColor(int key, boolean dark) {
+        if (Build.VERSION.SDK_INT < 31 || ApplicationLoader.applicationContext == null) {
+            return 0;
+        }
+        final int res;
+        if (key == key_chats_actionBackground || key == key_featuredStickers_addButton || key == key_chats_unreadCounter
+                || key == key_switchTrackChecked || key == key_checkboxSquareBackground || key == key_chat_messagePanelSend) {
+            res = dark ? android.R.color.system_accent1_500 : android.R.color.system_accent1_600;
+        } else if (key == key_chats_actionPressedBackground) {
+            res = dark ? android.R.color.system_accent1_600 : android.R.color.system_accent1_700;
+        } else if (key == key_windowBackgroundWhiteBlueText4 || key == key_windowBackgroundWhiteBlueHeader
+                || key == key_dialogTextBlue || key == key_windowBackgroundWhiteBlueButton) {
+            res = dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600;
+        } else if (key == key_chat_outBubble) {
+            res = dark ? android.R.color.system_accent1_800 : android.R.color.system_accent1_100;
+        } else if (key == key_chat_outBubbleSelected) {
+            res = dark ? android.R.color.system_accent1_700 : android.R.color.system_accent1_200;
+        } else if (key == key_chat_inBubble) {
+            res = dark ? android.R.color.system_neutral2_800 : android.R.color.system_neutral1_10;
+        } else if (key == key_chat_inBubbleSelected) {
+            res = dark ? android.R.color.system_neutral2_700 : android.R.color.system_neutral1_100;
+        } else if (key == key_windowBackgroundWhite) {
+            res = dark ? android.R.color.system_neutral1_900 : android.R.color.system_neutral1_10;
+        } else if (key == key_windowBackgroundGray) {
+            res = dark ? android.R.color.system_neutral1_1000 : android.R.color.system_neutral1_50;
+        } else if (key == key_actionBarDefault) {
+            res = dark ? android.R.color.system_neutral1_900 : android.R.color.system_accent1_600;
+        } else {
+            return 0;
+        }
+        try {
+            return ApplicationLoader.applicationContext.getColor(res);
+        } catch (Throwable e) {
+            return 0;
+        }
+    }
+
+    private static boolean isOxAmoledKey(int key) {
+        return key == key_windowBackgroundWhite || key == key_windowBackgroundGray || key == key_actionBarDefault || key == key_chats_menuBackground;
     }
 
     /**

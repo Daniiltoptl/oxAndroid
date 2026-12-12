@@ -308,6 +308,12 @@ public class FileLoadOperation {
             maxDownloadRequests = 4;
             maxDownloadRequestsBig = 4;
         }
+        final int oxBoost = org.oxdesktop.OxConfig.getInt("download_boost"); // oxDesktop download_boost: 0 off, 1, 2
+        if (oxBoost > 0 && !forceSmallChunk) {
+            downloadChunkSizeBig = 1024 * 512;
+            maxDownloadRequests = oxBoost >= 2 ? 16 : 8;
+            maxDownloadRequestsBig = oxBoost >= 2 ? 16 : 8;
+        }
         if (isStory) {
             // On slow connections the first part of a visible story arrives sooner when parts are small.
             downloadChunkSizeBig = 1024 * 128;

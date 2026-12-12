@@ -168,6 +168,11 @@ class ChatMessagePoll {
             total_voters = media.results.total_voters;
             timerTransitionProgress = media.poll.close_date - ConnectionsManager.getInstance(cell.currentAccount).getCurrentTime() < 60 ? 0.0f : 1.0f;
             cell.pollClosed = media.poll.closed;
+            if (!messageObject.forceShowPollResults && org.oxdesktop.OxConfig.getBool("poll_results_before_voting")
+                    && !media.poll.hide_results_until_close && media.results != null && media.results.results != null
+                    && !media.results.results.isEmpty() && media.results.total_voters > 0) {
+                messageObject.forceShowPollResults = true; // oxDesktop poll_results_before_voting
+            }
             cell.pollResultsPreview = messageObject.forceShowPollResults;
             hideResults = media.poll.hide_results_until_close;
             title = media.poll.question;

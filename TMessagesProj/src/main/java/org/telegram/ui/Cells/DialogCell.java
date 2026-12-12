@@ -756,7 +756,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         Theme.createDialogsResources(context);
         drawMonoforumAvatar = false;
         drawCommunityAvatar = false;
-        avatarImage.setRoundRadius(dp(26));
+        avatarImage.setRoundRadius(org.oxdesktop.OxConfig.avatarRadius(52));
         for (int i = 0; i < thumbImage.length; ++i) {
             thumbImage[i] = new ImageReceiver(this);
             thumbImage[i].ignoreNotifications = true;
@@ -1552,7 +1552,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             emojiStatus.setParticles(DialogObject.isEmojiStatusCollectible(chat.emoji_status), false);
                         } else {
                             drawVerified = !forbidVerified && chat.verified;
-                            drawBotVerified = !forbidVerified && chat.bot_verification_icon != 0;
+                            drawBotVerified = !forbidVerified && dialogBotVerificationIcon != 0;
                         }
                     } else if (user != null) {
                         dialogBotVerificationIcon = DialogObject.getBotVerificationIcon(user);
@@ -1567,7 +1567,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             Theme.dialogs_spamDrawable.checkText();
                         } else {
                             drawVerified = !forbidVerified && user.verified;
-                            drawBotVerified = !forbidVerified && !UserObject.isUserSelf(user) && user.bot_verification_icon != 0;
+                            drawBotVerified = !forbidVerified && !UserObject.isUserSelf(user) && dialogBotVerificationIcon != 0;
                         }
                         drawPremium = drawScam != DRAW_SCAM_SPAM && MessagesController.getInstance(currentAccount).isPremiumUser(user) && UserConfig.getInstance(currentAccount).clientUserId != user.id && user.id != 0;
                         if (drawPremium) {
@@ -2454,6 +2454,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (nameString instanceof String) {
                 nameString = ((String) nameString).replace('\n', ' ');
             }
+            if (currentDialogFolderId == 0 && org.oxdesktop.OxStreamer.hide(user, chat, "name")) {
+                nameString = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer mode
+            }
             CharSequence nameStringFinal = nameString;
             if (nameLayoutEllipsizeByGradient) {
                 nameLayoutFits = nameStringFinal.length() == TextUtils.ellipsize(nameStringFinal, Theme.dialogs_namePaint[paintIndex], ellipsizeWidth, TextUtils.TruncateAt.END).length();
@@ -2823,6 +2826,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             FileLog.e(e);
         }
 
+        if (currentDialogFolderId == 0 && org.oxdesktop.OxStreamer.hide(user, chat, "text")) {
+            messageString = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer mode
+            messageNameString = null;
+            thumbsCount = 0;
+        }
         try {
             CharSequence messageStringFinal;
             // Removing links and bold spans to get rid of underlining and boldness
@@ -3326,7 +3334,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             drawMonoforumAvatar = false;
             drawCommunityAvatar = false;
-            avatarImage.setRoundRadius(dp(26));
+            avatarImage.setRoundRadius(org.oxdesktop.OxConfig.avatarRadius(52));
             drawUnmute = false;
         } else {
             int oldUnreadCount = unreadCount;
@@ -3665,6 +3673,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     } else if (UserObject.isUserSelf(user) && !useMeForMyMessages && !isMonoForumTopicDialog) {
                         avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_SAVED);
                         avatarImage.setImage(null, null, avatarDrawable, null, user, 0);
+                    } else if (org.oxdesktop.OxStreamer.hide(user, null, "avatar")) {
+                        avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS);
+                        avatarImage.setImage(null, null, avatarDrawable, null, user, 0);
                     } else {
                         avatarImage.setForUserOrChat(user, avatarDrawable, null, true, VectorAvatarThumbDrawable.TYPE_SMALL, false);
                     }
@@ -3675,7 +3686,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         avatarDrawable.setScaleSize(1f);
                     } else {
                         avatarDrawable.setInfo(currentAccount, chat);
-                        avatarImage.setForUserOrChat(chat, avatarDrawable);
+                        if (org.oxdesktop.OxStreamer.hide(null, chat, "avatar")) {
+                            avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_ANONYMOUS);
+                            avatarImage.setImage(null, null, avatarDrawable, null, chat, 0);
+                        } else {
+                            avatarImage.setForUserOrChat(chat, avatarDrawable);
+                        }
                     }
                 }
             }
@@ -3775,10 +3791,13 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 avatarRadius = 1;
             } else if (drawCommunityAvatar) {
                 avatarRadius = dp(12);
-            } else if (chat != null && chat.forum && currentDialogFolderId == 0 && !useFromUserAsAvatar || !isSavedDialog && user != null && user.self && MessagesController.getInstance(currentAccount).savedViewAsChats) {
+            } else if (chat != null && chat.forum && currentDialogFolderId == 0 && !useFromUserAsAvatar) {
+                // oxDesktop single_corner_radius: forums get the same avatar shape as chats
+                avatarRadius = org.oxdesktop.OxConfig.getBool("single_corner_radius") ? org.oxdesktop.OxConfig.avatarRadius(56) : dp(16);
+            } else if (!isSavedDialog && user != null && user.self && MessagesController.getInstance(currentAccount).savedViewAsChats) {
                 avatarRadius = dp(16);
             } else {
-                avatarRadius = dp(28);
+                avatarRadius = org.oxdesktop.OxConfig.avatarRadius(56);
             }
 
             avatarImage.setRoundRadius(avatarRadius);
@@ -5799,7 +5818,38 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     setThumb(0, message);
                 }
             }
+            if (thumbsCount == 0) {
+                oxSetSenderMiniAvatar();
+            }
         }
+    }
+
+    private AvatarDrawable oxMiniAvatarDrawable;
+
+    /** oxDesktop sender_mini_avatars: a small avatar of the last message's sender in groups. */
+    private void oxSetSenderMiniAvatar() {
+        if (!org.oxdesktop.OxConfig.getBool("sender_mini_avatars") || chat == null || ChatObject.isChannelAndNotMegaGroup(chat)
+                || message == null || useFromUserAsAvatar || isForumCell()) {
+            return;
+        }
+        final long fromId = message.getFromChatId();
+        if (fromId == 0 || fromId == -chat.id) {
+            return;
+        }
+        final TLObject from = fromId > 0 ? MessagesController.getInstance(currentAccount).getUser(fromId) : MessagesController.getInstance(currentAccount).getChat(-fromId);
+        if (from == null) {
+            return;
+        }
+        if (oxMiniAvatarDrawable == null) {
+            oxMiniAvatarDrawable = new AvatarDrawable();
+        }
+        oxMiniAvatarDrawable.setInfo(currentAccount, from);
+        oxMiniAvatarDrawable.setTextSize(dp(8));
+        thumbImage[0].setForUserOrChat(from, oxMiniAvatarDrawable);
+        thumbImage[0].setRoundRadius(dp(thumbSize) / 2);
+        drawPlay[0] = false;
+        drawSpoiler[0] = false;
+        thumbsCount = 1;
     }
 
     private void setThumb(int index, MessageObject message) {

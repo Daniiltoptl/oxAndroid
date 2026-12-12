@@ -3732,6 +3732,9 @@ public class MessagesStorage extends BaseController {
                         continue;
                     }
                     flags = filter.flags;
+                    if (org.oxdesktop.OxConfig.getInt("folder_counter") == 1) {
+                        flags |= MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_MUTED; // oxDesktop folder_counter: unmuted only
+                    }
                 } else {
                     filter = null;
                     flags = MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS;

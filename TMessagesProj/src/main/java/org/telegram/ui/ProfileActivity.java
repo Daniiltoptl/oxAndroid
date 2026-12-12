@@ -635,6 +635,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int numberSectionRow;
     private int numberRow;
     public int birthdayRow;
+    public int oxIdRow; // oxDesktop: "ID · DC" row
     private int setUsernameRow;
     private int bioRow;
     private int phoneSuggestionSectionRow;
@@ -2671,6 +2672,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().addWeakObserver(this, NotificationCenter.profileMusicUpdated);
         getNotificationCenter().addWeakObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.emojiLoaded);
+        NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.oxBadgesUpdated);
         updateRowsIds();
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
@@ -2820,6 +2822,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().removeObserver(this, NotificationCenter.profileMusicUpdated);
         getNotificationCenter().removeObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded);
+        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.oxBadgesUpdated);
         if (avatarsViewPager != null) {
             avatarsViewPager.onDestroy();
         }
@@ -5095,6 +5098,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
             } else if (position == noteRow) {
                 editNotes(view, position);
+            } else if (position == oxIdRow) {
+                final TLRPC.User oxUser = userId != 0 ? getMessagesController().getUser(userId) : null;
+                final TLRPC.Chat oxChat = userId == 0 ? getMessagesController().getChat(chatId) : null;
+                AndroidUtilities.addToClipboard(org.oxdesktop.OxProfile.idText(oxUser, oxChat));
+                BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.TextCopied)).show();
             } else {
                 processOnClickOrPress(position, view, x, y);
             }
@@ -8373,8 +8381,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
         final TLRPC.TL_channels_getParticipants req = new TLRPC.TL_channels_getParticipants();
         req.channel = getMessagesController().getInputChannel(chatId);
-        req.filter = new TLRPC.TL_channelParticipantsRecent();
-        req.offset = reload ? 0 : participantsMap.size();
+        // oxDesktop full_members: a group with a hidden member list still shows its admins
+        final boolean oxAdminsOnly = chatInfo.participants_hidden && org.oxdesktop.OxConfig.getBool("full_members")
+            && currentChat != null && !ChatObject.hasAdminRights(currentChat);
+        if (oxAdminsOnly && !reload && participantsMap.size() != 0) {
+            loadingUsers = false;
+            return;
+        }
+        req.filter = oxAdminsOnly ? new TLRPC.TL_channelParticipantsAdmins() : new TLRPC.TL_channelParticipantsRecent();
+        req.offset = reload || oxAdminsOnly ? 0 : participantsMap.size();
         req.limit = 200;
         int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> getNotificationCenter().doOnIdle(() -> {
             if (error == null) {
@@ -10191,6 +10206,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
             }
+        } else if (id == NotificationCenter.oxBadgesUpdated) {
+            if (fragmentView != null) {
+                updateProfileData(false);
+            }
         } else if (id == NotificationCenter.emojiLoaded) {
             if (listView != null) {
                 listView.invalidateViews();
@@ -11500,6 +11519,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         numberSectionRow = -1;
         numberRow = -1;
         birthdayRow = -1;
+        oxIdRow = -1;
         setUsernameRow = -1;
         bioRow = -1;
         channelRow = -1;
@@ -11670,7 +11690,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 numberSectionRow = rowCount++;
                 numberRow = rowCount++;
                 setUsernameRow = rowCount++;
-                bioRow = rowCount++;
+                if (!org.oxdesktop.OxStreamer.hideOwnProfile(user)) {
+                    bioRow = rowCount++;
+                }
 
                 settingsSectionRow = rowCount++;
 
@@ -11745,7 +11767,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     unofficialSecurityRiskDividerRow = rowCount++;
                 }
 
-                if (userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
+                final boolean oxHideProfile = org.oxdesktop.OxStreamer.hideOwnProfile(user); // oxDesktop streamer_profile
+                if (!oxHideProfile && userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
                     final TLRPC.Chat channel = getMessagesController().getChat(userInfo.personal_channel_id);
                     if (channel != null && (ChatObject.isPublic(channel) || !ChatObject.isNotInChat(channel))) {
                         channelRow = rowCount++;
@@ -11756,13 +11779,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (!isBot && (hasPhone || !hasInfo)) {
                     phoneRow = rowCount++;
                 }
-                if (userInfo != null && !TextUtils.isEmpty(userInfo.about)) {
+                if (!oxHideProfile && userInfo != null && !TextUtils.isEmpty(userInfo.about)) {
                     userInfoRow = rowCount++;
                 }
                 if (user != null && username != null) {
                     usernameRow = rowCount++;
                 }
-                if (userInfo != null) {
+                if (user != null && org.oxdesktop.OxProfile.showIdRow()) {
+                    oxIdRow = rowCount++;
+                }
+                if (!oxHideProfile && userInfo != null) {
                     if (userInfo.birthday != null) {
                         birthdayRow = rowCount++;
                     }
@@ -11924,6 +11950,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (ChatObject.isPublic(currentChat)) {
                     usernameRow = rowCount++;
+                }
+                if (currentChat != null && org.oxdesktop.OxProfile.showIdRow()) {
+                    oxIdRow = rowCount++;
                 }
             }
             if (emptyRow < 0 && emptyRow2 < 0) {
@@ -12490,9 +12519,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable(null);
                     nameTextViewRightDrawableContentDescription = null;
                 }
+                nameTextView.setLeftDrawableOnClick(null);
+                final long oxBadge = org.oxdesktop.OxBadges.getBadgeDocumentId(user.id, true);
                 if (leftIcon == null && currentEncryptedChat == null && user.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
                     leftIcon = getBotVerificationDrawable(user.bot_verification_icon, false);
+                } else if (leftIcon == null && oxBadge != 0) {
+                    // oxDesktop badge, drawn in the same slot as a bot verification icon
+                    nameTextView.setLeftDrawableOutside(true);
+                    leftIcon = getBotVerificationDrawable(oxBadge, false);
+                    final String oxBadgeText = org.oxdesktop.OxBadges.getBadgeText(user.id).replace("**", "");
+                    nameTextView.setLeftDrawableOnClick(oxBadgeText.isEmpty() ? null : v -> showDialog(new AlertDialog.Builder(getParentActivity(), resourcesProvider)
+                        .setTitle(LocaleController.getString(R.string.OxBadge))
+                        .setMessage(oxBadgeText)
+                        .setPositiveButton(LocaleController.getString(R.string.OK), null)
+                        .create()));
                 } else {
                     nameTextView.setLeftDrawableOutside(false);
                 }
@@ -12764,9 +12805,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else {
                     nameTextView.setRightDrawable(null);
                 }
+                final long oxChatBadge = org.oxdesktop.OxBadges.getBadgeDocumentId(chat.id, false);
                 if (chat.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
                     nameTextView.setLeftDrawable(getBotVerificationDrawable(chat.bot_verification_icon, false));
+                } else if (oxChatBadge != 0) {
+                    // oxDesktop badge, drawn in the same slot as a bot verification icon
+                    nameTextView.setLeftDrawableOutside(true);
+                    nameTextView.setLeftDrawable(getBotVerificationDrawable(oxChatBadge, false));
                 } else {
                     nameTextView.setLeftDrawable(null);
                 }
@@ -14357,6 +14403,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             phoneNumber = vcardPhone;
                         } else if (user != null && !TextUtils.isEmpty(user.phone)) {
                             text = PhoneFormat.getInstance().format("+" + user.phone);
+                            if (UserObject.isUserSelf(user)) {
+                                text = org.oxdesktop.OxProfile.ownPhone(text); // oxDesktop hide_phone
+                            }
                             phoneNumber = user.phone;
                         } else {
                             text = LocaleController.getString(R.string.PhoneHidden);
@@ -14420,6 +14469,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             } else {
                                 text = "—";
                             }
+                            if (username != null && UserObject.isUserSelf(user) && org.oxdesktop.OxProfile.hideOwnUsername()) {
+                                text = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer_username
+                            }
                             containsQr = !myProfile;
                         } else if (currentChat != null) {
                             TLRPC.Chat chat = getMessagesController().getChat(chatId);
@@ -14441,6 +14493,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             usernames = new ArrayList<>();
                         }
                         detailCell.setTextAndValue(text, alsoUsernamesString(username, usernames, value), infoEndRowEmpty == -1 && (isTopic || bizHoursRow != -1 || bizLocationRow != -1) && birthdayRow < 0);
+                    } else if (position == oxIdRow) {
+                        final TLRPC.User oxUser = userId != 0 ? getMessagesController().getUser(userId) : null;
+                        final TLRPC.Chat oxChat = userId == 0 ? getMessagesController().getChat(chatId) : null;
+                        detailCell.setTextAndValue(org.oxdesktop.OxProfile.displayIdText(oxUser, oxChat), org.oxdesktop.OxProfile.caption(currentAccount, oxUser, oxChat), false);
                     } else if (position == locationRow) {
                         if (chatInfo != null && chatInfo.location instanceof TLRPC.TL_channelLocation) {
                             TLRPC.TL_channelLocation location = (TLRPC.TL_channelLocation) chatInfo.location;
@@ -14450,7 +14506,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
                         String value;
                         if (user != null && user.phone != null && user.phone.length() != 0) {
-                            value = PhoneFormat.getInstance().format("+" + user.phone);
+                            value = org.oxdesktop.OxProfile.ownPhone(PhoneFormat.getInstance().format("+" + user.phone));
                         } else {
                             value = LocaleController.getString(R.string.NumberUnknown);
                         }
@@ -14485,6 +14541,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             } else {
                                 text = LocaleController.getString(R.string.UsernameEmpty);
                             }
+                        }
+                        if (username != null && !TextUtils.isEmpty(username) && org.oxdesktop.OxProfile.hideOwnUsername()) {
+                            text = org.oxdesktop.OxStreamer.MASK; // oxDesktop streamer_username
                         }
                         detailCell.setTextAndValue(text, value, true);
                         detailCell.setContentDescriptionValueFirst(true);
@@ -15183,7 +15242,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         position == faqRow || position == policyRow || position == sendLogsRow || position == sendLastLogsRow ||
                         position == clearLogsRow || position == switchBackendRow || position == setAvatarRow ||
                         position == addToGroupButtonRow || position == premiumRow || position == premiumGiftingRow ||
-                        position == businessRow || position == liteModeRow || position == birthdayRow || position == channelRow ||
+                        position == businessRow || position == liteModeRow || position == birthdayRow || position == oxIdRow || position == channelRow ||
                         position == starsRow || position == tonRow || position == linkedCommunityRow;
             }
             if (holder.itemView instanceof UserCell) {
@@ -15212,7 +15271,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == oxIdRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
@@ -16622,6 +16681,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, bizHoursRow, sparseIntArray);
             put(++pointer, bizLocationRow, sparseIntArray);
             put(++pointer, birthdayRow, sparseIntArray);
+            put(++pointer, oxIdRow, sparseIntArray);
             put(++pointer, channelRow, sparseIntArray);
             put(++pointer, botStarsBalanceRow, sparseIntArray);
             put(++pointer, botTonBalanceRow, sparseIntArray);

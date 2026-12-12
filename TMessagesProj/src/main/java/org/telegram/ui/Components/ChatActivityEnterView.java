@@ -8602,6 +8602,9 @@ public class ChatActivityEnterView extends FrameLayout implements
             @Override
             public void afterTextChanged(Editable editable) {
                 checkIosIconVibrant(); // [INPUT-ICON-VIBRANT] the placeholder's layer only while empty
+                org.oxdesktop.OxBugHelper.onTextChanged(parentFragment, messageEditText, editable); // oxDesktop smart_bug_report_helper
+                org.oxdesktop.OxDrafts.onTextChanged(dialog_id, editable); // oxDesktop shadow_drafts
+                org.oxdesktop.OxMath.onTextChanged(editable); // oxDesktop inline_math
                 if (ignorePrevTextChange) {
                     return;
                 }
@@ -8630,7 +8633,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                 int beforeLimit;
                 codePointCount = Character.codePointCount(editable, 0, editable.length());
                 boolean doneButtonEnabledLocal = true;
-                if (currentLimit > 0 && (beforeLimit = currentLimit - codePointCount) <= (isLiveComment ? 5 : 100)) {
+                // oxDesktop chars_counter: characters left, shown while typing (4096 per message)
+                final boolean oxCounter = currentLimit <= 0 && !isLiveComment && codePointCount > 0 && org.oxdesktop.OxConfig.getBool("chars_counter");
+                final int oxLimit = oxCounter ? 4096 : currentLimit;
+                if (oxLimit > 0 && (beforeLimit = oxLimit - codePointCount) <= (oxCounter ? Integer.MAX_VALUE : isLiveComment ? 5 : 100)) {
                     if (beforeLimit < -9999) {
                         beforeLimit = -9999;
                     }
@@ -8645,7 +8651,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     captionLimitView.animate().setListener(null).cancel();
                     captionLimitView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(100).start();
                     if (beforeLimit < 0) {
-                        doneButtonEnabledLocal = false;
+                        doneButtonEnabledLocal = oxCounter;
                         captionLimitView.setTextColor(getThemedColor(Theme.key_text_RedRegular));
                     } else {
                         captionLimitView.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteGrayText));
@@ -8791,7 +8797,8 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
-        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
+        final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) // [DICTATION] the styles island replaces it
+            && !org.oxdesktop.OxConfig.getBool("disable_telegram_ai") && org.oxdesktop.OxConfig.getBool("telegram_ai_editor"); // oxDesktop
 
         if (shownAiButton == show) return;
         if (show) {
@@ -12349,7 +12356,30 @@ public class ChatActivityEnterView extends FrameLayout implements
                 if (replyToTopMsg == null && replyingTopMessage != null) {
                     replyToTopMsg = replyingTopMessage;
                 }
-                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message[0].toString(), dialog_id, replyingMessageObject, replyToTopMsg, messageWebPage, messageWebPageSearch, entities, null, null, notify, scheduleDate, scheduleRepeatPeriod, sendAnimationData, updateStickersOrder);
+                MessageObject oxReplyTo = replyingMessageObject;
+                if (oxReplyTo != null && oxReplyTo != replyToTopMsg && org.oxdesktop.OxAntiDelete.isDeleted(oxReplyTo)) {
+                    // oxDesktop quote_deleted: the original is gone on the server, quote its kept text instead
+                    oxReplyTo = replyToTopMsg;
+                    final String quote = start == 0 ? org.oxdesktop.OxAntiDelete.replyQuote(replyingMessageObject) : null;
+                    if (quote != null) {
+                        final int shift = quote.length() + 1;
+                        if (entities == null) {
+                            entities = new ArrayList<>();
+                        }
+                        for (TLRPC.MessageEntity entity : entities) {
+                            entity.offset += shift;
+                        }
+                        final TLRPC.TL_messageEntityBlockquote blockquote = new TLRPC.TL_messageEntityBlockquote();
+                        blockquote.offset = 0;
+                        blockquote.length = quote.length();
+                        entities.add(0, blockquote);
+                        message[0] = quote + "\n" + message[0];
+                        if (parentFragment != null) {
+                            BulletinFactory.of(parentFragment).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.OxQuoteDeletedQuoted)).show();
+                        }
+                    }
+                }
+                SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message[0].toString(), dialog_id, oxReplyTo, replyToTopMsg, messageWebPage, messageWebPageSearch, entities, null, null, notify, scheduleDate, scheduleRepeatPeriod, sendAnimationData, updateStickersOrder);
                 params.sendMessageChatArguments = parentFragment != null ? parentFragment.getMessageChatSendParams() : null;
                 params.effect_id = effectId;
                 params.payStars = payStars;
@@ -15902,6 +15932,15 @@ public class ChatActivityEnterView extends FrameLayout implements
         });
     }
 
+    /** oxDesktop hide_send_as: opens the "Send as" picker from the chat menu. */
+    public boolean oxOpenSendAs() {
+        if (senderSelectView == null || delegate == null || delegate.getSendAsPeers() == null || delegate.getSendAsPeers().peers.size() <= 1) {
+            return false;
+        }
+        senderSelectView.callOnClick();
+        return true;
+    }
+
     public void updateSendAsButton(boolean animated) {
         updateSendAsButton(false, animated);
     }
@@ -15930,7 +15969,8 @@ public class ChatActivityEnterView extends FrameLayout implements
             && (runningAnimationAudio == null || !runningAnimationAudio.isRunning() || vtSendAsBack) // the trash animation plays where the avatar is
             && (recordedAudioPanel == null || recordedAudioPanel.getVisibility() != View.VISIBLE)
             && (isLiveComment || (!ChatObject.isChannelAndNotMegaGroup(chat) || ChatObject.canSendAsPeers(chat)) && !ChatObject.isMonoForum(chat))
-            && (parentFragment == null || parentFragment.getChatMode() != ChatActivity.MODE_WELCOME_MESSAGES);
+            && (parentFragment == null || parentFragment.getChatMode() != ChatActivity.MODE_WELCOME_MESSAGES)
+            && (isLiveComment || !org.oxdesktop.OxConfig.getBool("hide_send_as")); // oxDesktop hide_send_as
         if (isVisible) {
             createSenderSelectView();
         }

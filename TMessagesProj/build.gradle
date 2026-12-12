@@ -142,6 +142,9 @@ def oxCredential(String name, String fallback, String pattern) {
 }
 def oxAppId = oxCredential('OX_APP_ID', '0', /[0-9]{1,12}/)
 def oxAppHash = oxCredential('OX_APP_HASH', '', /[0-9a-fA-F]{32}/)
+// oxDesktop CI: OX_NATIVE_PREBUILT=<dir with <abi>/*.so> packs native libraries built by an
+// earlier run instead of running CMake (used when the native code did not change).
+def oxNativePrebuilt = project.findProperty('OX_NATIVE_PREBUILT')
 
 android {
     compileSdk 36
@@ -149,9 +152,13 @@ android {
     ndkVersion "27.2.12479018"
 
 
-    externalNativeBuild {
-        cmake {
-            path 'jni/CMakeLists.txt'
+    if (oxNativePrebuilt) {
+        sourceSets.main.jniLibs.srcDirs += [oxNativePrebuilt.toString()]
+    } else {
+        externalNativeBuild {
+            cmake {
+                path 'jni/CMakeLists.txt'
+            }
         }
     }
 

@@ -404,6 +404,10 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
             return;
         }
 
+        if (org.oxdesktop.OxConfig.getInt("translate_provider") == 1) {
+            translateAlt(); // oxDesktop translate_provider: Google
+            return;
+        }
         TLRPC.TL_messages_translateText req = new TLRPC.TL_messages_translateText();
         if (reqPeer != null) {
             req.flags |= 1;
