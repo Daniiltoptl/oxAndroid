@@ -121,6 +121,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STATIC_REACTIONS_LIST = 130;
     private static final int ID_GIF_BOT = 131;
     private static final int ID_HIDE_STATUS = 132;
+    private static final int ID_ORIGINAL_QUALITY = 133;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -260,6 +261,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_EDITED_ICON, getString(R.string.OxEditedIcon)).setChecked(OxConfig.getBool("edited_icon")));
         items.add(UItem.asCheck(ID_FORWARD_COUNT, getString(R.string.OxForwardCount)).setChecked(OxConfig.getBool("forward_count")));
         items.add(UItem.asCheck(ID_MENU_REPORT, getString(R.string.OxMenuReport)).setChecked(OxConfig.getBool("show_report_button")));
+        items.add(UItem.asCheck(ID_ORIGINAL_QUALITY, getString(R.string.OxOriginalQuality)).setChecked(OxConfig.getBool("prefer_original_quality")));
         items.add(UItem.asCheck(ID_HIDE_STATUS, getString(R.string.OxHideStatus)).setChecked(OxConfig.getBool("hide_status")));
         items.add(UItem.asButton(ID_GIF_BOT, getString(R.string.OxGifBot), OxConfig.getString("gif_bot").isEmpty() ? "@gif" : OxConfig.getString("gif_bot")));
         items.add(UItem.asCheck(ID_STATIC_REACTIONS, getString(R.string.OxStaticReactions)).setChecked(OxConfig.getBool("static_reactions_enabled")));
@@ -511,6 +513,10 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_HIDE_REACT_GROUPS:
             case ID_HIDE_REACT_CHANNELS:
                 OxConfig.toggle(item.id == ID_HIDE_REACT_PM ? "hide_reactions_private" : item.id == ID_HIDE_REACT_GROUPS ? "hide_reactions_groups" : "hide_reactions_channels");
+                listView.adapter.update(true);
+                break;
+            case ID_ORIGINAL_QUALITY:
+                OxConfig.toggle("prefer_original_quality");
                 listView.adapter.update(true);
                 break;
             case ID_HIDE_STATUS:
