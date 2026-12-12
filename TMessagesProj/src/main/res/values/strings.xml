@@ -12454,4 +12454,7 @@
     <string name="OxFeedCategoryEdit">Edit Category</string>
     <string name="OxFeedCategoryDelete">Delete Category</string>
     <string name="OxFeedCategoryName">Category name</string>
+    <string name="OxEditHistory">Edit History</string>
+    <string name="OxEditHistoryVersion">Version %1$d:</string>
+    <string name="OxEditHistoryCurrent">Now:</string>
 </resources>

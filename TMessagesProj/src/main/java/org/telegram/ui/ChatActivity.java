@@ -1305,6 +1305,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_OX_REPEAT = 1201; // oxDesktop menu_repeat
     public final static int OPTION_OX_DETAILS = 1202; // oxDesktop menu_details
     public final static int OPTION_OX_COPY_PHOTO = 1203; // oxDesktop menu_copy_photo
+    public final static int OPTION_OX_HISTORY = 1204; // oxDesktop menu_history
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -28494,6 +28495,7 @@ public class ChatActivity extends BaseFragment implements
                 messageObjects.remove(a);
                 a--;
             }
+            org.oxdesktop.OxEditHistory.record(old, messageObject); // oxDesktop menu_history
 
             addToPolls(messageObject, old);
             if (old.richCheckboxEcho && messageObject.type == MessageObject.TYPE_ARTICLE && old.richLayout != null && messageObject.messageOwner != null) {
@@ -36043,6 +36045,23 @@ public class ChatActivity extends BaseFragment implements
             }
             case OPTION_OX_DETAILS: {
                 oxShowMessageDetails(selectedObject);
+                break;
+            }
+            case OPTION_OX_HISTORY: {
+                final java.util.ArrayList<String> versions = org.oxdesktop.OxEditHistory.versions(selectedObject);
+                final StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < versions.size(); i++) {
+                    sb.append(LocaleController.formatString(R.string.OxEditHistoryVersion, i + 1)).append('\n').append(versions.get(i)).append("\n\n");
+                }
+                sb.append(LocaleController.getString(R.string.OxEditHistoryCurrent)).append('\n')
+                    .append(selectedObject.messageOwner.message == null ? "" : selectedObject.messageOwner.message);
+                final String text = sb.toString();
+                showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                    .setTitle(LocaleController.getString(R.string.OxEditHistory))
+                    .setMessage(text)
+                    .setPositiveButton(LocaleController.getString(R.string.Close), null)
+                    .setNeutralButton(LocaleController.getString(R.string.Copy), (d, w) -> AndroidUtilities.addToClipboard(text))
+                    .create());
                 break;
             }
             case OPTION_REPORT_CHAT: {
@@ -48129,6 +48148,11 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.OxCopyPhoto));
                     options.add(OPTION_OX_COPY_PHOTO);
                     icons.add(R.drawable.msg_copy);
+                }
+                if (org.oxdesktop.OxEditHistory.has(selectedObject)) {
+                    items.add(LocaleController.getString(R.string.OxEditHistory));
+                    options.add(OPTION_OX_HISTORY);
+                    icons.add(R.drawable.msg_recent);
                 }
                 if (org.oxdesktop.OxConfig.getBool("menu_details") && selectedObject.messageOwner != null) {
                     items.add(LocaleController.getString(R.string.OxDetails));

@@ -544,4 +544,7 @@
     <string name="OxFeedCategoryEdit">Изменение категории</string>
     <string name="OxFeedCategoryDelete">Удалить категорию</string>
     <string name="OxFeedCategoryName">Название категории</string>
+    <string name="OxEditHistory">История изменений</string>
+    <string name="OxEditHistoryVersion">Версия %1$d:</string>
+    <string name="OxEditHistoryCurrent">Сейчас:</string>
 </resources>
