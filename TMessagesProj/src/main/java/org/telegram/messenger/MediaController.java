@@ -1665,6 +1665,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                                             return;
                                         }
                                     }
+                                    if (videoPlayer == null && org.oxdesktop.OxAudioLoop.shouldJump(currentPlayingMessageObject, progress)) {
+                                        audioPlayer.seekTo(org.oxdesktop.OxAudioLoop.startMs()); // oxDesktop audio looper: B -> A
+                                        return;
+                                    }
                                     lastProgress = progress;
                                     currentPlayingMessageObject.audioPlayerDuration = (int) (duration / 1000);
                                     currentPlayingMessageObject.audioProgress = value;

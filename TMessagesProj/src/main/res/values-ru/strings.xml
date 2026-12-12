@@ -524,4 +524,8 @@
     <string name="OxFeedUnread_other">%1$d непрочитанных поста</string>
     <string name="OxSingleCorner">Единое скругление</string>
     <string name="OxSystemEmoji">Системные эмодзи</string>
+    <string name="OxAudioLooper">Аудио-лупер</string>
+    <string name="OxLoopSetA">Повтор: начало (A)</string>
+    <string name="OxLoopSetB">Повтор: конец (B)</string>
+    <string name="OxLoopOff">Выключить повтор A–B</string>
 </resources>

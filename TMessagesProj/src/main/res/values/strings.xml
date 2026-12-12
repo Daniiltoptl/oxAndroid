@@ -12434,4 +12434,8 @@
     <string name="OxFeedUnread_other">%1$d unread posts</string>
     <string name="OxSingleCorner">Same Shape for Forums</string>
     <string name="OxSystemEmoji">Use System Emoji</string>
+    <string name="OxAudioLooper">Audio Looper</string>
+    <string name="OxLoopSetA">Loop: Set Start (A)</string>
+    <string name="OxLoopSetB">Loop: Set End (B)</string>
+    <string name="OxLoopOff">Turn Off A–B Loop</string>
 </resources>

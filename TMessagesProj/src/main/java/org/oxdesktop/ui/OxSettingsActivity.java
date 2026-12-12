@@ -130,6 +130,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FEED_COUNTER = 139;
     private static final int ID_SINGLE_CORNER = 140;
     private static final int ID_SYSTEM_EMOJI = 141;
+    private static final int ID_AUDIO_LOOPER = 142;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -277,6 +278,7 @@ public class OxSettingsActivity extends UniversalFragment {
             items.add(UItem.asCheck(ID_QUOTE_DELETED_AUTHOR, getString(R.string.OxQuoteDeletedAuthor)).setChecked(OxConfig.getBool("quote_deleted_author")));
         }
         items.add(UItem.asButton(ID_TRANSLATE_PROVIDER, getString(R.string.OxTranslateProvider), OxConfig.getInt("translate_provider") == 1 ? "Google" : "Telegram"));
+        items.add(UItem.asCheck(ID_AUDIO_LOOPER, getString(R.string.OxAudioLooper)).setChecked(OxConfig.getBool("audio_looper_enabled")));
         items.add(UItem.asCheck(ID_ORIGINAL_QUALITY, getString(R.string.OxOriginalQuality)).setChecked(OxConfig.getBool("prefer_original_quality")));
         items.add(UItem.asCheck(ID_HIDE_STATUS, getString(R.string.OxHideStatus)).setChecked(OxConfig.getBool("hide_status")));
         items.add(UItem.asButton(ID_GIF_BOT, getString(R.string.OxGifBot), OxConfig.getString("gif_bot").isEmpty() ? "@gif" : OxConfig.getString("gif_bot")));
@@ -431,6 +433,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_FEED_RESET_HIDDEN:
                 OxConfig.setString("feed_hidden", "");
+                listView.adapter.update(true);
+                break;
+            case ID_AUDIO_LOOPER:
+                OxConfig.toggle("audio_looper_enabled");
                 listView.adapter.update(true);
                 break;
             case ID_SYSTEM_EMOJI:
