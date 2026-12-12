@@ -98,6 +98,8 @@ public final class OxConfig {
         DEFAULTS.put("avatar_corners", 28);
         DEFAULTS.put("welcome_shown", false);
         DEFAULTS.put("monet_colors", false);
+        DEFAULTS.put("menu_repeat", false);
+        DEFAULTS.put("menu_details", true);
         DEFAULTS.put("streamer_mode", false);
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_private_avatar", true);

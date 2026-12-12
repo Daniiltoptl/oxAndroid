@@ -12353,4 +12353,8 @@
     <string name="OxWelcomeContinue">Continue</string>
     <string name="OxMonet">Monet Colors</string>
     <string name="OxMonetInfo">Accent colors from the system wallpaper palette (Android 12 and newer).</string>
+    <string name="OxRepeat">Repeat</string>
+    <string name="OxDetails">Details</string>
+    <string name="OxMenuRepeat">\"Repeat\" in message menu</string>
+    <string name="OxMenuDetails">\"Details\" in message menu</string>
 </resources>

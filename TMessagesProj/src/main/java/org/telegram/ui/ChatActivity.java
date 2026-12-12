@@ -1302,6 +1302,8 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_SEND_MONEY = 117;
     public final static int OPTION_STOP_LIVE_LOCATION = 118;
     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
+    public final static int OPTION_OX_REPEAT = 1201; // oxDesktop menu_repeat
+    public final static int OPTION_OX_DETAILS = 1202; // oxDesktop menu_details
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -11071,6 +11073,50 @@ public class ChatActivity extends BaseFragment implements
         if (currentEncryptedChat == null) {
             actionMode.setItemVisibility(ox_shot, !isPeerNoForwards() ? View.VISIBLE : View.GONE);
         }
+    }
+
+    /** oxDesktop menu_details: ids, dates and file info of a message. */
+    private void oxShowMessageDetails(MessageObject mo) {
+        if (mo == null || mo.messageOwner == null || getParentActivity() == null) {
+            return;
+        }
+        final TLRPC.Message m = mo.messageOwner;
+        final StringBuilder sb = new StringBuilder();
+        sb.append("Message ID: ").append(m.id).append('\n');
+        sb.append("Chat ID: ").append(mo.getDialogId()).append('\n');
+        if (mo.getFromChatId() != 0) {
+            sb.append("Sender ID: ").append(mo.getFromChatId()).append('\n');
+        }
+        if (m.fwd_from != null && m.fwd_from.from_id != null) {
+            sb.append("Forwarded from: ").append(MessageObject.getPeerId(m.fwd_from.from_id)).append('\n');
+        }
+        sb.append("Date: ").append(LocaleController.formatDateTime(m.date, true)).append('\n');
+        if (m.edit_date != 0) {
+            sb.append("Edited: ").append(LocaleController.formatDateTime(m.edit_date, true)).append('\n');
+        }
+        if (m.grouped_id != 0) {
+            sb.append("Album ID: ").append(m.grouped_id).append('\n');
+        }
+        final TLRPC.Document doc = mo.getDocument();
+        if (doc != null) {
+            sb.append("File: ").append(FileLoader.getDocumentFileName(doc)).append('\n');
+            sb.append("Type: ").append(doc.mime_type).append('\n');
+            sb.append("Size: ").append(AndroidUtilities.formatFileSize(doc.size)).append('\n');
+            sb.append("DC: ").append(doc.dc_id).append('\n');
+        } else if (m.media != null && m.media.photo != null) {
+            sb.append("Photo ID: ").append(m.media.photo.id).append('\n');
+            sb.append("DC: ").append(m.media.photo.dc_id).append('\n');
+        }
+        final String text = sb.toString().trim();
+        new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+            .setTitle(LocaleController.getString(R.string.OxDetails))
+            .setMessage(text)
+            .setPositiveButton(LocaleController.getString(R.string.Copy), (d, w) -> {
+                AndroidUtilities.addToClipboard(text);
+                BulletinFactory.of(this).createCopyBulletin(LocaleController.getString(R.string.TextCopied)).show();
+            })
+            .setNegativeButton(LocaleController.getString(R.string.Close), null)
+            .show();
     }
 
     /** oxDesktop extera_shot: render the selected messages into one PNG and save it to the gallery. */
@@ -35907,6 +35953,20 @@ public class ChatActivity extends BaseFragment implements
                 }));
                 break;
             }
+            case OPTION_OX_REPEAT: {
+                final ArrayList<MessageObject> list = new ArrayList<>();
+                if (selectedObjectGroup != null && !selectedObjectGroup.messages.isEmpty()) {
+                    list.addAll(selectedObjectGroup.messages);
+                } else {
+                    list.add(selectedObject);
+                }
+                getSendMessagesHelper().sendMessage(list, dialog_id, true, false, true, 0, 0, null, -1, 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+                break;
+            }
+            case OPTION_OX_DETAILS: {
+                oxShowMessageDetails(selectedObject);
+                break;
+            }
             case OPTION_REPORT_CHAT: {
                 if (UserObject.isReplyUser(currentUser)) {
                     if (selectedObject.messageOwner.fwd_from != null) {
@@ -47969,6 +48029,17 @@ public class ChatActivity extends BaseFragment implements
                         options.add(OPTION_REPORT_CHAT);
                         icons.add(R.drawable.msg_report);
                     }
+                }
+                if (org.oxdesktop.OxConfig.getBool("menu_repeat") && chatMode == 0 && selectedObject.getId() > 0 && !selectedObject.isSponsored()
+                        && !isPeerNoForwards() && selectedObject.canForwardMessage() && chatActivityEnterView != null && chatActivityEnterView.getVisibility() == View.VISIBLE) {
+                    items.add(LocaleController.getString(R.string.OxRepeat));
+                    options.add(OPTION_OX_REPEAT);
+                    icons.add(R.drawable.msg_retry);
+                }
+                if (org.oxdesktop.OxConfig.getBool("menu_details") && selectedObject.messageOwner != null) {
+                    items.add(LocaleController.getString(R.string.OxDetails));
+                    options.add(OPTION_OX_DETAILS);
+                    icons.add(R.drawable.msg_info);
                 }
                 if (message.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat) && (threadMessageObjects == null || !threadMessageObjects.contains(message))) {
                     items.add(LocaleController.getString(chatMode == MODE_SAVED && threadMessageId != getUserConfig().getClientUserId() ? R.string.Remove : R.string.Delete));

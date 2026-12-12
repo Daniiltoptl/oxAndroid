@@ -94,6 +94,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_STREAMER = 90;
     private static final int ID_AVATAR_CORNERS = 92;
     private static final int ID_MONET = 93;
+    private static final int ID_MENU_REPEAT = 94;
+    private static final int ID_MENU_DETAILS = 95;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -221,6 +223,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_EDITED_ICON, getString(R.string.OxEditedIcon)).setChecked(OxConfig.getBool("edited_icon")));
         items.add(UItem.asCheck(ID_FORWARD_COUNT, getString(R.string.OxForwardCount)).setChecked(OxConfig.getBool("forward_count")));
         items.add(UItem.asCheck(ID_MENU_REPORT, getString(R.string.OxMenuReport)).setChecked(OxConfig.getBool("show_report_button")));
+        items.add(UItem.asCheck(ID_MENU_REPEAT, getString(R.string.OxMenuRepeat)).setChecked(OxConfig.getBool("menu_repeat")));
+        items.add(UItem.asCheck(ID_MENU_DETAILS, getString(R.string.OxMenuDetails)).setChecked(OxConfig.getBool("menu_details")));
         items.add(UItem.asCheck(ID_HIDE_SHARE, getString(R.string.OxHideShare)).setChecked(OxConfig.getBool("hide_share_button")));
         items.add(UItem.asCheck(ID_GREETING_WAVE, getString(R.string.OxGreetingWave)).setChecked(OxConfig.getBool("disable_greeting_sticker")));
         items.add(UItem.asShadow(getString(R.string.OxDisableMarkdownInfo)));
@@ -385,6 +389,11 @@ public class OxSettingsActivity extends UniversalFragment {
             case ID_HIDE_REACT_GROUPS:
             case ID_HIDE_REACT_CHANNELS:
                 OxConfig.toggle(item.id == ID_HIDE_REACT_PM ? "hide_reactions_private" : item.id == ID_HIDE_REACT_GROUPS ? "hide_reactions_groups" : "hide_reactions_channels");
+                listView.adapter.update(true);
+                break;
+            case ID_MENU_REPEAT:
+            case ID_MENU_DETAILS:
+                OxConfig.toggle(item.id == ID_MENU_REPEAT ? "menu_repeat" : "menu_details");
                 listView.adapter.update(true);
                 break;
             case ID_MONET:

@@ -441,4 +441,8 @@
     <string name="OxWelcomeContinue">Продолжить</string>
     <string name="OxMonet">Цвета Monet</string>
     <string name="OxMonetInfo">Акцентные цвета из системной палитры обоев (Android 12 и новее).</string>
+    <string name="OxRepeat">Повторить</string>
+    <string name="OxDetails">Подробности</string>
+    <string name="OxMenuRepeat">«Повторить» в меню сообщения</string>
+    <string name="OxMenuDetails">«Подробности» в меню сообщения</string>
 </resources>
