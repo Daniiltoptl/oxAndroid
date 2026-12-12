@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 /**
  * Inline math in the message field (desktop inline_math): typing "expression=" and a space puts the
  * result after "=". Supports + - * / ^ %, parentheses, × ÷, hex(N), dec(N, radix) and "N% of M".
- * Also the desktop's unit conversions; its time zones and currencies are not ported.
+ * Also the desktop's unit conversions; time zones too; currencies are not ported.
  */
 public final class OxMath {
 
@@ -83,6 +83,10 @@ public final class OxMath {
             } catch (Exception e) {
                 return null;
             }
+        }
+        final String zone = OxTimeZones.evaluate(query);
+        if (zone != null) {
+            return zone;
         }
         final String unit = units(query);
         if (unit != null) {
