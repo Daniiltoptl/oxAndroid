@@ -536,4 +536,5 @@
     <string name="OxWhatsNew">Что нового</string>
     <string name="OxAiStreaming">Потоковые ответы</string>
     <string name="OxPollResultsBeforeVoting">Результаты опросов до голосования</string>
+    <string name="OxSenderMiniAvatars">Мини-аватары отправителя</string>
 </resources>

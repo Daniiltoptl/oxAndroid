@@ -135,6 +135,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_FULL_MEMBERS = 144;
     private static final int ID_AI_STREAMING = 145;
     private static final int ID_POLL_RESULTS = 146;
+    private static final int ID_MINI_AVATARS = 147;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -208,6 +209,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxHideSendAsInfo)));
 
         items.add(UItem.asButton(ID_AVATAR_CORNERS, getString(R.string.OxAvatarCorners), String.valueOf(OxConfig.getInt("avatar_corners"))));
+        items.add(UItem.asCheck(ID_MINI_AVATARS, getString(R.string.OxSenderMiniAvatars)).setChecked(OxConfig.getBool("sender_mini_avatars")));
         items.add(UItem.asCheck(ID_SINGLE_CORNER, getString(R.string.OxSingleCorner)).setChecked(OxConfig.getBool("single_corner_radius")));
         items.add(UItem.asShadow(null));
 
@@ -503,6 +505,11 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AI_ROLE:
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
+                listView.adapter.update(true);
+                break;
+            case ID_MINI_AVATARS:
+                OxConfig.toggle("sender_mini_avatars");
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.dialogsNeedReload);
                 listView.adapter.update(true);
                 break;
             case ID_POLL_RESULTS:

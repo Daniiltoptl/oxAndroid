@@ -12446,4 +12446,5 @@
     <string name="OxWhatsNew">What\'s New</string>
     <string name="OxAiStreaming">Stream Replies</string>
     <string name="OxPollResultsBeforeVoting">Poll Results Before Voting</string>
+    <string name="OxSenderMiniAvatars">Sender Avatars in the Chat List</string>
 </resources>

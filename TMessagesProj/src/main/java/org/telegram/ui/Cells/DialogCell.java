@@ -5818,7 +5818,38 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     setThumb(0, message);
                 }
             }
+            if (thumbsCount == 0) {
+                oxSetSenderMiniAvatar();
+            }
         }
+    }
+
+    private AvatarDrawable oxMiniAvatarDrawable;
+
+    /** oxDesktop sender_mini_avatars: a small avatar of the last message's sender in groups. */
+    private void oxSetSenderMiniAvatar() {
+        if (!org.oxdesktop.OxConfig.getBool("sender_mini_avatars") || chat == null || ChatObject.isChannelAndNotMegaGroup(chat)
+                || message == null || useFromUserAsAvatar || isForumCell()) {
+            return;
+        }
+        final long fromId = message.getFromChatId();
+        if (fromId == 0 || fromId == -chat.id) {
+            return;
+        }
+        final TLObject from = fromId > 0 ? MessagesController.getInstance(currentAccount).getUser(fromId) : MessagesController.getInstance(currentAccount).getChat(-fromId);
+        if (from == null) {
+            return;
+        }
+        if (oxMiniAvatarDrawable == null) {
+            oxMiniAvatarDrawable = new AvatarDrawable();
+        }
+        oxMiniAvatarDrawable.setInfo(currentAccount, from);
+        oxMiniAvatarDrawable.setTextSize(dp(8));
+        thumbImage[0].setForUserOrChat(from, oxMiniAvatarDrawable);
+        thumbImage[0].setRoundRadius(dp(thumbSize) / 2);
+        drawPlay[0] = false;
+        drawSpoiler[0] = false;
+        thumbsCount = 1;
     }
 
     private void setThumb(int index, MessageObject message) {
