@@ -12360,4 +12360,6 @@
     <string name="OxCopyPhoto">Copy Photo</string>
     <string name="OxPhotoCopied">Photo copied to clipboard</string>
     <string name="OxMenuCopyPhoto">\"Copy Photo\" in message menu</string>
+    <string name="OxCopyCleanLink">Copy Clean Link</string>
+    <string name="OxMenuCleanLink">\"Copy Clean Link\" for links</string>
 </resources>

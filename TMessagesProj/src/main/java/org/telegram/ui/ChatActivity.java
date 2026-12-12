@@ -46337,6 +46337,16 @@ public class ChatActivity extends BaseFragment implements
             });
         }
 
+        final String oxCleanLink = org.oxdesktop.OxConfig.getBool("menu_clean_link") ? org.oxdesktop.OxLinks.clean(str) : null;
+        if (oxCleanLink != null && !oxCleanLink.equals(str)) { // oxDesktop menu_clean_link
+            options.add(R.drawable.msg_link, getString(R.string.OxCopyCleanLink), () -> {
+                AndroidUtilities.addToClipboard(oxCleanLink);
+                createUndoView();
+                if (undoView != null) {
+                    undoView.showWithAction(0, UndoView.ACTION_LINK_COPIED, null);
+                }
+            });
+        }
         options.add(R.drawable.msg_copy, getString(isHashtag ? R.string.CopyHashtag : isMail ? R.string.CopyMail : R.string.CopyLink), () -> {
             if (str.startsWith("video?") && messageObject != null && !messageObject.scheduled) {
                 MessageObject messageObject1 = messageObject;

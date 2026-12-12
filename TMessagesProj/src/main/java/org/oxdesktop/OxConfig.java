@@ -101,6 +101,7 @@ public final class OxConfig {
         DEFAULTS.put("menu_repeat", false);
         DEFAULTS.put("menu_details", true);
         DEFAULTS.put("menu_copy_photo", true);
+        DEFAULTS.put("menu_clean_link", true);
         DEFAULTS.put("streamer_mode", false);
         DEFAULTS.put("streamer_capture", 0);
         DEFAULTS.put("streamer_private_avatar", true);

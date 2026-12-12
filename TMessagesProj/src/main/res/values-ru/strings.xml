@@ -448,4 +448,6 @@
     <string name="OxCopyPhoto">Копировать фото</string>
     <string name="OxPhotoCopied">Фото скопировано в буфер обмена</string>
     <string name="OxMenuCopyPhoto">«Копировать фото» в меню сообщения</string>
+    <string name="OxCopyCleanLink">Копировать чистую ссылку</string>
+    <string name="OxMenuCleanLink">«Копировать чистую ссылку» для ссылок</string>
 </resources>
