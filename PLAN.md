@@ -101,7 +101,7 @@ exteraGram на Android запускает `.plugin`-файлы (Python) чер�
 | Десктоп (ключ) | Android | Примечание |
 |---|---|---|
 | oxWsProxy (`ws_proxy`, `ws_proxy_auto`, `ws_proxy_auto_timeout_ms`) | ⬜ | WebSocket-прокси к DC. На Android: локальный MTProto-прокси в процессе (порт десктопного Rust `ox_ws_proxy` через JNI или Java-реализация) + авто-включение при недоступности DC |
-| Перевод: кнопка, перевод чатов, сервис, язык (`translate_*`) | 🟡 | Перевод сообщений и чатов есть в базе (Premium/серверный); добавить выбор сервиса (Google/Yandex/…) и «следовать языку приложения» |
+| Перевод: кнопка, перевод чатов, сервис, язык (`translate_*`) | 🟡 | Перевод сообщений и чатов есть в базе (Premium/серверный); PR #1: сервис перевода Telegram или Google (`translate_provider`, как на десктопе) — окно перевода и перевод чатов; «следовать языку приложения» — дальше |
 | OCR (`ocr_enabled`, `ocr_show_button`) | ✅ | PR #1: «Распознать текст» в меню просмотра фото (Play Services Vision на устройстве, без загрузки), окно с текстом и копированием; учитывает запрет пересылки; перевод распознанного — через перевод Telegram |
 | Без округления чисел (`disable_number_rounding`) | ✅ | `LocaleController.formatShortNumber` |
 | Время с секундами (`time_with_seconds`) | ✅ | форматтеры `LocaleController` |

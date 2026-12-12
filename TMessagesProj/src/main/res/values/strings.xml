@@ -12423,4 +12423,5 @@
     <string name="OxGifBot">GIF Search Bot</string>
     <string name="OxHideStatus">Hide Your Status in Accounts</string>
     <string name="OxOriginalQuality">Play Videos in Original Quality</string>
+    <string name="OxTranslateProvider">Translation Service</string>
 </resources>

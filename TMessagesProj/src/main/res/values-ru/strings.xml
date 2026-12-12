@@ -511,4 +511,5 @@
     <string name="OxGifBot">Бот для поиска GIF</string>
     <string name="OxHideStatus">Скрывать свой статус в аккаунтах</string>
     <string name="OxOriginalQuality">Видео в исходном качестве</string>
+    <string name="OxTranslateProvider">Сервис перевода</string>
 </resources>
