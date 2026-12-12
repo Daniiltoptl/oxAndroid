@@ -12444,4 +12444,5 @@
     <string name="OxLyricsQuoteCopied">Song quote copied.</string>
     <string name="OxUpdatedTo">oxDesktop has been updated to version %1$s.</string>
     <string name="OxWhatsNew">What\'s New</string>
+    <string name="OxAiStreaming">Stream Replies</string>
 </resources>

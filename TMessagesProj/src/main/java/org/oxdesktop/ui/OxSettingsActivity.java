@@ -133,6 +133,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_AUDIO_LOOPER = 142;
     private static final int ID_SHADOW_DRAFTS = 143;
     private static final int ID_FULL_MEMBERS = 144;
+    private static final int ID_AI_STREAMING = 145;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -331,6 +332,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_AI_HISTORY, getString(R.string.OxAiHistory), getString(history == 0 ? R.string.OxAiHistoryNone : history == 1 ? R.string.OxAiHistory10 : history == 2 ? R.string.OxAiHistory30 : R.string.OxAiHistoryAll)));
         final int temperature = OxConfig.getInt(org.oxdesktop.OxAi.KEY_TEMPERATURE);
         items.add(UItem.asButton(ID_AI_TEMPERATURE, getString(R.string.OxAiTemperature), (temperature / 10) + "." + (temperature % 10)));
+        items.add(UItem.asCheck(ID_AI_STREAMING, getString(R.string.OxAiStreaming)).setChecked(OxConfig.getBool("ai_chat_streaming")));
         items.add(UItem.asShadow(getString(R.string.OxAiAbout)));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
@@ -499,6 +501,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AI_ROLE:
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
+                listView.adapter.update(true);
+                break;
+            case ID_AI_STREAMING:
+                OxConfig.toggle("ai_chat_streaming");
                 listView.adapter.update(true);
                 break;
             case ID_AI_TEMPERATURE: {

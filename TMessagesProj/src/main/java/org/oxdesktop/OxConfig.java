@@ -122,6 +122,7 @@ public final class OxConfig {
         DEFAULTS.put("full_members", true);
         DEFAULTS.put("lyrics_quote_card", true);
         DEFAULTS.put("changelog_seen_version", "");
+        DEFAULTS.put("ai_chat_streaming", true);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");

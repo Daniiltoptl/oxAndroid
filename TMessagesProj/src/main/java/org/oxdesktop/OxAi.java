@@ -58,10 +58,16 @@ public final class OxAi {
 
     public interface Callback {
         void onDone();
+
+        /** Streaming (ai_chat_streaming): {@link #partial} has grown. */
+        default void onProgress() {
+        }
     }
 
     public static final ArrayList<Message> history = new ArrayList<>();
     public static boolean waiting;
+    /** The answer received so far while a streamed reply is coming in; UI thread only. */
+    public static String partial = "";
 
     private OxAi() {
     }
@@ -148,6 +154,8 @@ public final class OxAi {
         }
         history.add(new Message(true, text.trim(), false));
         waiting = true;
+        partial = "";
+        final boolean streaming = OxConfig.getBool("ai_chat_streaming");
         final ArrayList<Message> ctx = context();
         final int provider = provider();
         final String key = OxConfig.getString(KEY_API_KEY).trim();
@@ -166,7 +174,8 @@ public final class OxAi {
                 final String headerName;
                 final String headerValue;
                 if (provider == 0) {
-                    url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+                    url = "https://generativelanguage.googleapis.com/v1beta/models/" + model
+                        + (streaming ? ":streamGenerateContent?alt=sse" : ":generateContent");
                     final JSONArray contents = new JSONArray();
                     for (Message m : ctx) {
                         contents.put(new JSONObject()
@@ -188,15 +197,27 @@ public final class OxAi {
                     body.put("model", model);
                     body.put("messages", messages);
                     body.put("temperature", temperature);
+                    if (streaming) {
+                        body.put("stream", true);
+                    }
                     headerName = "Authorization";
                     headerValue = "Bearer " + key;
                 }
-                final JSONObject response = post(url, headerName, headerValue, body.toString());
-                answer = provider == 0 ? parseGemini(response) : parseOpenAi(response);
-                ok = answer != null && !answer.isEmpty();
-                if (!ok) {
-                    final JSONObject error = response.optJSONObject("error");
-                    answer = error != null ? error.optString("message", "Empty response") : "Empty response";
+                if (streaming) {
+                    final String[] error = new String[1];
+                    answer = postStream(url, headerName, headerValue, body.toString(), provider == 0, error, callback);
+                    ok = answer != null && !answer.isEmpty();
+                    if (!ok) {
+                        answer = error[0] != null ? error[0] : "Empty response";
+                    }
+                } else {
+                    final JSONObject response = post(url, headerName, headerValue, body.toString());
+                    answer = provider == 0 ? parseGemini(response) : parseOpenAi(response);
+                    ok = answer != null && !answer.isEmpty();
+                    if (!ok) {
+                        final JSONObject error = response.optJSONObject("error");
+                        answer = error != null ? error.optString("message", "Empty response") : "Empty response";
+                    }
                 }
             } catch (Throwable e) {
                 FileLog.e(e);
@@ -207,6 +228,7 @@ public final class OxAi {
             final boolean finalOk = ok;
             AndroidUtilities.runOnUIThread(() -> {
                 waiting = false;
+                partial = "";
                 history.add(new Message(false, finalAnswer, !finalOk));
                 if (callback != null) {
                     callback.onDone();
@@ -245,6 +267,99 @@ public final class OxAi {
             } catch (Exception e) {
                 return new JSONObject().put("error", new JSONObject().put("message", "HTTP " + code));
             }
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    /** Server-sent events: returns the whole answer; posts the growing text to {@link #partial}. */
+    private static String postStream(String url, String headerName, String headerValue, String body, boolean gemini, String[] error, Callback callback) throws Exception {
+        final HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        try {
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(120000);
+            connection.setRequestMethod("POST");
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setRequestProperty("Accept", "text/event-stream");
+            connection.setRequestProperty(headerName, headerValue);
+            try (OutputStream out = connection.getOutputStream()) {
+                out.write(body.getBytes(StandardCharsets.UTF_8));
+            }
+            final int code = connection.getResponseCode();
+            if (code >= 400) {
+                final InputStream err = connection.getErrorStream();
+                final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                if (err != null) {
+                    try (InputStream stream = err) {
+                        final byte[] chunk = new byte[8192];
+                        int n;
+                        while ((n = stream.read(chunk)) > 0) {
+                            buffer.write(chunk, 0, n);
+                        }
+                    }
+                }
+                String message = "HTTP " + code;
+                try {
+                    final Object parsed = new org.json.JSONTokener(buffer.toString("UTF-8")).nextValue();
+                    final JSONObject obj = parsed instanceof JSONArray ? ((JSONArray) parsed).optJSONObject(0) : (JSONObject) parsed;
+                    final JSONObject e = obj != null ? obj.optJSONObject("error") : null;
+                    if (e != null) {
+                        message = e.optString("message", message);
+                    }
+                } catch (Exception ignore) {
+                }
+                error[0] = message;
+                return null;
+            }
+            final StringBuilder answer = new StringBuilder();
+            long lastPost = 0;
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (!line.startsWith("data:")) {
+                        continue;
+                    }
+                    final String data = line.substring(5).trim();
+                    if (data.isEmpty() || "[DONE]".equals(data)) {
+                        continue;
+                    }
+                    try {
+                        final JSONObject obj = new JSONObject(data);
+                        if (gemini) {
+                            final String piece = parseGemini(obj);
+                            if (piece != null) {
+                                answer.append(piece);
+                            }
+                        } else {
+                            final JSONArray choices = obj.optJSONArray("choices");
+                            final JSONObject delta = choices != null && choices.optJSONObject(0) != null ? choices.optJSONObject(0).optJSONObject("delta") : null;
+                            if (delta != null && !delta.isNull("content")) {
+                                answer.append(delta.optString("content", ""));
+                            }
+                        }
+                        final JSONObject e = obj.optJSONObject("error");
+                        if (e != null) {
+                            error[0] = e.optString("message", "Error");
+                        }
+                    } catch (Exception ignore) {
+                    }
+                    final long now = android.os.SystemClock.elapsedRealtime();
+                    if (now - lastPost >= 120 && answer.length() > 0) {
+                        lastPost = now;
+                        final String text = answer.toString();
+                        AndroidUtilities.runOnUIThread(() -> {
+                            if (waiting) {
+                                partial = text;
+                                if (callback != null) {
+                                    callback.onProgress();
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+            return answer.toString().trim();
         } finally {
             connection.disconnect();
         }

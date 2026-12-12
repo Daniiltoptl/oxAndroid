@@ -113,9 +113,19 @@ public class OxAiChatActivity extends BaseFragment {
             return;
         }
         input.setText("");
-        OxAi.send(text, () -> {
-            if (fragmentView != null) {
-                rebuild();
+        OxAi.send(text, new OxAi.Callback() {
+            @Override
+            public void onDone() {
+                if (fragmentView != null) {
+                    rebuild();
+                }
+            }
+
+            @Override
+            public void onProgress() {
+                if (fragmentView != null) {
+                    rebuild();
+                }
             }
         });
         rebuild();
@@ -139,7 +149,7 @@ public class OxAiChatActivity extends BaseFragment {
             messagesLayout.addView(bubble(context, m.text, m.user, m.error));
         }
         if (OxAi.waiting) {
-            messagesLayout.addView(bubble(context, getString(R.string.OxAiThinking), false, false));
+            messagesLayout.addView(bubble(context, OxAi.partial.isEmpty() ? getString(R.string.OxAiThinking) : OxAi.partial, false, false));
         }
         sendButton.setAlpha(OxAi.waiting ? 0.4f : 1f);
         scrollView.post(() -> scrollView.fullScroll(View.FOCUS_DOWN));
