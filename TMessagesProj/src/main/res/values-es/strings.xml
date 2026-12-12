@@ -1468,4 +1468,9 @@
     <string name="OxUpdateInstall">Descargar e instalar</string>
     <string name="OxWizardFinish">Finalizar</string>
     <string name="OxWizardSetup">Configurar</string>
+    <string name="OxBottomHidden">Oculto</string>
+    <string name="OxStickerTime">Hora en stickers</string>
+    <string name="OxStickerTimeDefault">Por defecto</string>
+    <string name="OxStickerTimeHiddenShort">Oculto</string>
+    <string name="OxWidePosts">Mensajes anchos en canales</string>
 </resources>
