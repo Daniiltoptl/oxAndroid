@@ -1413,4 +1413,21 @@
     <string name="OxUpdates">Actualizaciones</string>
     <string name="OxUpdatesFailed">Error al comprobar actualizaciones.</string>
     <string name="OxUpdatesLatest">La última versión está instalada.</string>
+    <string name="OxAvatarCorners">Esquinas del avatar</string>
+    <string name="OxCopyCleanLink">Copiar enlace limpio</string>
+    <string name="OxCopyPhoto">Copiar foto</string>
+    <string name="OxDeletedOpacity">Atenuar mensajes eliminados</string>
+    <string name="OxDetails">Detalles</string>
+    <string name="OxRepeat">Repetir</string>
+    <string name="OxStreamer">Modo streamer</string>
+    <string name="OxStreamerAvatar">Ocultar avatar</string>
+    <string name="OxStreamerChannels">Canales</string>
+    <string name="OxStreamerGroups">Grupos</string>
+    <string name="OxStreamerName">Ocultar nombre</string>
+    <string name="OxStreamerPrivate">Chats privados</string>
+    <string name="OxStreamerText">Ocultar mensajes</string>
+    <string name="OxWelcomeContinue">Continuar</string>
+    <string name="OxWelcomeFeatures">El cliente incluye una amplia gama de funciones personalizadas. Más mejoras están en progreso.</string>
+    <string name="OxWelcomeHelp">El proyecto está buscando desarrolladores.</string>
+    <string name="OxWelcomeSupported">El cliente es mantenido y se actualiza.</string>
 </resources>

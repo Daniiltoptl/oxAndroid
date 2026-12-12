@@ -281,4 +281,9 @@
     <string name="OxOcrExtract">Розпізнати текст</string>
     <string name="OxOcrNoImage">Зображення відсутнє.</string>
     <string name="OxOcrTitle">Розпізнавання тексту</string>
+    <string name="OxExport">Експорт налаштувань</string>
+    <string name="OxImport">Імпорт налаштувань</string>
+    <string name="OxImported">Налаштування імпортовано.</string>
+    <string name="OxReset">Скинути налаштування</string>
+    <string name="OxResetSure">Усі налаштування oxDesktop повернуться до початкових значень.</string>
 </resources>
