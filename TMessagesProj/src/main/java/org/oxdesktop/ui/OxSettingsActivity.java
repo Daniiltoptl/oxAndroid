@@ -79,6 +79,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_CHARS_COUNTER = 75;
     private static final int ID_NAME_ACCENT = 76;
     private static final int ID_UNLIMITED_STICKERS = 77;
+    private static final int ID_DELETED_MARK = 78;
     private static final int ID_DISABLE_AI = 50;
     private static final int ID_AI_EDITOR = 51;
     private static final int ID_AI_SUMMARIES = 52;
@@ -194,6 +195,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(getString(R.string.OxLocalLastSeenInfo)));
 
         items.add(UItem.asCheck(ID_ANTI_DELETE, getString(R.string.OxAntiDelete)).setChecked(OxAntiDelete.enabled()));
+        items.add(UItem.asButton(ID_DELETED_MARK, getString(R.string.OxDeletedMark), deletedMarkLabel()));
         items.add(UItem.asShadow(getString(R.string.OxAntiDeleteInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxBadgesHeader)));
@@ -341,6 +343,9 @@ public class OxSettingsActivity extends UniversalFragment {
                 listView.adapter.update(true);
                 break;
             }
+            case ID_DELETED_MARK:
+                showDeletedMarkDialog();
+                break;
             case ID_UNLIMITED_STICKERS:
                 OxConfig.toggle("unlimited_recent_stickers");
                 listView.adapter.update(true);
@@ -470,6 +475,39 @@ public class OxSettingsActivity extends UniversalFragment {
                 Browser.openUrl(getContext(), DESKTOP_URL);
                 break;
         }
+    }
+
+    private static String deletedMarkLabel() {
+        final String text = OxConfig.getString(OxAntiDelete.KEY_MARK_TEXT);
+        return text.isEmpty() ? getString(R.string.OxDeletedMarkDefault) : text;
+    }
+
+    private void showDeletedMarkDialog() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final org.telegram.ui.Components.EditTextBoldCursor editText = new org.telegram.ui.Components.EditTextBoldCursor(context);
+        editText.setText(OxConfig.getString(OxAntiDelete.KEY_MARK_TEXT));
+        editText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
+        editText.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, getResourceProvider()));
+        editText.setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, getResourceProvider()));
+        editText.setLineColors(Theme.getColor(Theme.key_windowBackgroundWhiteInputField, getResourceProvider()), Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, getResourceProvider()), Theme.getColor(Theme.key_text_RedRegular, getResourceProvider()));
+        editText.setSingleLine(true);
+        editText.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(32)});
+        editText.setPadding(0, AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8));
+        final android.widget.FrameLayout container = new android.widget.FrameLayout(context);
+        container.addView(editText, org.telegram.ui.Components.LayoutHelper.createFrame(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT, android.view.Gravity.TOP, 24, 8, 24, 8));
+        new AlertDialog.Builder(context, getResourceProvider())
+            .setTitle(getString(R.string.OxDeletedMark))
+            .setView(container)
+            .setPositiveButton(getString(R.string.Save), (d, w) -> {
+                OxConfig.setString(OxAntiDelete.KEY_MARK_TEXT, editText.getText() == null ? "" : editText.getText().toString().trim());
+                getNotificationCenter().postNotificationName(NotificationCenter.oxMessagesDeleted);
+                listView.adapter.update(true);
+            })
+            .setNegativeButton(getString(R.string.Cancel), null)
+            .show();
     }
 
     private static String forwardModeName(int mode) {

@@ -391,4 +391,6 @@
     <string name="OxNameAccent">Акцентный цвет имён</string>
     <string name="OxNameAccentInfo">Имена отправителей окрашиваются в акцентный цвет темы вместо цветов профиля.</string>
     <string name="OxUnlimitedStickers">Неограниченные недавние стикеры</string>
+    <string name="OxDeletedMark">Текст пометки удалённого</string>
+    <string name="OxDeletedMarkDefault">Удалено</string>
 </resources>

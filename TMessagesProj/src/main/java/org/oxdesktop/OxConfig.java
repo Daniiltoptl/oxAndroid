@@ -123,6 +123,10 @@ public final class OxConfig {
         prefs().edit().putInt(key, value).apply();
     }
 
+    public static void setString(String key, String value) {
+        prefs().edit().putString(key, value).apply();
+    }
+
     public static void toggle(String key) {
         setBoolean(key, !getBool(key));
     }

@@ -12303,4 +12303,6 @@
     <string name="OxNameAccent">Accent Color for Names</string>
     <string name="OxNameAccentInfo">Sender names use the theme accent color instead of profile colors.</string>
     <string name="OxUnlimitedStickers">Unlimited Recent Stickers</string>
+    <string name="OxDeletedMark">Deleted message mark text</string>
+    <string name="OxDeletedMarkDefault">Deleted</string>
 </resources>
