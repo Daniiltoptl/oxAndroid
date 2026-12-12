@@ -1738,6 +1738,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int ox_send_as = 76;
     private final static int ox_shot = 77;
     private final static int ox_streamer = 78;
+    private final static int ox_drafts = 79;
 
     private final static int id_chat_compose_panel = 1000;
 
@@ -3973,6 +3974,27 @@ public class ChatActivity extends BaseFragment implements
                             BulletinFactory.of(ChatActivity.this).createDownloadBulletin(isMusic ? BulletinFactory.FileType.AUDIOS : BulletinFactory.FileType.UNKNOWNS, count, themeDelegate).show();
                         }
                     });
+                } else if (id == ox_drafts) {
+                    final java.util.ArrayList<String> revisions = org.oxdesktop.OxDrafts.revisions(getDialogId());
+                    if (revisions.isEmpty()) {
+                        BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.OxDraftHistoryEmpty)).show();
+                    } else {
+                        final CharSequence[] labels = new CharSequence[revisions.size()];
+                        for (int i = 0; i < labels.length; i++) {
+                            final String r = revisions.get(i).replace('\n', ' ');
+                            labels[i] = r.length() > 80 ? r.substring(0, 79) + "\u2026" : r;
+                        }
+                        showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                            .setTitle(LocaleController.getString(R.string.OxDraftHistory))
+                            .setItems(labels, (d, which) -> {
+                                if (chatActivityEnterView != null) {
+                                    chatActivityEnterView.setFieldText(revisions.get(which));
+                                    chatActivityEnterView.openKeyboard();
+                                }
+                            })
+                            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                            .create());
+                    }
                 } else if (id == ox_streamer) {
                     final long did = getDialogId();
                     final int current = org.oxdesktop.OxStreamer.exception(did);
@@ -4549,6 +4571,9 @@ public class ChatActivity extends BaseFragment implements
 
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
+            }
+            if (org.oxdesktop.OxDrafts.enabled() && chatMode == 0) {
+                headerItem.lazilyAddSubItem(ox_drafts, R.drawable.msg_recent, LocaleController.getString(R.string.OxDraftHistory));
             }
             if (org.oxdesktop.OxStreamer.active() && chatMode == 0 && (currentChat != null || currentUser != null && !UserObject.isUserSelf(currentUser))) {
                 headerItem.lazilyAddSubItem(ox_streamer, R.drawable.msg_views, LocaleController.getString(R.string.OxStreamer));

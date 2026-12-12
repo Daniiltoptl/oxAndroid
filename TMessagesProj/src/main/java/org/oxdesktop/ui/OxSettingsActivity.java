@@ -131,6 +131,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_SINGLE_CORNER = 140;
     private static final int ID_SYSTEM_EMOJI = 141;
     private static final int ID_AUDIO_LOOPER = 142;
+    private static final int ID_SHADOW_DRAFTS = 143;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -287,6 +288,7 @@ public class OxSettingsActivity extends UniversalFragment {
         if (OxConfig.getBool("static_reactions_enabled")) {
             items.add(UItem.asButton(ID_STATIC_REACTIONS_LIST, getString(R.string.OxStaticReactionsList), OxConfig.getString("static_reactions_list").replace(",", "")));
         }
+        items.add(UItem.asCheck(ID_SHADOW_DRAFTS, getString(R.string.OxDraftHistory)).setChecked(OxConfig.getBool("shadow_drafts_enabled")));
         items.add(UItem.asCheck(ID_BUG_HELPER, getString(R.string.OxBugHelperSetting)).setChecked(OxConfig.getBool("smart_bug_report_helper")));
         items.add(UItem.asCheck(ID_MENU_REPEAT, getString(R.string.OxMenuRepeat)).setChecked(OxConfig.getBool("menu_repeat")));
         items.add(UItem.asCheck(ID_MENU_DETAILS, getString(R.string.OxMenuDetails)).setChecked(OxConfig.getBool("menu_details")));
@@ -433,6 +435,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_FEED_RESET_HIDDEN:
                 OxConfig.setString("feed_hidden", "");
+                listView.adapter.update(true);
+                break;
+            case ID_SHADOW_DRAFTS:
+                OxConfig.toggle("shadow_drafts_enabled");
                 listView.adapter.update(true);
                 break;
             case ID_AUDIO_LOOPER:

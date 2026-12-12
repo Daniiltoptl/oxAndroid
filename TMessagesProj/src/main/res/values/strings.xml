@@ -12438,4 +12438,6 @@
     <string name="OxLoopSetA">Loop: Set Start (A)</string>
     <string name="OxLoopSetB">Loop: Set End (B)</string>
     <string name="OxLoopOff">Turn Off A–B Loop</string>
+    <string name="OxDraftHistory">Draft History</string>
+    <string name="OxDraftHistoryEmpty">No earlier versions of the text in this chat yet.</string>
 </resources>
