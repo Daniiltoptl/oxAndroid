@@ -65,18 +65,21 @@ public final class OxUpdate {
             String tag = null;
             String page = RELEASES_PAGE;
             String notes = null;
+            String apk = null;
             if (body != null) {
                 try {
                     final JSONObject json = new JSONObject(body);
                     tag = json.optString("tag_name", null);
                     page = json.optString("html_url", RELEASES_PAGE);
                     notes = json.optString("body", null);
+                    apk = pickApk(json.optJSONArray("assets"));
                 } catch (Exception ignore) {
                 }
             }
             final String fTag = tag;
             final String fPage = page;
             final String fNotes = notes;
+            final String fApk = apk;
             final boolean noReleases = code[0] == 404;
             AndroidUtilities.runOnUIThread(() -> {
                 checking = false;
@@ -84,7 +87,7 @@ public final class OxUpdate {
                     return;
                 }
                 if (fTag != null && isNewer(fTag, BuildVars.BUILD_VERSION_STRING)) {
-                    showUpdate(activity, fTag, fPage, fNotes);
+                    showUpdate(activity, fTag, fPage, fNotes, fApk);
                 } else if (manual) {
                     if (fTag != null || noReleases) {
                         BulletinFactory.global().createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.OxUpdatesLatest)).show();
@@ -96,7 +99,86 @@ public final class OxUpdate {
         });
     }
 
-    private static void showUpdate(Activity activity, String tag, String page, String notes) {
+    /** The release APK for this device's ABI, else a universal one, else any APK; null if none. */
+    private static String pickApk(org.json.JSONArray assets) {
+        if (assets == null) {
+            return null;
+        }
+        final String abi = android.os.Build.SUPPORTED_ABIS != null && android.os.Build.SUPPORTED_ABIS.length > 0 ? android.os.Build.SUPPORTED_ABIS[0] : "";
+        String exact = null, universal = null, any = null;
+        for (int i = 0; i < assets.length(); i++) {
+            final JSONObject a = assets.optJSONObject(i);
+            if (a == null) {
+                continue;
+            }
+            final String name = a.optString("name", "").toLowerCase(java.util.Locale.ROOT);
+            final String url = a.optString("browser_download_url", "");
+            if (!name.endsWith(".apk") || !url.startsWith("https://")) {
+                continue;
+            }
+            if (any == null) {
+                any = url;
+            }
+            if (!abi.isEmpty() && name.contains(abi.toLowerCase(java.util.Locale.ROOT)) && exact == null) {
+                exact = url;
+            }
+            if (name.contains("universal") && universal == null) {
+                universal = url;
+            }
+        }
+        return exact != null ? exact : universal != null ? universal : any;
+    }
+
+    /** Downloads the APK into files/cache and opens the system installer. */
+    private static void downloadAndInstall(Activity activity, String url) {
+        final AlertDialog progress = new AlertDialog(activity, AlertDialog.ALERT_TYPE_SPINNER);
+        progress.setCanCancel(false);
+        progress.show();
+        Utilities.globalQueue.postRunnable(() -> {
+            java.io.File file = null;
+            java.net.HttpURLConnection conn = null;
+            try {
+                final java.io.File dir = new java.io.File(activity.getFilesDir(), "cache");
+                dir.mkdirs();
+                file = new java.io.File(dir, "oxdesktop-update.apk");
+                conn = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                conn.setInstanceFollowRedirects(true);
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(60000);
+                if (conn.getResponseCode() != 200) {
+                    throw new java.io.IOException("HTTP " + conn.getResponseCode());
+                }
+                try (java.io.InputStream in = conn.getInputStream(); java.io.OutputStream out = new java.io.FileOutputStream(file)) {
+                    final byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                    }
+                }
+            } catch (Exception e) {
+                file = null;
+            } finally {
+                if (conn != null) {
+                    conn.disconnect();
+                }
+            }
+            final java.io.File result = file;
+            AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    progress.dismiss();
+                } catch (Throwable ignore) {
+                }
+                if (activity.isFinishing()) {
+                    return;
+                }
+                if (result == null || !AndroidUtilities.openForView(result, result.getName(), "application/vnd.android.package-archive", activity, null, false)) {
+                    BulletinFactory.global().createErrorBulletin(LocaleController.getString(R.string.OxUpdatesFailed)).show();
+                }
+            });
+        });
+    }
+
+    private static void showUpdate(Activity activity, String tag, String page, String notes, String apk) {
         final StringBuilder message = new StringBuilder(LocaleController.formatString(R.string.OxUpdateAvailable, tag));
         if (!TextUtils.isEmpty(notes)) {
             final String trimmed = notes.length() > 1500 ? notes.substring(0, 1500) + "…" : notes;
@@ -105,7 +187,14 @@ public final class OxUpdate {
         new AlertDialog.Builder(activity)
             .setTitle(LocaleController.getString(R.string.OxUpdate))
             .setMessage(message.toString())
-            .setPositiveButton(LocaleController.getString(R.string.OxUpdateOpen), (d, w) -> Browser.openUrl(activity, page))
+            .setPositiveButton(LocaleController.getString(apk != null ? R.string.OxUpdateInstall : R.string.OxUpdateOpen), (d, w) -> {
+                if (apk != null) {
+                    downloadAndInstall(activity, apk);
+                } else {
+                    Browser.openUrl(activity, page);
+                }
+            })
+            .setNeutralButton(apk != null ? LocaleController.getString(R.string.OxUpdateOpen) : null, apk != null ? (d, w) -> Browser.openUrl(activity, page) : null)
             .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
             .show();
     }
