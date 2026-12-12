@@ -12466,4 +12466,8 @@
     <string name="OxDeletedMarkColor">Deleted Mark Color (#RRGGBB, empty = time color)</string>
     <string name="OxBadge">Badge</string>
     <string name="OxUpdateInstall">Download and Install</string>
+    <string name="OxWizardSetup">Set Up</string>
+    <string name="OxWizardSettings">Basic Settings</string>
+    <string name="OxWizardSettingsAbout">All options are in the oxDesktop settings.</string>
+    <string name="OxWizardFinish">Finish</string>
 </resources>

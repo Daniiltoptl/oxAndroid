@@ -44,7 +44,35 @@ public final class OxWelcome {
                 .setMessage(text)
                 .setPositiveButton(LocaleController.getString(R.string.OxWelcomeContinue), null)
                 .setNeutralButton(LocaleController.getString(R.string.OxChannel), (d, w) -> Browser.openUrl(activity, "https://t.me/oxDesktop"))
-                .setNegativeButton("GitHub", (d, w) -> Browser.openUrl(activity, "https://github.com/Daniiltoptl/oxAndroid"))
+                .setNegativeButton(LocaleController.getString(R.string.OxWizardSetup), (d, w) -> showWizard(activity))
+                .show();
+        } catch (Throwable ignore) {
+        }
+    }
+
+    /** Basic settings step of the desktop's first-run wizard. */
+    private static void showWizard(Activity activity) {
+        final String[] keys = {OxProfile.KEY_HIDE_PHONE, "time_with_seconds", "chars_counter"};
+        final int[] titles = {R.string.OxHidePhone, R.string.OxTimeSeconds, R.string.OxCharsCounter};
+        final android.widget.LinearLayout layout = new android.widget.LinearLayout(activity);
+        layout.setOrientation(android.widget.LinearLayout.VERTICAL);
+        for (int i = 0; i < keys.length; i++) {
+            final String key = keys[i];
+            final org.telegram.ui.Cells.CheckBoxCell cell = new org.telegram.ui.Cells.CheckBoxCell(activity, org.telegram.ui.Cells.CheckBoxCell.TYPE_CHECK_BOX_DEFAULT, null);
+            cell.setBackground(org.telegram.ui.ActionBar.Theme.getSelectorDrawable(false));
+            cell.setText(LocaleController.getString(titles[i]), "", OxConfig.getBool(key), false);
+            cell.setOnClickListener(v -> {
+                OxConfig.toggle(key);
+                cell.setChecked(OxConfig.getBool(key), true);
+            });
+            layout.addView(cell, org.telegram.ui.Components.LayoutHelper.createLinear(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, 48));
+        }
+        try {
+            new AlertDialog.Builder(activity)
+                .setTitle(LocaleController.getString(R.string.OxWizardSettings))
+                .setMessage(LocaleController.getString(R.string.OxWizardSettingsAbout))
+                .setView(layout)
+                .setPositiveButton(LocaleController.getString(R.string.OxWizardFinish), null)
                 .show();
         } catch (Throwable ignore) {
         }
