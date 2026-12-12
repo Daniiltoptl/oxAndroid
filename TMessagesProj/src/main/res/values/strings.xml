@@ -12393,4 +12393,5 @@
     <string name="OxAiKeyMissingHint">Set the API key in oxDesktop settings → AI Chat.</string>
     <string name="OxAiThinking">Generating a reply...</string>
     <string name="OxAiPlaceholder">Message</string>
+    <string name="OxAiTemperature">Temperature</string>
 </resources>

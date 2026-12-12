@@ -108,6 +108,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_AI_ROLE = 117;
     private static final int ID_AI_HISTORY = 118;
     private static final int ID_AI_URL = 119;
+    private static final int ID_AI_TEMPERATURE = 120;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -269,6 +270,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_AI_ROLE, getString(R.string.OxAiRole), getString(role == 1 ? R.string.OxAiRoleTranslator : role == 2 ? R.string.OxAiRoleEditor : role == 3 ? R.string.OxAiRoleSummary : R.string.OxAiRoleAssistant)));
         final int history = OxConfig.getInt(org.oxdesktop.OxAi.KEY_HISTORY);
         items.add(UItem.asButton(ID_AI_HISTORY, getString(R.string.OxAiHistory), getString(history == 0 ? R.string.OxAiHistoryNone : history == 1 ? R.string.OxAiHistory10 : history == 2 ? R.string.OxAiHistory30 : R.string.OxAiHistoryAll)));
+        final int temperature = OxConfig.getInt(org.oxdesktop.OxAi.KEY_TEMPERATURE);
+        items.add(UItem.asButton(ID_AI_TEMPERATURE, getString(R.string.OxAiTemperature), (temperature / 10) + "." + (temperature % 10)));
         items.add(UItem.asShadow(getString(R.string.OxAiAbout)));
 
         items.add(UItem.asHeader(getString(R.string.OxGhostHeader)));
@@ -395,6 +398,12 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
                 listView.adapter.update(true);
                 break;
+            case ID_AI_TEMPERATURE: {
+                final int t = OxConfig.getInt(org.oxdesktop.OxAi.KEY_TEMPERATURE);
+                OxConfig.setInt(org.oxdesktop.OxAi.KEY_TEMPERATURE, t >= 20 ? 0 : Math.min(20, (t / 5 + 1) * 5));
+                listView.adapter.update(true);
+                break;
+            }
             case ID_AI_HISTORY:
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_HISTORY, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_HISTORY) + 1) % 4);
                 listView.adapter.update(true);

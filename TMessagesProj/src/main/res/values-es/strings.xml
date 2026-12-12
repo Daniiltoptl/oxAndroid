@@ -1430,4 +1430,26 @@
     <string name="OxWelcomeFeatures">El cliente incluye una amplia gama de funciones personalizadas. Más mejoras están en progreso.</string>
     <string name="OxWelcomeHelp">El proyecto está buscando desarrolladores.</string>
     <string name="OxWelcomeSupported">El cliente es mantenido y se actualiza.</string>
+    <string name="OxAiChat">Chat IA</string>
+    <string name="OxAiEmpty">Pide cualquier cosa para iniciar la conversación.</string>
+    <string name="OxAiHistory">Historial</string>
+    <string name="OxAiHistory10">Últimos 10 mensajes</string>
+    <string name="OxAiHistory30">Últimos 30 mensajes</string>
+    <string name="OxAiHistoryAll">Conversación entera</string>
+    <string name="OxAiHistoryNone">Ninguno</string>
+    <string name="OxAiKey">Clave API</string>
+    <string name="OxAiKeyMissing">No establecido</string>
+    <string name="OxAiKeySet">Establecer</string>
+    <string name="OxAiOpen">Abrir chat de IA</string>
+    <string name="OxAiPlaceholder">Mensaje</string>
+    <string name="OxAiRole">Rol</string>
+    <string name="OxAiRoleAssistant">Asistente</string>
+    <string name="OxAiRoleSummary">Resumidor</string>
+    <string name="OxAiRoleTranslator">Traductor</string>
+    <string name="OxAiService">Servicio</string>
+    <string name="OxAiTemperature">Temperatura</string>
+    <string name="OxAiThinking">Generando respuesta...</string>
+    <string name="OxPitchPreserved">Cambio de velocidad de alta calidad</string>
+    <string name="OxStreamerShown">Visible</string>
+    <string name="OxStreamerUnknownNumber">Número desconocido</string>
 </resources>
