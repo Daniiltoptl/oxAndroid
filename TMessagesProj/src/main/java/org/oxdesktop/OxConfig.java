@@ -129,6 +129,7 @@ public final class OxConfig {
         DEFAULTS.put("feed_categories", "");
         DEFAULTS.put("feed_category", 0);
         DEFAULTS.put("menu_history", true);
+        DEFAULTS.put("menu_ip_info", true);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
         DEFAULTS.put("gif_bot", "");

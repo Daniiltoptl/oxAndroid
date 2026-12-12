@@ -548,4 +548,9 @@
     <string name="OxEditHistoryVersion">Версия %1$d:</string>
     <string name="OxEditHistoryCurrent">Сейчас:</string>
     <string name="OxFeedCategoryEmoji">Эмодзи (необязательно)</string>
+    <string name="OxInspectIp">Информация об IP</string>
+    <string name="OxIpLocation">Местоположение</string>
+    <string name="OxIpOrganization">Организация</string>
+    <string name="OxIpTimeZone">Часовой пояс</string>
+    <string name="OxIpFailed">Не удалось получить GeoIP информацию.</string>
 </resources>

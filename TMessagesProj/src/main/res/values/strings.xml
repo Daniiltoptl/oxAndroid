@@ -12458,4 +12458,9 @@
     <string name="OxEditHistoryVersion">Version %1$d:</string>
     <string name="OxEditHistoryCurrent">Now:</string>
     <string name="OxFeedCategoryEmoji">Emoji (optional)</string>
+    <string name="OxInspectIp">IP Info</string>
+    <string name="OxIpLocation">Location</string>
+    <string name="OxIpOrganization">Organization</string>
+    <string name="OxIpTimeZone">Time zone</string>
+    <string name="OxIpFailed">Could not get GeoIP info.</string>
 </resources>

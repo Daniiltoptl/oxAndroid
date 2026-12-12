@@ -1306,6 +1306,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_OX_DETAILS = 1202; // oxDesktop menu_details
     public final static int OPTION_OX_COPY_PHOTO = 1203; // oxDesktop menu_copy_photo
     public final static int OPTION_OX_HISTORY = 1204; // oxDesktop menu_history
+    public final static int OPTION_OX_IP_INFO = 1205; // oxDesktop extera_ip_info
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -36047,6 +36048,10 @@ public class ChatActivity extends BaseFragment implements
                 oxShowMessageDetails(selectedObject);
                 break;
             }
+            case OPTION_OX_IP_INFO: {
+                org.oxdesktop.OxIpInfo.inspect(this, org.oxdesktop.OxIpInfo.extract(selectedObject.messageOwner.message));
+                break;
+            }
             case OPTION_OX_HISTORY: {
                 final java.util.ArrayList<String> versions = org.oxdesktop.OxEditHistory.versions(selectedObject);
                 final StringBuilder sb = new StringBuilder();
@@ -48148,6 +48153,12 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.OxCopyPhoto));
                     options.add(OPTION_OX_COPY_PHOTO);
                     icons.add(R.drawable.msg_copy);
+                }
+                final String oxIp = org.oxdesktop.OxConfig.getBool("menu_ip_info") && selectedObject.messageOwner != null ? org.oxdesktop.OxIpInfo.extract(selectedObject.messageOwner.message) : null;
+                if (oxIp != null) {
+                    items.add(LocaleController.getString(R.string.OxInspectIp) + " (" + oxIp + ")");
+                    options.add(OPTION_OX_IP_INFO);
+                    icons.add(R.drawable.msg_search);
                 }
                 if (org.oxdesktop.OxEditHistory.has(selectedObject)) {
                     items.add(LocaleController.getString(R.string.OxEditHistory));
