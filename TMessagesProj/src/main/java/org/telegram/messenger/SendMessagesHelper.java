@@ -4439,6 +4439,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
+        if (org.oxdesktop.OxQueueReply.defer(currentAccount, sendMessageParams)) {
+            return; // oxDesktop queue_reply: waits for the replied message's server id
+        }
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;

@@ -12472,4 +12472,6 @@
     <string name="OxWizardFinish">Finish</string>
     <string name="OxAiImageAttached">Image attached</string>
     <string name="OxAiImageFailed">Could not read the image</string>
+    <string name="OxQueueReply">Reply to Messages Being Sent</string>
+    <string name="OxQueueReplyBadge">Reply (send queue)</string>
 </resources>

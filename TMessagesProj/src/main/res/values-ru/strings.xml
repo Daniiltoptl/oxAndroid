@@ -562,4 +562,6 @@
     <string name="OxWizardFinish">Завершить</string>
     <string name="OxAiImageAttached">Изображение прикреплено</string>
     <string name="OxAiImageFailed">Не удалось прочитать изображение</string>
+    <string name="OxQueueReply">Ответ на отправляемые сообщения</string>
+    <string name="OxQueueReplyBadge">Ответить (очередь отправки)</string>
 </resources>

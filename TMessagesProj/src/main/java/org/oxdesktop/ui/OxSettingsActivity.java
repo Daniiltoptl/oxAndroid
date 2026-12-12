@@ -139,6 +139,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_INLINE_MATH = 148;
     private static final int ID_MENU_HISTORY = 149;
     private static final int ID_DELETED_COLOR = 150;
+    private static final int ID_QUEUE_REPLY = 151;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -298,6 +299,7 @@ public class OxSettingsActivity extends UniversalFragment {
             items.add(UItem.asButton(ID_STATIC_REACTIONS_LIST, getString(R.string.OxStaticReactionsList), OxConfig.getString("static_reactions_list").replace(",", "")));
         }
         items.add(UItem.asCheck(ID_FULL_MEMBERS, getString(R.string.OxFullMembers)).setChecked(OxConfig.getBool("full_members")));
+        items.add(UItem.asCheck(ID_QUEUE_REPLY, getString(R.string.OxQueueReply)).setChecked(OxConfig.getBool("queue_reply")));
         items.add(UItem.asCheck(ID_INLINE_MATH, getString(R.string.OxInlineMath)).setChecked(OxConfig.getBool("inline_math")));
         items.add(UItem.asCheck(ID_SHADOW_DRAFTS, getString(R.string.OxDraftHistory)).setChecked(OxConfig.getBool("shadow_drafts_enabled")));
         items.add(UItem.asCheck(ID_BUG_HELPER, getString(R.string.OxBugHelperSetting)).setChecked(OxConfig.getBool("smart_bug_report_helper")));
@@ -515,6 +517,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_MENU_HISTORY:
                 OxConfig.toggle("menu_history");
+                listView.adapter.update(true);
+                break;
+            case ID_QUEUE_REPLY:
+                OxConfig.toggle("queue_reply");
                 listView.adapter.update(true);
                 break;
             case ID_INLINE_MATH:

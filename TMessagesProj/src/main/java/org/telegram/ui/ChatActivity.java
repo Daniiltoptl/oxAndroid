@@ -47703,6 +47703,12 @@ public class ChatActivity extends BaseFragment implements
                 options.add(OPTION_COPY);
                 icons.add(R.drawable.msg_copy);
             }
+            if (org.oxdesktop.OxConfig.getBool("queue_reply") && chatMode == MODE_DEFAULT && !message.scheduled && chatActivityEnterView != null
+                    && chatActivityEnterView.getVisibility() == View.VISIBLE) {
+                items.add(LocaleController.getString(R.string.OxQueueReplyBadge)); // oxDesktop queue_reply
+                options.add(OPTION_REPLY);
+                icons.add(R.drawable.menu_reply);
+            }
             items.add(LocaleController.getString(R.string.CancelSending));
             options.add(OPTION_CANCEL_SENDING);
             icons.add(R.drawable.msg_delete);
