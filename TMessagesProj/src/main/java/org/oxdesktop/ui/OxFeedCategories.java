@@ -177,6 +177,18 @@ public final class OxFeedCategories {
             field.setText(existing.name);
             field.setSelection(field.length());
         }
+        final EditTextBoldCursor emojiField = new EditTextBoldCursor(context);
+        emojiField.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
+        emojiField.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
+        emojiField.setHintTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
+        emojiField.setHint(getString(R.string.OxFeedCategoryEmoji));
+        emojiField.setSingleLine(true);
+        emojiField.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(16)});
+        emojiField.setLineColors(Theme.getColor(Theme.key_windowBackgroundWhiteInputField), Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated), Theme.getColor(Theme.key_text_RedRegular));
+        final String oldEmoji = existing != null ? existing.emoji : "";
+        if (!oldEmoji.startsWith("custom:")) {
+            emojiField.setText(oldEmoji);
+        }
 
         final ArrayList<TLRPC.Chat> channels = new ArrayList<>();
         final MessagesController controller = fragment.getMessagesController();
@@ -197,6 +209,7 @@ public final class OxFeedCategories {
         final LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.addView(field, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 24, 6, 24, 8));
+        content.addView(emojiField, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 40, 24, 0, 24, 8));
         final LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
         for (TLRPC.Chat chat : channels) {
@@ -229,6 +242,8 @@ public final class OxFeedCategories {
                 final ArrayList<Category> list = list();
                 final Category category = existing != null && index >= 0 && index < list.size() ? list.get(index) : new Category();
                 category.name = name;
+                final String emoji = emojiField.getText() == null ? "" : emojiField.getText().toString().trim();
+                category.emoji = emoji.isEmpty() && oldEmoji.startsWith("custom:") ? oldEmoji : emoji;
                 category.channels.clear();
                 for (TLRPC.Chat chat : channels) {
                     if (checked.contains(chat.id)) {

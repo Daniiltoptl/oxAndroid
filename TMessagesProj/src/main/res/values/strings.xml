@@ -12457,4 +12457,5 @@
     <string name="OxEditHistory">Edit History</string>
     <string name="OxEditHistoryVersion">Version %1$d:</string>
     <string name="OxEditHistoryCurrent">Now:</string>
+    <string name="OxFeedCategoryEmoji">Emoji (optional)</string>
 </resources>

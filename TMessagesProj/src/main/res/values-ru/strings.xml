@@ -547,4 +547,5 @@
     <string name="OxEditHistory">История изменений</string>
     <string name="OxEditHistoryVersion">Версия %1$d:</string>
     <string name="OxEditHistoryCurrent">Сейчас:</string>
+    <string name="OxFeedCategoryEmoji">Эмодзи (необязательно)</string>
 </resources>
