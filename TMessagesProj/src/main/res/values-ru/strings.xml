@@ -482,4 +482,9 @@
     <string name="OxAiThinking">Генерирую ответ...</string>
     <string name="OxAiPlaceholder">Сообщение</string>
     <string name="OxAiTemperature">Температура</string>
+    <string name="OxFeed">Лента каналов</string>
+    <string name="OxFeedOpen">Открыть ленту каналов</string>
+    <string name="OxFeedArchived">Включать каналы из архива</string>
+    <string name="OxFeedAbout">Последние посты ваших каналов одним списком, новые сверху. Нажмите на пост, чтобы открыть его в канале.</string>
+    <string name="OxFeedEmpty">В ваших каналах пока нет постов.</string>
 </resources>

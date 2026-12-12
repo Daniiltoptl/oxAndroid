@@ -109,6 +109,8 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_AI_HISTORY = 118;
     private static final int ID_AI_URL = 119;
     private static final int ID_AI_TEMPERATURE = 120;
+    private static final int ID_FEED_OPEN = 121;
+    private static final int ID_FEED_ARCHIVED = 122;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -257,6 +259,11 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_AI_SUMMARIES, getString(R.string.OxAiSummaries)).setChecked(OxConfig.getBool("telegram_ai_summaries")).setEnabled(ai));
         items.add(UItem.asShadow(null));
 
+        items.add(UItem.asHeader(getString(R.string.OxFeed)));
+        items.add(UItem.asButton(ID_FEED_OPEN, getString(R.string.OxFeedOpen)));
+        items.add(UItem.asCheck(ID_FEED_ARCHIVED, getString(R.string.OxFeedArchived)).setChecked(OxConfig.getBool("feed_include_archived")));
+        items.add(UItem.asShadow(getString(R.string.OxFeedAbout)));
+
         items.add(UItem.asHeader(getString(R.string.OxAiChat)));
         items.add(UItem.asButton(ID_AI_OPEN, getString(R.string.OxAiOpen)));
         items.add(UItem.asButton(ID_AI_PROVIDER, getString(R.string.OxAiService), org.oxdesktop.OxAi.PROVIDERS[org.oxdesktop.OxAi.provider()]));
@@ -371,6 +378,13 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_DISABLE_AI:
                 OxConfig.toggle("disable_telegram_ai");
+                listView.adapter.update(true);
+                break;
+            case ID_FEED_OPEN:
+                presentFragment(new OxFeedActivity());
+                break;
+            case ID_FEED_ARCHIVED:
+                OxConfig.toggle("feed_include_archived");
                 listView.adapter.update(true);
                 break;
             case ID_AI_OPEN:

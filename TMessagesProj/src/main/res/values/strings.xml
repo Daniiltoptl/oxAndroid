@@ -12394,4 +12394,9 @@
     <string name="OxAiThinking">Generating a reply...</string>
     <string name="OxAiPlaceholder">Message</string>
     <string name="OxAiTemperature">Temperature</string>
+    <string name="OxFeed">Channel Feed</string>
+    <string name="OxFeedOpen">Open Channel Feed</string>
+    <string name="OxFeedArchived">Include Archived Channels</string>
+    <string name="OxFeedAbout">Latest posts of your channels in one list, newest first. Tap a post to open it in its channel.</string>
+    <string name="OxFeedEmpty">No posts from your channels yet.</string>
 </resources>
