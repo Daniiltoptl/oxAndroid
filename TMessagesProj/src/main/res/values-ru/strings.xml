@@ -530,4 +530,5 @@
     <string name="OxLoopOff">Выключить повтор A–B</string>
     <string name="OxDraftHistory">История черновиков</string>
     <string name="OxDraftHistoryEmpty">В этом чате пока нет прежних версий текста.</string>
+    <string name="OxFullMembers">Админы в группах со скрытым списком</string>
 </resources>

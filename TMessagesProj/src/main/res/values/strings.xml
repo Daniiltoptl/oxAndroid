@@ -12440,4 +12440,5 @@
     <string name="OxLoopOff">Turn Off A–B Loop</string>
     <string name="OxDraftHistory">Draft History</string>
     <string name="OxDraftHistoryEmpty">No earlier versions of the text in this chat yet.</string>
+    <string name="OxFullMembers">Admins in Groups with Hidden Members</string>
 </resources>

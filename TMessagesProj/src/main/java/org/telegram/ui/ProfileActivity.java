@@ -8381,8 +8381,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
         final TLRPC.TL_channels_getParticipants req = new TLRPC.TL_channels_getParticipants();
         req.channel = getMessagesController().getInputChannel(chatId);
-        req.filter = new TLRPC.TL_channelParticipantsRecent();
-        req.offset = reload ? 0 : participantsMap.size();
+        // oxDesktop full_members: a group with a hidden member list still shows its admins
+        final boolean oxAdminsOnly = chatInfo.participants_hidden && org.oxdesktop.OxConfig.getBool("full_members")
+            && currentChat != null && !ChatObject.hasAdminRights(currentChat);
+        if (oxAdminsOnly && !reload && participantsMap.size() != 0) {
+            loadingUsers = false;
+            return;
+        }
+        req.filter = oxAdminsOnly ? new TLRPC.TL_channelParticipantsAdmins() : new TLRPC.TL_channelParticipantsRecent();
+        req.offset = reload || oxAdminsOnly ? 0 : participantsMap.size();
         req.limit = 200;
         int reqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> getNotificationCenter().doOnIdle(() -> {
             if (error == null) {
