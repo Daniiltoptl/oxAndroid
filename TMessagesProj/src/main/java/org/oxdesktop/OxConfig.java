@@ -117,6 +117,7 @@ public final class OxConfig {
         DEFAULTS.put("feed_in_menu", true);
         DEFAULTS.put("smart_bug_report_helper", true);
         DEFAULTS.put("static_reactions_enabled", false);
+        DEFAULTS.put("gif_bot", "");
         DEFAULTS.put("static_reactions_list", "\u2764\ufe0f,\ud83d\udc4d,\ud83d\udd25,\ud83c\udf89,\ud83d\udc4f,\u26a1,\ud83e\udd70,\ud83d\ude02,\ud83e\udd29,\ud83d\ude4f");
         DEFAULTS.put("ai_chat_provider", 0);
         DEFAULTS.put("ai_chat_key", "");
@@ -150,6 +151,15 @@ public final class OxConfig {
     }
 
     /** oxDesktop avatar_corners: 0 (square) .. 28 (circle), scaled to an avatar of sizeDp. */
+    /** gif_bot: the inline bot for GIF search; empty means the server default (@gif). */
+    public static String gifBot(String fallback) {
+        String bot = getString("gif_bot").trim();
+        while (bot.startsWith("@")) {
+            bot = bot.substring(1);
+        }
+        return bot.isEmpty() ? fallback : bot;
+    }
+
     public static int avatarRadius(int sizeDp) {
         final int corners = Math.max(0, Math.min(28, getInt("avatar_corners")));
         return org.telegram.messenger.AndroidUtilities.dp(sizeDp / 2f * corners / 28f);

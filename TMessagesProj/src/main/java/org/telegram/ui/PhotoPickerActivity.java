@@ -1597,7 +1597,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         }
         searchingUser = true;
         TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
-        req.username = gif ? MessagesController.getInstance(currentAccount).gifSearchBot : MessagesController.getInstance(currentAccount).imageSearchBot;
+        req.username = gif ? org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot) : MessagesController.getInstance(currentAccount).imageSearchBot;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             if (response != null) {
                 AndroidUtilities.runOnUIThread(() -> {
@@ -1625,7 +1625,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         lastSearchImageString = query;
         searching = true;
 
-        TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(gif ? MessagesController.getInstance(currentAccount).gifSearchBot : MessagesController.getInstance(currentAccount).imageSearchBot);
+        TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(gif ? org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot) : MessagesController.getInstance(currentAccount).imageSearchBot);
         if (!(object instanceof TLRPC.User)) {
             if (searchUser) {
                 searchBotUser(gif);

@@ -12420,4 +12420,5 @@
     <string name="OxBugHelperSetting">Bug Report Helper</string>
     <string name="OxStaticReactions">Fixed Reactions Menu</string>
     <string name="OxStaticReactionsList">Reactions (comma-separated)</string>
+    <string name="OxGifBot">GIF Search Bot</string>
 </resources>

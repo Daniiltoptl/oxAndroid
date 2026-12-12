@@ -472,7 +472,7 @@ public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.
 
                 if (bot == null) {
                     TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(
-                        MessagesController.getInstance(currentAccount).gifSearchBot
+                        org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot)
                     );
                     if (object instanceof TLRPC.User) {
                         bot = (TLRPC.User) object;
@@ -480,7 +480,7 @@ public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.
                 }
                 if (bot == null && !requestedBot) {
                     TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
-                    req.username = MessagesController.getInstance(currentAccount).gifSearchBot;
+                    req.username = org.oxdesktop.OxConfig.gifBot(MessagesController.getInstance(currentAccount).gifSearchBot);
                     currentReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                         if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
                             TLRPC.TL_contacts_resolvedPeer response = (TLRPC.TL_contacts_resolvedPeer) res;
