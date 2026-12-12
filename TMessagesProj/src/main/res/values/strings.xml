@@ -12445,4 +12445,5 @@
     <string name="OxUpdatedTo">oxDesktop has been updated to version %1$s.</string>
     <string name="OxWhatsNew">What\'s New</string>
     <string name="OxAiStreaming">Stream Replies</string>
+    <string name="OxPollResultsBeforeVoting">Poll Results Before Voting</string>
 </resources>

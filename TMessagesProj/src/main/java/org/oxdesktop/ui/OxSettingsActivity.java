@@ -134,6 +134,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_SHADOW_DRAFTS = 143;
     private static final int ID_FULL_MEMBERS = 144;
     private static final int ID_AI_STREAMING = 145;
+    private static final int ID_POLL_RESULTS = 146;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -200,6 +201,7 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_CHARS_COUNTER, getString(R.string.OxCharsCounter)).setChecked(OxConfig.getBool("chars_counter")));
         items.add(UItem.asCheck(ID_QUOTE_REPLY, getString(R.string.OxQuoteReply)).setChecked(OxConfig.getBool("quote_reply")));
         items.add(UItem.asCheck(ID_POLLS_PM, getString(R.string.OxPollsInPm)).setChecked(OxConfig.getBool("polls_in_pm")));
+        items.add(UItem.asCheck(ID_POLL_RESULTS, getString(R.string.OxPollResultsBeforeVoting)).setChecked(OxConfig.getBool("poll_results_before_voting")));
         items.add(UItem.asShadow(getString(R.string.OxPollsInPmInfo)));
 
         items.add(UItem.asCheck(ID_HIDE_SEND_AS, getString(R.string.OxHideSendAs)).setChecked(OxConfig.getBool("hide_send_as")));
@@ -501,6 +503,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_AI_ROLE:
                 OxConfig.setInt(org.oxdesktop.OxAi.KEY_ROLE, (OxConfig.getInt(org.oxdesktop.OxAi.KEY_ROLE) + 1) % 4);
+                listView.adapter.update(true);
+                break;
+            case ID_POLL_RESULTS:
+                OxConfig.toggle("poll_results_before_voting");
                 listView.adapter.update(true);
                 break;
             case ID_AI_STREAMING:

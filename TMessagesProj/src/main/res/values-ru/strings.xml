@@ -535,4 +535,5 @@
     <string name="OxUpdatedTo">oxDesktop обновлён до версии %1$s.</string>
     <string name="OxWhatsNew">Что нового</string>
     <string name="OxAiStreaming">Потоковые ответы</string>
+    <string name="OxPollResultsBeforeVoting">Результаты опросов до голосования</string>
 </resources>
