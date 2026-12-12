@@ -137,6 +137,8 @@ public final class OxConfig {
         DEFAULTS.put("md3_sliders", true);
         DEFAULTS.put("ws_proxy_secret", "");
         DEFAULTS.put("ws_proxy_port", 0);
+        DEFAULTS.put("ws_proxy_auto", true);
+        DEFAULTS.put("ws_proxy_auto_timeout_ms", 7500);
         DEFAULTS.put("menu_quick_row", false);
         DEFAULTS.put("menu_quick_items", "reply,delete,copy,forward,pin");
         DEFAULTS.put("smart_bug_report_helper", true);

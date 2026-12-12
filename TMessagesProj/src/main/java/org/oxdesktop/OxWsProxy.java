@@ -7,7 +7,11 @@ import com.neovisionaries.ws.client.WebSocketAdapter;
 import com.neovisionaries.ws.client.WebSocketFactory;
 import com.neovisionaries.ws.client.WebSocketFrame;
 
+import android.os.SystemClock;
+
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.FileLog;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.utils.proxy.ProxySettings;
@@ -51,9 +55,62 @@ public final class OxWsProxy {
 
     // ---- lifecycle -----------------------------------------------------------------------------
 
-    /** Starts the proxy when ws_proxy is on (stops it otherwise); true if it is running. */
+    // ---- auto mode (ws_proxy_auto): use the relay only while the direct connection stalls ------
+
+    private static volatile boolean autoActive;
+    private static boolean autoStarted;
+    private static long stalledSince;
+
+    /** Starts the once-a-second watcher of the connection state (idempotent). */
+    public static void startAuto() {
+        synchronized (lock) {
+            if (autoStarted) {
+                return;
+            }
+            autoStarted = true;
+        }
+        AndroidUtilities.runOnUIThread(OxWsProxy::autoTick, 1000);
+    }
+
+    private static void autoTick() {
+        try {
+            SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", 0);
+            boolean ownProxy = preferences.getBoolean("proxy_enabled", false) && ProxySettings.fromSharedPreferences(preferences).isValid();
+            if (OxConfig.getBool("ws_proxy") || !OxConfig.getBool("ws_proxy_auto") || ownProxy) {
+                stalledSince = 0;
+                if (autoActive) {
+                    autoActive = false;
+                    if (!OxConfig.getBool("ws_proxy") && !ownProxy) {
+                        reapply();
+                    }
+                }
+            } else {
+                int state = ConnectionsManager.getInstance(UserConfig.selectedAccount).getConnectionState();
+                boolean stalled = state == ConnectionsManager.ConnectionStateConnecting || state == ConnectionsManager.ConnectionStateConnectingToProxy;
+                long now = SystemClock.elapsedRealtime();
+                if (!stalled) {
+                    stalledSince = 0;
+                } else if (stalledSince == 0) {
+                    stalledSince = now;
+                } else {
+                    long timeout = Math.max(1000, Math.min(60000, OxConfig.getInt("ws_proxy_auto_timeout_ms")));
+                    // direct stalls past the timeout -> relay; the relay stalls twice as long -> back to direct
+                    if (now - stalledSince >= (autoActive ? timeout * 2 : timeout)) {
+                        autoActive = !autoActive;
+                        stalledSince = 0;
+                        reapply();
+                    }
+                }
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        AndroidUtilities.runOnUIThread(OxWsProxy::autoTick, 1000);
+    }
+
+    /** Starts the proxy when ws_proxy is on or auto mode switched it on (stops it otherwise); true if it is running. */
     public static boolean ensure() {
-        if (!OxConfig.getBool("ws_proxy")) {
+        if (!OxConfig.getBool("ws_proxy") && !autoActive) {
             stop();
             return false;
         }

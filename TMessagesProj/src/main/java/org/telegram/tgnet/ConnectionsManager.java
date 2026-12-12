@@ -673,6 +673,7 @@ public class ConnectionsManager extends BaseController {
     public void init(int version, int layer, int apiId, String deviceModel, String systemVersion, String appVersion, String langCode, String systemLangCode, String configPath, String logPath, String regId, String cFingerprint, int timezoneOffset, long userId, boolean userPremium, boolean enablePushConnection) {
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
         final ProxySettings proxySettings = ProxySettings.fromSharedPreferences(preferences);
+        org.oxdesktop.OxWsProxy.startAuto();
         if (!(preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) && org.oxdesktop.OxWsProxy.ensure()) {
             // oxDesktop ws_proxy: no proxy of the user's own, so go through the local WebSocket relay
             native_setProxySettings(currentAccount, "127.0.0.1", org.oxdesktop.OxWsProxy.port(), "", "", org.oxdesktop.OxWsProxy.secret());

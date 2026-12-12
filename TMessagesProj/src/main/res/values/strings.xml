@@ -12482,7 +12482,8 @@
     <string name="OxBottomHidden">Hidden</string>
     <string name="OxWidePosts">Wide Posts in Channels</string>
     <string name="OxWsProxy">oxWsProxy: Connect over WebSocket</string>
-    <string name="OxWsProxyInfo">Telegram traffic goes through web.telegram.org over WebSocket when direct connections are blocked. Your own proxy, if on, takes priority.</string>
+    <string name="OxWsProxyInfo">Telegram traffic goes through web.telegram.org over WebSocket. Automatically: only while the direct connection hangs for longer than 7.5 seconds. Your own proxy, if on, takes priority.</string>
     <string name="OxMd3Switches">Material 3 Switches</string>
     <string name="OxMd3Sliders">Material 3 Sliders</string>
+    <string name="OxWsProxyAuto">Switch on automatically when blocked</string>
 </resources>

@@ -145,6 +145,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_WS_PROXY = 154;
     private static final int ID_MD3_SWITCHES = 155;
     private static final int ID_MD3_SLIDERS = 156;
+    private static final int ID_WS_PROXY_AUTO = 157;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -200,6 +201,9 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(ID_UPLOAD_BOOST, getString(R.string.OxUploadBoost)).setChecked(OxConfig.getBool("upload_boost")));
         items.add(UItem.asShadow(getString(R.string.OxBoostInfo)));
         items.add(UItem.asCheck(ID_WS_PROXY, getString(R.string.OxWsProxy)).setChecked(OxConfig.getBool("ws_proxy")));
+        if (!OxConfig.getBool("ws_proxy")) {
+            items.add(UItem.asCheck(ID_WS_PROXY_AUTO, getString(R.string.OxWsProxyAuto)).setChecked(OxConfig.getBool("ws_proxy_auto")));
+        }
         items.add(UItem.asShadow(getString(R.string.OxWsProxyInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxStickerSize)));
@@ -541,6 +545,10 @@ public class OxSettingsActivity extends UniversalFragment {
                 OxConfig.toggle("md3_switches");
                 listView.adapter.update(true);
                 listView.invalidateViews();
+                break;
+            case ID_WS_PROXY_AUTO:
+                OxConfig.toggle("ws_proxy_auto");
+                listView.adapter.update(true);
                 break;
             case ID_WS_PROXY:
                 OxConfig.toggle("ws_proxy");
