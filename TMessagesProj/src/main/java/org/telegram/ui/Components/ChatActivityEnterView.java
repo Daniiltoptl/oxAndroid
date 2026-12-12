@@ -8602,6 +8602,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             @Override
             public void afterTextChanged(Editable editable) {
                 checkIosIconVibrant(); // [INPUT-ICON-VIBRANT] the placeholder's layer only while empty
+                org.oxdesktop.OxBugHelper.onTextChanged(parentFragment, messageEditText, editable); // oxDesktop smart_bug_report_helper
                 if (ignorePrevTextChange) {
                     return;
                 }

@@ -12413,4 +12413,9 @@
     <string name="OxStreamerId">Your ID</string>
     <string name="OxStreamerIdMiddle">Hide Middle</string>
     <string name="OxStreamerIdFull">Hide Fully</string>
+    <string name="OxBugHelper">Reporting a bug? Add device info to the message.</string>
+    <string name="OxBugHelperInsert">Insert</string>
+    <string name="OxBugHelperClient">Client</string>
+    <string name="OxBugHelperOs">OS</string>
+    <string name="OxBugHelperSetting">Bug Report Helper</string>
 </resources>

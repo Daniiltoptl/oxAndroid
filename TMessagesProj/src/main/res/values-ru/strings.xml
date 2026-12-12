@@ -501,4 +501,9 @@
     <string name="OxStreamerId">Ваш ID</string>
     <string name="OxStreamerIdMiddle">Скрыть середину</string>
     <string name="OxStreamerIdFull">Скрыть полностью</string>
+    <string name="OxBugHelper">Сообщаете об ошибке? Добавьте информацию об устройстве.</string>
+    <string name="OxBugHelperInsert">Вставить</string>
+    <string name="OxBugHelperClient">Клиент</string>
+    <string name="OxBugHelperOs">ОС</string>
+    <string name="OxBugHelperSetting">Помощник отчёта об ошибке</string>
 </resources>
