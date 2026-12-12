@@ -142,6 +142,7 @@ public class OxSettingsActivity extends UniversalFragment {
     private static final int ID_QUEUE_REPLY = 151;
     private static final int ID_QUICK_ROW = 152;
     private static final int ID_WIDE_POSTS = 153;
+    private static final int ID_WS_PROXY = 154;
     private static final int ID_STREAMER_CAPTURE = 91;
     private static final int ID_STREAMER_PART = 100; // 100..111: kind * 3 + part
     private static final int ID_DISABLE_AI = 50;
@@ -196,6 +197,8 @@ public class OxSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_DOWNLOAD_BOOST, getString(R.string.OxDownloadBoost), boostName()));
         items.add(UItem.asCheck(ID_UPLOAD_BOOST, getString(R.string.OxUploadBoost)).setChecked(OxConfig.getBool("upload_boost")));
         items.add(UItem.asShadow(getString(R.string.OxBoostInfo)));
+        items.add(UItem.asCheck(ID_WS_PROXY, getString(R.string.OxWsProxy)).setChecked(OxConfig.getBool("ws_proxy")));
+        items.add(UItem.asShadow(getString(R.string.OxWsProxyInfo)));
 
         items.add(UItem.asHeader(getString(R.string.OxStickerSize)));
         items.add(UItem.asIntSlideView(1, 4, OxConfig.getInt("sticker_size"), 20, v -> "" + v, v -> OxConfig.setInt("sticker_size", v)));
@@ -523,6 +526,11 @@ public class OxSettingsActivity extends UniversalFragment {
                 break;
             case ID_MENU_HISTORY:
                 OxConfig.toggle("menu_history");
+                listView.adapter.update(true);
+                break;
+            case ID_WS_PROXY:
+                OxConfig.toggle("ws_proxy");
+                org.oxdesktop.OxWsProxy.reapply();
                 listView.adapter.update(true);
                 break;
             case ID_WIDE_POSTS:

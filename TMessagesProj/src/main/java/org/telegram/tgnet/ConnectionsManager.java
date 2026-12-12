@@ -673,7 +673,10 @@ public class ConnectionsManager extends BaseController {
     public void init(int version, int layer, int apiId, String deviceModel, String systemVersion, String appVersion, String langCode, String systemLangCode, String configPath, String logPath, String regId, String cFingerprint, int timezoneOffset, long userId, boolean userPremium, boolean enablePushConnection) {
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
         final ProxySettings proxySettings = ProxySettings.fromSharedPreferences(preferences);
-        if (preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) {
+        if (!(preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) && org.oxdesktop.OxWsProxy.ensure()) {
+            // oxDesktop ws_proxy: no proxy of the user's own, so go through the local WebSocket relay
+            native_setProxySettings(currentAccount, "127.0.0.1", org.oxdesktop.OxWsProxy.port(), "", "", org.oxdesktop.OxWsProxy.secret());
+        } else if (preferences.getBoolean("proxy_enabled", false) && proxySettings.isValid()) {
             if (proxySettings.getType() == ProxySettings.Type.WEB) {
                 int localPort = WebProxyTransport.start(proxySettings.getAddress(), proxySettings.getSecret());
                 native_setProxySettings(currentAccount, "127.0.0.1", localPort != 0 ? localPort : 9, "", "",
@@ -1018,9 +1021,12 @@ public class ConnectionsManager extends BaseController {
             WebProxyTransport.stop();
         }
 
+        final boolean oxWs = !(enabled && settings != null && settings.isValid()) && org.oxdesktop.OxWsProxy.ensure();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
             if (enabled && settings != null && settings.isValid()) {
                 native_setProxySettings(a, address, port, username, password, secret);
+            } else if (oxWs) {
+                native_setProxySettings(a, "127.0.0.1", org.oxdesktop.OxWsProxy.port(), "", "", org.oxdesktop.OxWsProxy.secret());
             } else {
                 native_setProxySettings(a, "", 1080, "", "", "");
             }
